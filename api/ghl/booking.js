@@ -180,6 +180,23 @@ module.exports = async function handler(req, res) {
   try {
     const data = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
 
+    const requiredFields = ["full_name", "phone", "email", "city", "tattoo_idea", "body_zone", "availability"];
+    if (requiredFields.some((field) => typeof data[field] !== "string" || !data[field].trim())) {
+      return res.status(400).json({ ok: false, error: "Missing required fields" });
+    }
+    if (!/^[^\s@]+@[^\s@]+$/.test(data.email.trim())) {
+      return res.status(400).json({ ok: false, error: "Invalid email" });
+    }
+    if (!Object.hasOwn(cityMap, data.city) || !["Lo antes posible", "Próximas semanas", "Fecha concreta"].includes(data.availability)) {
+      return res.status(400).json({ ok: false, error: "Invalid form selection" });
+    }
+    if (data.availability === "Fecha concreta") {
+      const date = new Date(`${data.specific_date}T00:00:00.000Z`);
+      if (!data.specific_date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== data.specific_date) {
+        return res.status(400).json({ ok: false, error: "Invalid appointment date" });
+      }
+    }
+
     if (!process.env.GHL_PRIVATE_KEY || !process.env.GHL_LOCATION_ID) {
       console.error("Faltan credenciales de GHL en el entorno");
       return res.status(500).json({ ok: false, error: "Configuration error" });

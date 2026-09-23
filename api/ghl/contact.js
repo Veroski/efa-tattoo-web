@@ -27,6 +27,23 @@ module.exports = async function handler(req, res) {
   try {
     const data = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
 
+    const requiredFields = [
+      "full_name",
+      "email",
+      "phone",
+      "tattoo_experience",
+      "main_difficulty",
+      "main_goal",
+      "can_attend_weekend",
+      "budget_range",
+    ];
+    if (requiredFields.some((field) => typeof data[field] !== "string" || !data[field].trim())) {
+      return res.status(400).json({ ok: false, error: "Missing required fields" });
+    }
+    if (!/^[^\s@]+@[^\s@]+$/.test(data.email.trim())) {
+      return res.status(400).json({ ok: false, error: "Invalid email" });
+    }
+
     if (!process.env.GHL_PRIVATE_KEY || !process.env.GHL_LOCATION_ID) {
       console.error("Faltan credenciales de GHL en el entorno");
       return res.status(500).json({ ok: false, error: "Configuration error" });
@@ -57,6 +74,15 @@ module.exports = async function handler(req, res) {
       "1000_1500": "Entre 1.000€ y 1.500€",
       mas_1500: "Más de 1.500€",
     };
+
+    if (
+      !Object.hasOwn(experienceMap, data.tattoo_experience) ||
+      !Object.hasOwn(difficultyMap, data.main_difficulty) ||
+      !Object.hasOwn(weekendMap, data.can_attend_weekend) ||
+      !Object.hasOwn(budgetMap, data.budget_range)
+    ) {
+      return res.status(400).json({ ok: false, error: "Invalid form selection" });
+    }
 
     const budgetFieldKey =
       process.env.GHL_CONTACT_E_MONEY_GROUP_FIELD_KEY || "e_money_group";

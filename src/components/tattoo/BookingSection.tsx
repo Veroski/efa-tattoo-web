@@ -232,7 +232,7 @@ export default function BookingSection() {
           {/* Glow effect at the top */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4/5 h-[1px] bg-gradient-to-r from-transparent via-[#c9b99a]/50 to-transparent" />
 
-          <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Nombre + Ciudad */}
             <div className="grid grid-cols-2 gap-4">
               <div>
