@@ -293,6 +293,8 @@ const en: Translations = {
     formSubmit: "Request information",
     formSubmitting: "Sending...",
     formError: "Error sending. Please try again or message us on Instagram.",
+    refundNotice: "Refunds are not accepted for reservations made and paid.",
+    refundNoticeLink: "Refund policy",
     successLabel: "Request received",
     successTitle: "Thank you for your interest",
     successText: "We will contact you with information about dates, prices and availability.",
@@ -325,6 +327,8 @@ const en: Translations = {
     copyright: "© {{year}} EFA Tattoo. Barcelona, Spain.",
     privacidad: "Privacy",
     avisoLegal: "Legal notice",
+    devoluciones: "Refund policy",
+    cookies: "Cookies",
   },
 
   pages: {
@@ -339,21 +343,24 @@ const en: Translations = {
     notFoundLink: "Back to home",
     privacidadTitle: "Privacy",
     privacidadSubtitle: "Privacy policy",
-    lastUpdate: "Last updated: April 2025",
+    lastUpdate: "Last updated: September 2026",
     avisoTitle: "Legal Notice",
     avisoSubtitle: "Terms and conditions of use",
+    devolucionesTitle: "Refund Policy",
+    devolucionesSubtitle: "Reservation and cancellation terms",
+    lastUpdateDevoluciones: "Last updated: September 2026",
   },
 
   privacy: {
     sections: [
-      { title: "1. Data controller", content: "The personal data provided through this website is processed by the owner of the EFA Tattoo studio, based in Barcelona, Spain.\n\nThis website operates under the trading name EFA Tattoo and is managed by its owner as a self-employed professional." },
+      { title: "1. Data controller", content: "The personal data collected through this website is processed under the responsibility of:\n\n• Owner: Enric Farrés Alexandri (self-employed professional)\n• Trade name: EFA Tattoo\n• Tax ID (NIF): 47813682V\n• Registered address: Passatge Pare Benet nº 1, 2ª, 08530 La Garriga (Barcelona), Spain\n• Email: reservas.efatattoo@gmail.com\n• Phone: +34 673 749 752\n\nThis website operates under the commercial name EFA Tattoo to showcase artistic tattoo work and manage training activities for EFA Academy." },
       { title: "2. Data we collect", content: "We only collect data that the user voluntarily provides through the appointment request form:\n\n• Full name\n• Email address\n• Phone number\n• Description of the desired tattoo and optional reference images\n\nWe do not collect sensitive data or carry out automated profiling." },
       { title: "3. Purpose of processing", content: "The data is used exclusively to:\n\n• Manage the appointment request and communicate with you about it\n• Coordinate the booking process via WhatsApp or email\n\nWe do not use your data for advertising without prior explicit consent." },
       { title: "4. Legal basis", content: "The legal basis for processing is the performance of a pre-contractual relationship (Art. 6.1.b GDPR): the user provides their data to request information or manage an appointment, which implies the start of a contractual relationship." },
       { title: "5. Data retention", content: "Data is retained for the time necessary to manage the request and, if the relationship is formalised, for the legally required period to comply with applicable tax and commercial obligations. Once the relationship ends, data will be deleted unless legally required to retain it." },
       { title: "6. Sharing with third parties", content: "Data is not shared with third parties except by legal obligation. Communication between the studio and the client takes place through messaging tools (WhatsApp) and email, whose providers may act as data processors with their own privacy policies." },
       { title: "7. Cookies and metrics", content: "This site may use analytical cookies (Google Analytics) and marketing cookies (Facebook Pixel) only if the user gives explicit consent through the cookie banner shown when first accessing the site.\n\n• Essential cookies: necessary for the basic functioning of the site, always active.\n• Analytical cookies: allow obtaining anonymous visit statistics (Google Analytics 4).\n• Marketing cookies: used for the measurement and optimisation of advertising campaigns on social networks (Facebook Pixel).\n\nYou can change your preferences at any time by clearing your browser cookies, which will cause the banner to appear again." },
-      { title: "8. Your rights", content: "Under the GDPR you can exercise the following rights:\n\n• Access: find out what data we process about you.\n• Rectification: correct inaccurate data.\n• Erasure: request deletion of your data when it is no longer necessary.\n• Objection and restriction: object to processing or request that it be limited.\n• Portability: receive your data in electronic format.\n\nYou can exercise these rights by contacting us through the appointment request form, expressly stating the right you wish to exercise. You also have the right to lodge a complaint with the relevant data protection authority." },
+      { title: "8. Your rights (GDPR)", content: "Under the GDPR you may at any time exercise your rights of access, rectification, erasure, restriction of processing, data portability, and objection.\n\nYou can exercise these rights by sending an email to reservas.efatattoo@gmail.com with the subject line «Data Protection», specifying the right you wish to exercise and attaching a copy of your ID (DNI/NIE/passport) to verify your identity. You also have the right to lodge a complaint with the Spanish Data Protection Agency (AEPD, www.aepd.es) if you consider that your rights have not been properly addressed." },
       { title: "9. Security", content: "We adopt appropriate technical and organisational measures to protect your data against unauthorised access, accidental loss or destruction, in accordance with the level of risk of the processing." },
       { title: "10. Changes", content: "This policy may be updated to adapt to legal or functional changes to the site. The date of the last modification will be indicated at the bottom of this page. We recommend reviewing it periodically." },
     ],
@@ -361,7 +368,7 @@ const en: Translations = {
 
   legal: {
     sections: [
-      { title: "1. Owner identification", content: "This website (hereinafter, «the Site») is owned by Enric (artistic name EFA Tattoo), a self-employed professional in the artistic and tattooing sector, based in Barcelona, Spain.\n\nThis legal notice governs access to and use of the Site, which the user accepts expressly and without reservation from the moment they access it." },
+      { title: "1. Owner identification (Art. 10 LSSI-CE)", content: "In compliance with Article 10 of Spanish Law 34/2002 of July 11 on Information Society Services and Electronic Commerce (LSSI-CE), the identifying details of the website owner are set out below:\n\n• Owner: Enric Farrés Alexandri (self-employed professional)\n• Commercial and artistic name: EFA Tattoo\n• Tax ID (NIF): 47813682V\n• Registered address: Passatge Pare Benet nº 1, 2ª, 08530 La Garriga (Barcelona), Spain\n• Contact email: reservas.efatattoo@gmail.com\n• Contact phone: +34 673 749 752\n• Activity: Artistic tattooing services and specialized training (EFA Academy)\n• Website: https://www.efa-tattoo.com\n\nAccess and use of this website confers the status of user, implying full and unreserved acceptance of all provisions included in this Legal Notice." },
       { title: "2. Purpose and activity", content: "The purpose of the Site is to present the artistic work of tattoo artist Enric under the EFA Tattoo brand, to collect appointment requests for tattoo sessions and to promote training activities (EFA Academy).\n\nThe published information is for information purposes only and does not, in itself, constitute a binding contractual offer." },
       { title: "3. Conditions of use", content: "The user undertakes to make appropriate use of the Site in accordance with the law, morality and public order, and in particular to:\n\n• Not use the Site for illegal activities or activities contrary to the rights of third parties.\n• Not introduce or disseminate false, defamatory, offensive content or content that infringes intellectual property rights.\n• Not carry out actions that could damage, disable or overload the Site.\n\nFailure to comply with these conditions may result in denial of access without prior notice." },
       { title: "4. Intellectual and industrial property", content: "All content on the Site — including, without limitation, texts, photographs, illustrations, logos, graphic design and source code — is the property of the owner or third parties who have authorised its use, and is protected by Spanish and international intellectual and industrial property law.\n\nReproduction, distribution, public communication or transformation without prior written authorisation from the owner is expressly prohibited.\n\nTattoo images show original works by EFA Tattoo; their disclosure for purposes other than personal or informational use requires express authorisation." },
@@ -370,6 +377,39 @@ const en: Translations = {
       { title: "7. Cookies", content: "The Site may use its own and third-party cookies. In any case, analytical and marketing cookies will only be activated with the prior consent of the user, as described in the Privacy Policy and in the cookie banner shown when first accessing the site." },
       { title: "8. Applicable law and jurisdiction", content: "This legal notice is governed by Spanish law. For any dispute arising from access to or use of the Site, the parties submit, expressly waiving any other jurisdiction that may apply to them, to the jurisdiction of the Courts of Barcelona." },
       { title: "9. Changes", content: "The owner reserves the right to modify, at any time and without prior notice, the presentation, configuration and content of the Site, as well as this legal notice. Users are advised to review it periodically." },
+    ],
+  },
+
+  refundPolicy: {
+    sections: [
+      {
+        title: "1. Scope of application",
+        content: "This Refund and Cancellation Policy governs the terms applicable to reservations made through this website or through direct contact channels (WhatsApp or email) for training services at EFA Academy and tattoo services at EFA Tattoo.",
+      },
+      {
+        title: "2. Seminar and training reservations (EFA Academy)",
+        content: "Seminars and educational activities at EFA Academy are held in person in strictly limited small groups (maximum 4 students per session) in order to guarantee premium quality personalized instruction, preparation of consumable supplies, sterilized workstations, and coordination of real-skin live models.\n\nDue to these logistical, organizational, and scheduling commitments, seminar booking cancellations do not include refund of the amount paid if the cancellation is due to reasons external to the training. Once payment is confirmed, the seat is permanently blocked and reserved exclusively, turning down other applicant artists.",
+      },
+      {
+        title: "3. Cancellation and rescheduling policy",
+        content: "If a student cancels or cannot attend the seminar due to reasons external to the training, the reservation will not include a refund under any circumstances.\n\nIn this situation, the only option that may be offered to the student is rescheduling the training to a subsequent session, subject to vacancy availability and provided that the inability to attend was communicated with sufficient advance notice.",
+      },
+      {
+        title: "4. Cancellation or postponement by EFA Tattoo",
+        content: "In the exceptional event that a seminar must be cancelled or postponed due to circumstances beyond our control or force majeure attributable to the studio (trainer illness or major facility issues), registered students will be offered:\n\n• Priority enrollment in the rescheduled dates for the seminar.\n• Or, if the student cannot attend the newly proposed dates, a full refund of the reservation fee paid.",
+      },
+      {
+        title: "5. Tattoo appointment deposits",
+        content: "For tattoo session bookings, deposits paid cover custom design preparation time and reserve exclusive artist availability. This deposit is non-refundable in the event of voluntary cancellation or failure to appear on the scheduled appointment date.",
+      },
+      {
+        title: "6. Statutory exception to the right of withdrawal",
+        content: "Pursuant to Article 103, paragraphs (a) and (l) of Spanish Royal Legislative Decree 1/2007, of November 16 (General Law for the Protection of Consumers and Users), the right of withdrawal does not apply to service contracts whose performance has begun or to contracts related to leisure or training services providing for a specific date or period of performance.",
+      },
+      {
+        title: "7. Contact and support",
+        content: "For any questions, requests, or notices regarding seminar bookings, appointments, or rescheduling, you can contact us at:\n\n• Owner: Enric Farrés Alexandri (EFA Tattoo)\n• Email: reservas.efatattoo@gmail.com\n• Phone / WhatsApp: +34 673 749 752\n• Registered address: Passatge Pare Benet nº 1, 2ª, 08530 La Garriga (Barcelona), Spain",
+      },
     ],
   },
 };

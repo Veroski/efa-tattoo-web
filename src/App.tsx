@@ -9,6 +9,7 @@ import HeroSection from "@/components/home/HeroSection";
 import Header from "@/components/layout/Header";
 import AvisoLegalPage from "@/components/legal/AvisoLegalPage";
 import PrivacidadPage from "@/components/legal/PrivacidadPage";
+import PoliticaDevolucionesPage from "@/components/legal/PoliticaDevolucionesPage";
 import CookieBanner from "@/components/shared/CookieBanner";
 import FooterStrip from "@/components/shared/FooterStrip";
 import LocationSection from "@/components/shared/LocationSection";
@@ -357,6 +358,18 @@ function AvisoLegalPageWrapper() {
   );
 }
 
+function PoliticaDevolucionesPageWrapper() {
+  return (
+    <PageShell
+      title="Política de Devoluciones"
+      description="Política de devoluciones y cancelaciones de EFA Tattoo y EFA Academy. Información y condiciones sobre la reserva de seminarios y sesiones."
+      canonical={`${BASE_URL}/politica-devoluciones`}
+    >
+      <PoliticaDevolucionesPage />
+    </PageShell>
+  );
+}
+
 function TattooCarePageWrapper() {
   return (
     <PageShell
@@ -409,6 +422,7 @@ export default function App() {
         <Route path="/academy" element={<AcademyPageWrapper />} />
         <Route path="/privacidad" element={<PrivacidadPageWrapper />} />
         <Route path="/aviso-legal" element={<AvisoLegalPageWrapper />} />
+        <Route path="/politica-devoluciones" element={<PoliticaDevolucionesPageWrapper />} />
         <Route path="/cuidados-tatuaje" element={<TattooCarePageWrapper />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

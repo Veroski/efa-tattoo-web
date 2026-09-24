@@ -1,5 +1,6 @@
-﻿import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { useScroll, useTransform } from "framer-motion";
@@ -385,6 +386,9 @@ function AcademyForm() {
       if (!response.ok) throw new Error("Request failed");
       setStatus("success");
       setFormData(initialForm);
+      if (typeof (window as any).fbq === "function") {
+        (window as any).fbq("track", "Lead", { content_name: "Academy" });
+      }
     } catch {
       setStatus("error");
     }
@@ -569,6 +573,16 @@ function AcademyForm() {
           )}
         </button>
       </div>
+      <p className="!mt-4 text-[0.68rem] leading-relaxed text-white/40 tracking-wide">
+        * {t("academy.refundNotice")}{" "}
+        <Link
+          to="/politica-devoluciones"
+          className="underline hover:text-[#c9b99a] transition-colors"
+        >
+          {t("academy.refundNoticeLink")}
+        </Link>
+        .
+      </p>
     </form>
   );
 }

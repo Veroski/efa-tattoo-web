@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
@@ -10,9 +10,39 @@ interface CookiePreferences {
 
 const STORAGE_KEY = "efa_cookie_consent";
 
-function loadScripts(prefs: CookiePreferences) {
-  // Google Analytics (GA4) — replace G-XXXXXXXXXX with your actual ID
-  const GA_ID = (window as any).__GA_ID__ || "G-XXXXXXXXXX";
+declare global {
+  interface Window {
+    __GA_ID__?: string;
+    __FB_PIXEL_ID__?: string;
+    fbq?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function clearCookies(cookiePrefixes: string[]) {
+  if (typeof document === "undefined") return;
+  const cookies = document.cookie.split(";");
+  const hostname = window.location.hostname;
+  const parts = hostname.split(".");
+  const domains = ["", hostname, `.${hostname}`];
+  if (parts.length > 1) {
+    domains.push(`.${parts.slice(-2).join(".")}`);
+  }
+
+  for (const c of cookies) {
+    const name = c.split("=")[0].trim();
+    if (cookiePrefixes.some((prefix) => name === prefix || name.startsWith(prefix))) {
+      for (const domain of domains) {
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;${domain ? ` domain=${domain};` : ""}`;
+      }
+    }
+  }
+}
+
+function applyPreferences(prefs: CookiePreferences) {
+  // Google Analytics (GA4)
+  const GA_ID = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GA_ID || window.__GA_ID__ || "G-XXXXXXXXXX";
   if (prefs.analytics && GA_ID !== "G-XXXXXXXXXX") {
     if (!document.getElementById("ga-script")) {
       const script = document.createElement("script");
@@ -31,10 +61,17 @@ function loadScripts(prefs: CookiePreferences) {
       `;
       document.head.appendChild(inline);
     }
+  } else if (!prefs.analytics) {
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", { analytics_storage: "denied" });
+    }
+    document.getElementById("ga-script")?.remove();
+    document.getElementById("ga-inline")?.remove();
+    clearCookies(["_ga", "_gid", "_gat", "AMP_TOKEN"]);
   }
 
   // Facebook Pixel
-  const FB_PIXEL_ID = (window as any).__FB_PIXEL_ID__ || "135320694773663";
+  const FB_PIXEL_ID = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_FB_PIXEL_ID || window.__FB_PIXEL_ID__ || "135320694773663";
   if (prefs.marketing) {
     if (!document.getElementById("fb-pixel-script")) {
       const inline = document.createElement("script");
@@ -52,7 +89,15 @@ function loadScripts(prefs: CookiePreferences) {
         fbq('track', 'PageView');
       `;
       document.head.appendChild(inline);
+    } else if (typeof window.fbq === "function") {
+      window.fbq("consent", "grant");
     }
+  } else if (!prefs.marketing) {
+    if (typeof window.fbq === "function") {
+      window.fbq("consent", "revoke");
+    }
+    document.getElementById("fb-pixel-script")?.remove();
+    clearCookies(["_fbp", "_fbc"]);
   }
 }
 
@@ -94,6 +139,8 @@ function Toggle({
 
 export default function CookieBanner() {
   const { t } = useTranslation();
+  const location = useLocation();
+  const isFirstRender = useRef(true);
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [prefs, setPrefs] = useState<CookiePreferences>({
@@ -104,31 +151,79 @@ export default function CookieBanner() {
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      const parsed = JSON.parse(saved) as CookiePreferences;
-      loadScripts(parsed);
+      try {
+        const parsed = JSON.parse(saved) as CookiePreferences;
+        setPrefs(parsed);
+        applyPreferences(parsed);
+      } catch {
+        applyPreferences({ analytics: false, marketing: false });
+      }
     } else {
       // Small delay so it doesn't flash on first paint
-      const t = setTimeout(() => setVisible(true), 1200);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => setVisible(true), 1200);
+      return () => clearTimeout(timer);
     }
   }, []);
 
+  // Listen for open-cookie-banner custom event from footer or privacy page
+  useEffect(() => {
+    const handleOpen = () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved) as CookiePreferences;
+          setPrefs(parsed);
+        } catch {}
+      }
+      setExpanded(true);
+      setVisible(true);
+    };
+
+    window.addEventListener("open-cookie-banner", handleOpen);
+    return () => window.removeEventListener("open-cookie-banner", handleOpen);
+  }, []);
+
+  // Track SPA navigation on route changes
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    try {
+      const parsed = JSON.parse(saved) as CookiePreferences;
+      if (parsed.marketing && typeof window.fbq === "function") {
+        window.fbq("track", "PageView");
+      }
+      if (parsed.analytics && typeof window.gtag === "function") {
+        window.gtag("event", "page_view", {
+          page_path: location.pathname + location.search,
+          page_title: document.title,
+        });
+      }
+    } catch {}
+  }, [location.pathname, location.search]);
+
   function acceptAll() {
     const all: CookiePreferences = { analytics: true, marketing: true };
+    setPrefs(all);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-    loadScripts(all);
+    applyPreferences(all);
     setVisible(false);
   }
 
   function rejectAll() {
     const none: CookiePreferences = { analytics: false, marketing: false };
+    setPrefs(none);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(none));
+    applyPreferences(none);
     setVisible(false);
   }
 
   function saveCustom() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
-    loadScripts(prefs);
+    applyPreferences(prefs);
     setVisible(false);
   }
 

@@ -44,6 +44,11 @@ const ROUTES = {
     description: "Aviso legal de EFA Tattoo Barcelona. Condiciones de uso del sitio web, propiedad intelectual y normativa aplicable.",
     canonical: `${BASE}/aviso-legal`,
   },
+  "/politica-devoluciones": {
+    title: "Política de Devoluciones · EFA Tattoo Barcelona",
+    description: "Política de devoluciones de EFA Tattoo y EFA Academy. Información y condiciones sobre la reserva de seminarios y sesiones.",
+    canonical: `${BASE}/politica-devoluciones`,
+  },
   "/cuidados-tatuaje": {
     title: "Cuidados del Tatuaje · Guía Fine Line · EFA Tattoo Barcelona",
     description: "Cómo cuidar tu tatuaje fine line día a día: lavado, hidratación, qué evitar durante la cicatrización y señales de alarma. Guía de EFA Tattoo Barcelona.",

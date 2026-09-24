@@ -74,6 +74,21 @@ export default function FooterStrip() {
             >
               {t("footer.avisoLegal")}
             </Link>
+            <span className="text-white/15" aria-hidden="true">·</span>
+            <Link
+              to="/politica-devoluciones"
+              className="text-white/25 text-[0.62rem] tracking-[0.2em] uppercase hover:text-white/50 transition-colors"
+            >
+              {t("footer.devoluciones")}
+            </Link>
+            <span className="text-white/15" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-banner"))}
+              className="text-white/25 text-[0.62rem] tracking-[0.2em] uppercase hover:text-white/50 transition-colors cursor-pointer"
+            >
+              {t("footer.cookies")}
+            </button>
           </nav>
         </div>
       </div>
