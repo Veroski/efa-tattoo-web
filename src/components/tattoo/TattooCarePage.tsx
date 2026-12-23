@@ -99,7 +99,7 @@ export default function TattooCarePage() {
               transition={{ duration: 0.5, delay: index * 0.04, ease: "easeOut" }}
               className="border-l border-white/10 pl-6"
             >
-              <p className="text-[#c9b99a] text-[0.68rem] tracking-[0.35em] uppercase mb-3">
+              <p className="text-[#c9b99a] text-label tracking-[0.35em] uppercase mb-3">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h2 className="text-white/90 text-xl font-light tracking-[0.08em] mb-5">
@@ -126,7 +126,7 @@ export default function TattooCarePage() {
           <p className="text-white/75 text-lg font-light leading-relaxed">
             Gracias por confiar en mí. Cuida tu tatuaje como yo he cuidado cada línea.
           </p>
-          <p className="text-[#c9b99a] text-[0.7rem] tracking-[0.35em] uppercase mt-5">
+          <p className="text-[#c9b99a] text-label tracking-[0.35em] uppercase mt-5">
             Enric · EFA Tattoo
           </p>
         </motion.div>

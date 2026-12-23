@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { SERVICES, SERVICE_KEYS } from "@/content/services";
+import { useLang } from "@/i18n";
+import { pagePath } from "@/seo/pages";
 
 export default function FooterStrip() {
   const { t } = useTranslation();
+  const lang = useLang();
   const year = new Date().getFullYear();
 
   // Every key page links from every page — the internal-linking signal Google uses
@@ -38,7 +42,7 @@ export default function FooterStrip() {
                 )}
                 <Link
                   to={link.to}
-                  className="text-white/50 text-[0.7rem] tracking-[0.3em] uppercase hover:text-white/80 transition-colors"
+                  className="text-white/70 text-label tracking-[0.3em] uppercase hover:text-white/80 transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -49,35 +53,50 @@ export default function FooterStrip() {
               href="https://instagram.com/efa_tattoo"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/50 text-[0.7rem] tracking-[0.3em] uppercase hover:text-white/80 transition-colors"
+              className="text-white/70 text-label tracking-[0.3em] uppercase hover:text-white/80 transition-colors"
             >
               Instagram
             </a>
           </nav>
         </div>
 
+        <nav
+          aria-label={t("footer.servicios")}
+          className="mb-8 flex flex-col items-center justify-center gap-x-10 gap-y-3 text-sm md:flex-row"
+        >
+          {SERVICE_KEYS.map((key) => (
+            <Link key={key} to={pagePath(key, lang)} className="text-white/70 transition-colors hover:text-white">
+              {SERVICES[lang][key].name}
+            </Link>
+          ))}
+        </nav>
+
+        <address className="mb-8 text-center text-sm not-italic text-white/60">
+          EFA Tattoo · Summit Tattoo &amp; Piercing Barcelona, Carrer de Bonavista, 8, Gràcia, 08012 Barcelona
+        </address>
+
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 border-t border-white/5 pt-6">
-          <p className="text-white/30 text-[0.65rem] tracking-wide">
+          <p className="text-white/60 text-label tracking-wide">
             {t("footer.copyright", { year })}
           </p>
-          <nav aria-label="Legal" className="flex items-center gap-4">
+          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link
               to="/privacidad"
-              className="text-white/25 text-[0.62rem] tracking-[0.2em] uppercase hover:text-white/50 transition-colors"
+              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors"
             >
               {t("footer.privacidad")}
             </Link>
             <span className="text-white/15" aria-hidden="true">·</span>
             <Link
               to="/aviso-legal"
-              className="text-white/25 text-[0.62rem] tracking-[0.2em] uppercase hover:text-white/50 transition-colors"
+              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors"
             >
               {t("footer.avisoLegal")}
             </Link>
             <span className="text-white/15" aria-hidden="true">·</span>
             <Link
               to="/politica-devoluciones"
-              className="text-white/25 text-[0.62rem] tracking-[0.2em] uppercase hover:text-white/50 transition-colors"
+              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors"
             >
               {t("footer.devoluciones")}
             </Link>
@@ -85,7 +104,7 @@ export default function FooterStrip() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-banner"))}
-              className="text-white/25 text-[0.62rem] tracking-[0.2em] uppercase hover:text-white/50 transition-colors cursor-pointer"
+              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors cursor-pointer"
             >
               {t("footer.cookies")}
             </button>

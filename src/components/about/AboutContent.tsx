@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -50,19 +49,6 @@ const fadeUp = {
  * Canonical Person node for Enric. The @id is referenced as the author from
  * /gallery and /cuidados-tatuaje, so keep it stable.
  */
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://www.efa-tattoo.com/#enric",
-  "name": "Enric",
-  "jobTitle": "Tattoo Artist",
-  "description": "Tatuador especializado en fine line y micro-realismo en Barcelona, con formación de enfermero y más de 7 años de experiencia.",
-  "worksFor": { "@id": "https://www.efa-tattoo.com/#business" },
-  "url": "https://www.efa-tattoo.com/about",
-  "sameAs": ["https://www.instagram.com/efa_tattoo"],
-  "knowsAbout": ["Fine line tattoo", "Microrealismo", "Tatuaje Barcelona"],
-};
-
 export default function AboutContent() {
   const { t } = useTranslation();
   const intro = t("about.intro", { returnObjects: true }) as string[];
@@ -70,9 +56,6 @@ export default function AboutContent() {
 
   return (
     <>
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
-      </Helmet>
       <div className="overflow-hidden">
 
         {/* ─── 1. HERO ─── */}
@@ -82,7 +65,7 @@ export default function AboutContent() {
             <div className="relative z-10 md:pr-20 space-y-8">
               <motion.p
                 {...fadeUp}
-                className="text-[#c9b99a] text-[0.7rem] tracking-[0.6em] uppercase"
+                className="text-[#c9b99a] text-label tracking-[0.6em] uppercase"
               >
                 {t("about.eyebrow")}
               </motion.p>
@@ -132,7 +115,7 @@ export default function AboutContent() {
 
             <motion.p
               {...fadeUp}
-              className="text-white/40 text-[0.7rem] tracking-[0.6em] uppercase mb-10"
+              className="text-white/40 text-label tracking-[0.6em] uppercase mb-10"
             >
               {t("about.specialtyEyebrow")}
             </motion.p>
@@ -176,7 +159,7 @@ export default function AboutContent() {
                       transition={{ duration: 0.5, delay: i * 0.12 }}
                       className="grid grid-cols-[2.8rem_1fr] gap-4 border-t border-white/10 py-7"
                     >
-                      <span className="text-[#c9b99a] text-[0.7rem] tracking-[0.3em] pt-[3px]">
+                      <span className="text-[#c9b99a] text-label tracking-[0.3em] pt-[3px]">
                         {item.num}
                       </span>
                       <div className="space-y-2">
@@ -267,7 +250,7 @@ export default function AboutContent() {
                 <div className="space-y-6">
                   <motion.p
                     {...fadeUp}
-                    className="text-white/40 text-[0.7rem] tracking-[0.55em] uppercase"
+                    className="text-white/40 text-label tracking-[0.55em] uppercase"
                   >
                     {t("about.academyEyebrow")}
                   </motion.p>
@@ -349,7 +332,7 @@ export default function AboutContent() {
                 {t("about.finalTitle")}
               </h2>
               <p className="text-white/60 text-sm leading-relaxed font-light tracking-wide">
-                Ponte en contacto para comenzar tu proceso, ya sea a través de un tatuaje o de nuestros seminarios de formación.
+                {t("about.finalText")}
               </p>
             </div>
 
@@ -358,8 +341,8 @@ export default function AboutContent() {
                 to="/tattoo"
                 className="group relative flex items-center justify-center overflow-hidden border border-[#c9b99a] bg-[#c9b99a] py-4 transition-all duration-500 hover:bg-transparent w-full"
               >
-                <span className="relative z-10 pl-[0.45em] text-[0.7rem] uppercase tracking-[0.45em] text-[#141210] transition-colors duration-300 group-hover:text-[#c9b99a]">
-                  Pedir Cita
+                <span className="relative z-10 pl-[0.45em] text-label uppercase tracking-[0.45em] text-[#141210] transition-colors duration-300 group-hover:text-[#c9b99a]">
+                  {t("about.bookingCta")}
                 </span>
               </Link>
 
@@ -368,8 +351,8 @@ export default function AboutContent() {
                 className="group relative flex items-center justify-center overflow-hidden border border-white/20 bg-transparent py-4 transition-all duration-500 hover:border-[#c9b99a]/50 w-full"
               >
                 <div className="absolute inset-0 translate-y-[101%] bg-white/5 transition-transform duration-500 group-hover:translate-y-0" />
-                <span className="relative z-10 pl-[0.45em] text-[0.7rem] uppercase tracking-[0.45em] text-white/80 transition-colors duration-300 group-hover:text-[#c9b99a]">
-                  Ver Academia
+                <span className="relative z-10 pl-[0.45em] text-label uppercase tracking-[0.45em] text-white/80 transition-colors duration-300 group-hover:text-[#c9b99a]">
+                  {t("about.academyCta")}
                 </span>
               </Link>
             </div>

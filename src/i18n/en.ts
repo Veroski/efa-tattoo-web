@@ -43,7 +43,7 @@ const en: Translations = {
     passionTitle: "Passion for\ntattooing",
     features: [
       { num: "01", title: "Unique designs", body: "I design each tattoo in a personalised way to turn personal stories into a fine, precise and intentional line." },
-      { num: "02", title: "Technical precision", body: "I combine my medical training with artistic mastery in every piece. I have spent over seven years perfecting my technique." },
+      { num: "02", title: "Technical precision", body: "I combine my nursing training with artistic mastery in every piece. I have spent over eight years perfecting my technique." },
       { num: "03", title: "Personal connection", body: "Every tattoo is born from a real collaboration between your vision and my judgement to build a piece that makes sense." },
     ],
     bookingCta: "Book appointment",
@@ -102,7 +102,7 @@ const en: Translations = {
     reviewsSubtitle: "5.0 · 11 Google reviews",
     locationEyebrow: "The studio",
     locationTitle: "How to get here",
-    locationDesc: "The studio sits in the heart of L'Eixample, Barcelona: well connected by metro and a few minutes from Diagonal. We always work by appointment.",
+    locationDesc: "The studio is in the Gràcia neighbourhood of Barcelona. We always work by appointment.",
     locationQuote: '"A calm, private space designed so every session runs unhurried and to the highest hygiene standards."',
   },
 
@@ -128,7 +128,7 @@ const en: Translations = {
   },
 
   academy: {
-    heroEyebrow: "EFA Tattoo Seminar",
+    heroEyebrow: "Fine line tattoo course in Barcelona",
     heroTitle: "Fine Line\nSeminars",
     heroSubtitle: "Two studio days to refine your technique, build judgement and leave with a method you can feel in every line.",
     heroCta: "More information",
@@ -189,9 +189,9 @@ const en: Translations = {
     locationEyebrow: "The space",
     locationTitle: "EFA Tattoo Studio",
     locationDesc: "A creative space designed for concentration, technical precision and professional work throughout the weekend.",
-    locationCity: "Barcelona, Spain",
-    locationAddress: "Carrer Còrsega 163",
-    locationDistrict: "L'Eixample, Barcelona",
+    locationCity: "Summit Tattoo & Piercing Barcelona",
+    locationAddress: "Carrer de Bonavista, 8",
+    locationDistrict: "Gràcia, 08012 Barcelona",
     locationQuote: '"A creative space designed for inspiration, with careful lighting and top-level equipment."',
     locationDirections: "Get directions",
     locationCopy: "Copy address",
@@ -321,6 +321,7 @@ const en: Translations = {
   footer: {
     reservar: "Book appointment",
     galeria: "Gallery",
+    servicios: "Tattoos",
     sobreEnric: "About Enric",
     academia: "Academy",
     cuidados: "Aftercare",
@@ -334,10 +335,10 @@ const en: Translations = {
   pages: {
     aboutTitle: "Meet Enric",
     galleryTitle: "Gallery",
-    gallerySubtitle: "400 selected works",
+    gallerySubtitle: "400 tattoos by Enric",
     tattooTitle: "Book appointment",
-    tattooSubtitle: "Session request",
-    notFoundTitle: "Not Found",
+    tattooSubtitle: "Fine line and micro-realism tattoos in Barcelona",
+    notFoundTitle: "Page not found",
     notFoundSubtitle: "The route you are looking for does not exist",
     notFoundText: "This route does not exist. Go back to the home page to continue browsing.",
     notFoundLink: "Back to home",

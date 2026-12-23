@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
+import { faqNode } from "@/seo/schemas";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
 import { motion } from "framer-motion";
@@ -132,7 +133,7 @@ const sectionWidth = "px-[4vw] max-w-[1500px] mx-auto";
 const inputClass =
   "w-full border border-white/12 bg-[#161311] px-4 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-white/28 focus:border-[#c9b99a]/65";
 const legendClass =
-  "mb-1.5 block text-[0.65rem] uppercase tracking-[0.3em] text-white/60";
+  "mb-1.5 block text-label uppercase tracking-[0.3em] text-white/60";
 
 function SectionHeading({
   eyebrow,
@@ -151,7 +152,7 @@ function SectionHeading({
       className={`space-y-4 ${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}
     >
       {eyebrow && (
-        <p className="text-[0.72rem] uppercase tracking-[0.45em] text-[#c9b99a]">
+        <p className="text-label uppercase tracking-[0.45em] text-[#c9b99a]">
           {eyebrow}
         </p>
       )}
@@ -328,7 +329,7 @@ function SegmentedChoices<T extends string>({
               required
               className="sr-only"
             />
-            <span className="block text-[0.72rem] uppercase tracking-[0.3em]">
+            <span className="block text-label uppercase tracking-[0.3em]">
               {option.label}
             </span>
           </label>
@@ -397,7 +398,7 @@ function AcademyForm() {
   if (status === "success") {
     return (
       <div className="py-12 text-center">
-        <p className="text-[0.68rem] uppercase tracking-[0.45em] text-[#c9b99a]">
+        <p className="text-label uppercase tracking-[0.45em] text-[#c9b99a]">
           {t("academy.successLabel")}
         </p>
         <h3
@@ -412,7 +413,7 @@ function AcademyForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 inline-flex items-center justify-center border border-white/18 px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.35em] text-white/65 transition-colors hover:border-white/35 hover:text-white"
+          className="mt-6 inline-flex items-center justify-center border border-white/18 px-5 py-2.5 text-label uppercase tracking-[0.35em] text-white/65 transition-colors hover:border-white/35 hover:text-white"
         >
           {t("academy.successReset")}
         </button>
@@ -473,7 +474,7 @@ function AcademyForm() {
 
       <div className="flex items-center gap-3 !mt-4">
         <div className="h-px flex-1 bg-white/8" />
-        <span className="text-[0.58rem] uppercase tracking-[0.4em] text-white/24">
+        <span className="text-label uppercase tracking-[0.4em] text-white/24">
           {t("academy.formSituacion")}
         </span>
         <div className="h-px flex-1 bg-white/8" />
@@ -519,7 +520,7 @@ function AcademyForm() {
 
       <div className="flex items-center gap-3 !mt-4">
         <div className="h-px flex-1 bg-white/8" />
-        <span className="text-[0.58rem] uppercase tracking-[0.4em] text-white/24">
+        <span className="text-label uppercase tracking-[0.4em] text-white/24">
           {t("academy.formDisponibilidad")}
         </span>
         <div className="h-px flex-1 bg-white/8" />
@@ -555,13 +556,13 @@ function AcademyForm() {
       )}
 
       <div className="!mt-4 flex flex-col gap-3 border-t border-white/8 pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.65rem] leading-relaxed tracking-wide text-white/32">
+        <p className="text-label leading-relaxed tracking-wide text-white/32">
           {t("academy.formConsent")}
         </p>
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex items-center justify-center gap-2.5 border border-[#c9b99a] px-7 py-3 text-[0.72rem] uppercase tracking-[0.38em] text-[#c9b99a] transition-colors hover:bg-[#c9b99a] hover:text-[#141210] disabled:cursor-not-allowed disabled:opacity-70 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2.5 border border-[#c9b99a] px-7 py-3 text-label uppercase tracking-[0.38em] text-[#c9b99a] transition-colors hover:bg-[#c9b99a] hover:text-[#141210] disabled:cursor-not-allowed disabled:opacity-70 whitespace-nowrap"
         >
           {status === "loading" ? (
             <>
@@ -573,7 +574,7 @@ function AcademyForm() {
           )}
         </button>
       </div>
-      <p className="!mt-4 text-[0.68rem] leading-relaxed text-white/40 tracking-wide">
+      <p className="!mt-4 text-label leading-relaxed text-white/40 tracking-wide">
         * {t("academy.refundNotice")}{" "}
         <Link
           to="/politica-devoluciones"
@@ -596,47 +597,24 @@ const courseSchema = {
   "provider": { "@type": "Organization", "name": "EFA Tattoo", "url": "https://www.efa-tattoo.com" },
   "courseMode": "onsite",
   "educationalLevel": "Advanced",
+  "inLanguage": "es",
+  "about": ["Tatuaje fine line", "Línea fina", "Microrealismo"],
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "onsite",
     "location": {
       "@type": "Place",
-      "name": "EFA Tattoo Studio",
+      "name": "Summit Tattoo & Piercing Barcelona",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Carrer Còrsega 163",
+        "streetAddress": "Carrer de Bonavista, 8",
         "addressLocality": "Barcelona",
+        "addressRegion": "Catalonia",
+        "postalCode": "08012",
         "addressCountry": "ES"
       }
     }
   }
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿El seminario EFA es para principiantes?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No, requiere experiencia mínima. No es un curso de iniciación para aprender a tatuar desde cero." }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Tatúo en piel real durante el seminario?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sí, todos los alumnos trabajan en modelo real el segundo día bajo supervisión directa de Enric." }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Debo llevar mi propio material al seminario?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Solo necesitas llevar tu máquina y fuente. El resto está incluido: fungibles y caja de agujas FineLine." }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Se entrega certificado oficial al finalizar el seminario?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sí, certificado oficial firmado por EFA Tattoo con reconocimiento de nivel profesional." }
-    },
-  ]
 };
 
 export default function AcademyPage() {
@@ -672,7 +650,7 @@ export default function AcademyPage() {
     <div className="min-h-screen bg-[#141210] text-white">
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", ...faqNode(faqs) })}</script>
       </Helmet>
       <Header />
 
@@ -693,7 +671,7 @@ export default function AcademyPage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-[0.72rem] uppercase tracking-[0.55em] text-[#c9b99a]"
+              className="text-label uppercase tracking-[0.55em] text-[#c9b99a]"
             >
               {t("academy.heroEyebrow")}
             </motion.p>
@@ -724,7 +702,7 @@ export default function AcademyPage() {
             >
               <a
                 href="#academy-contact"
-                className="inline-flex items-center justify-center border border-[#c9b99a] px-10 py-4 text-[0.76rem] uppercase tracking-[0.42em] text-[#c9b99a] transition-colors hover:bg-[#c9b99a] hover:text-[#141210]"
+                className="inline-flex items-center justify-center border border-[#c9b99a] px-10 py-4 text-label uppercase tracking-[0.42em] text-[#c9b99a] transition-colors hover:bg-[#c9b99a] hover:text-[#141210]"
               >
                 {t("academy.heroCta")}
               </a>
@@ -761,7 +739,7 @@ export default function AcademyPage() {
               alt="Material preparado para la práctica de tatuaje"
               className="col-span-6 col-start-7 -mt-20 aspect-[3/4] border-4 border-[#1a1714] md:-mt-28"
             />
-            <div className="col-span-5 self-end pb-4 text-[0.65rem] uppercase leading-relaxed tracking-[0.32em] text-[#c9b99a]/75">
+            <div className="col-span-5 self-end pb-4 text-label uppercase leading-relaxed tracking-[0.32em] text-[#c9b99a]/75">
               Técnica, criterio<br />y acompañamiento real.
             </div>
           </div>
@@ -830,7 +808,7 @@ export default function AcademyPage() {
             <motion.article {...fadeUp} className="group relative isolate overflow-hidden bg-[#171411] p-8 md:p-10">
               <motion.img src={ACADEMY_STORY_IMAGES.technique} alt="" aria-hidden="true" initial={{ y: -18 }} whileInView={{ y: 18 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.2, ease: "easeOut" }} className="absolute -inset-8 -z-10 h-[calc(100%+4rem)] w-[calc(100%+4rem)] max-w-none object-cover object-center opacity-[0.14] transition duration-700 group-hover:scale-105 group-hover:opacity-[0.22]" />
               <div className="absolute inset-0 -z-10 bg-[#171411]/72" />
-              <p className="text-[0.72rem] uppercase tracking-[0.45em] text-[#c9b99a]">
+              <p className="text-label uppercase tracking-[0.45em] text-[#c9b99a]">
                 {t("academy.day1Label")}
               </p>
               <h3
@@ -856,7 +834,7 @@ export default function AcademyPage() {
             >
               <motion.img src={ACADEMY_STORY_IMAGES.livePractice} alt="" aria-hidden="true" initial={{ y: 18 }} whileInView={{ y: -18 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.2, ease: "easeOut" }} className="absolute -inset-8 -z-10 h-[calc(100%+4rem)] w-[calc(100%+4rem)] max-w-none object-cover object-center opacity-[0.14] transition duration-700 group-hover:scale-105 group-hover:opacity-[0.22]" />
               <div className="absolute inset-0 -z-10 bg-[#171411]/72" />
-              <p className="text-[0.72rem] uppercase tracking-[0.45em] text-[#c9b99a]">
+              <p className="text-label uppercase tracking-[0.45em] text-[#c9b99a]">
                 {t("academy.day2Label")}
               </p>
               <h3
@@ -900,7 +878,7 @@ export default function AcademyPage() {
                 transition={{ duration: 0.55, delay: index * 0.05 }}
                 className="flex items-start gap-4 bg-[#141210] p-6 text-sm leading-relaxed tracking-wide text-white/68"
               >
-                <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center border border-[#c9b99a]/30 text-[0.62rem] text-[#c9b99a]">
+                <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center border border-[#c9b99a]/30 text-label text-[#c9b99a]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <p className="pt-0.5">{item}</p>
@@ -913,7 +891,7 @@ export default function AcademyPage() {
             transition={{ duration: 0.65, delay: 0.16 }}
             className="mx-auto mt-8 max-w-3xl border border-white/8 bg-[#141210] px-7 py-6 text-sm leading-relaxed tracking-wide text-white/58"
           >
-            <p className="text-[0.72rem] uppercase tracking-[0.32em] text-[#c9b99a]">
+            <p className="text-label uppercase tracking-[0.32em] text-[#c9b99a]">
               {t("academy.profileNote")}
             </p>
             <p className="mt-3">
@@ -932,7 +910,7 @@ export default function AcademyPage() {
         <div className={sectionWidth}>
           <div className="mx-auto max-w-3xl">
             <div className="mb-5 text-center">
-              <p className="text-[0.68rem] uppercase tracking-[0.5em] text-[#c9b99a]">{t("academy.contactEyebrow")}</p>
+              <p className="text-label uppercase tracking-[0.5em] text-[#c9b99a]">{t("academy.contactEyebrow")}</p>
               <h2
                 className="mt-3 text-white uppercase tracking-[0.16em] font-light leading-[0.95]"
                 style={{ fontFamily: "var(--font-body)", fontSize: "clamp(1.8rem, 3.5vw, 3rem)" }}
@@ -957,7 +935,7 @@ export default function AcademyPage() {
       {/* ── Media Rail ── */}
       <section className="bg-[#0A0A0A] py-16 md:py-20 border-t border-white/5">
         <div className="mb-10 text-center px-6">
-          <p className="text-[0.68rem] uppercase tracking-[0.5em] text-[#c9b99a]">
+          <p className="text-label uppercase tracking-[0.5em] text-[#c9b99a]">
             {t("academy.galleryEyebrow", "La Experiencia")}
           </p>
           <h2

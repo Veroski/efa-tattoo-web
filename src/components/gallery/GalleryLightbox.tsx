@@ -89,10 +89,10 @@ export default function GalleryLightbox({
     >
       {/* ── Top bar ── */}
       <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 md:px-8 py-5 z-10">
-        <span className="text-white/30 text-[0.6rem] tracking-[0.3em] uppercase hidden sm:block">
+        <span className="text-white/60 text-label tracking-[0.3em] uppercase hidden sm:block">
           {categoryTitle}
         </span>
-        <span className="text-white/20 text-[0.6rem] tracking-[0.15em] tabular-nums font-light">
+        <span className="text-white/20 text-label tracking-[0.15em] tabular-nums font-light">
           {currentIndex + 1} — {images.length}
         </span>
         <button
@@ -102,7 +102,7 @@ export default function GalleryLightbox({
             e.stopPropagation();
             onClose();
           }}
-          className="text-white/40 text-[0.6rem] tracking-[0.35em] uppercase hover:text-white transition-colors duration-300"
+          className="text-white/40 text-label tracking-[0.35em] uppercase hover:text-white transition-colors duration-300"
           aria-label={t("gallery.cerrar")}
         >
           {t("gallery.cerrar")}

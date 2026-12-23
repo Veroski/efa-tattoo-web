@@ -53,7 +53,7 @@ function LazyImage({
 
       {/* Hover overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
-        <span className="text-white/80 text-[0.55rem] tracking-[0.5em] uppercase translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+        <span className="text-white/80 text-label tracking-[0.5em] uppercase translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
           {t("gallery.verDetalle")}
         </span>
       </div>
@@ -157,13 +157,13 @@ export default function GalleryView() {
                   key={cat.id}
                   type="button"
                   onClick={() => switchCategory(cat.id)}
-                  className={`relative whitespace-nowrap px-4 py-3 text-[0.6rem] tracking-[0.3em] uppercase transition-colors duration-300
-                    ${isActive ? "text-[#c9b99a]" : "text-white/35 hover:text-white/65"}`}
+                  className={`relative whitespace-nowrap px-4 py-3 text-label tracking-[0.3em] uppercase transition-colors duration-300
+                    ${isActive ? "text-[#c9b99a]" : "text-white/65 hover:text-white"}`}
                 >
                   {galleryCats[cat.id]?.title ?? cat.title}
                   <span
-                    className={`ml-2 text-[0.5rem] tabular-nums ${
-                      isActive ? "text-[#c9b99a]/50" : "text-white/20"
+                    className={`ml-2 text-label tabular-nums ${
+                      isActive ? "text-[#c9b99a]/80" : "text-white/65"
                     }`}
                   >
                     {cat.count}
@@ -192,7 +192,7 @@ export default function GalleryView() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -3 }}
               transition={{ duration: 0.2 }}
-              className="text-white/25 text-[0.68rem] tracking-wide mt-4 font-light"
+              className="text-white/65 text-label tracking-wide mt-4 font-light"
             >
               {catDesc}
             </motion.p>
@@ -231,7 +231,7 @@ export default function GalleryView() {
           <div ref={sentinelRef} className="flex justify-center py-14">
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-white/[0.06]" />
-              <span className="text-white/20 text-[0.55rem] tracking-[0.35em] uppercase animate-pulse">
+              <span className="text-white/65 text-label tracking-[0.35em] uppercase animate-pulse">
                 {t("gallery.cargando")}
               </span>
               <div className="h-px w-8 bg-white/[0.06]" />
@@ -243,7 +243,7 @@ export default function GalleryView() {
         {!hasMore && visibleImages.length > 0 && (
           <div className="flex items-center justify-center gap-4 py-14">
             <div className="h-px w-12 bg-white/[0.06]" />
-            <span className="text-white/15 text-[0.55rem] tracking-[0.4em] uppercase">
+            <span className="text-white/65 text-label tracking-[0.4em] uppercase">
               {category.count} {t("gallery.trabajos")}
             </span>
             <div className="h-px w-12 bg-white/[0.06]" />

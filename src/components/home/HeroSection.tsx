@@ -1,11 +1,14 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { HOME } from "@/content/home";
+import { useLang } from "@/i18n";
 
 const EASE_SMOOTH = [0.25, 0.46, 0.45, 0.94] as const;
 
 export default function HeroSection() {
   const { t } = useTranslation();
+  const copy = HOME[useLang()];
 
   return (
     <section
@@ -43,14 +46,18 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-          className="select-none text-center font-light uppercase leading-none tracking-[0.2em] text-white"
-          style={{
-            fontFamily: "var(--font-body)",
-            fontSize: "clamp(3rem, 9vw, 8.5rem)",
-          }}
+          className="text-center font-light text-white"
+          style={{ fontFamily: "var(--font-body)" }}
         >
-          EFA Tattoo
-          <span className="sr-only"> — Fine Line &amp; Microrealismo Barcelona</span>
+          <span
+            className="block select-none uppercase leading-none tracking-[0.2em]"
+            style={{ fontSize: "clamp(3rem, 9vw, 8.5rem)" }}
+          >
+            EFA Tattoo
+          </span>{" "}
+          <span className="mx-auto mt-6 block max-w-[24ch] text-xl leading-snug tracking-[0.04em] text-white/85 sm:max-w-none md:text-2xl">
+            {copy.heroLine}
+          </span>
         </motion.h1>
 
         <motion.div
@@ -58,7 +65,7 @@ export default function HeroSection() {
           animate={{ scaleX: 1 }}
           transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
           style={{ originX: 0.5 }}
-          className="mt-7 mb-10 h-px w-48 bg-[#c9b99a]"
+          className="mt-7 mb-4 h-px w-48 bg-[#c9b99a]"
         />
 
         <motion.div
@@ -71,8 +78,8 @@ export default function HeroSection() {
             to="/tattoo"
             className="group relative flex items-center justify-center overflow-hidden border border-[#c9b99a] bg-[#c9b99a] py-4 transition-all duration-500 hover:bg-transparent w-full"
           >
-            <span className="relative z-10 pl-[0.45em] text-[0.7rem] uppercase tracking-[0.45em] text-[#141210] transition-colors duration-300 group-hover:text-[#c9b99a]">
-              Pedir Cita
+            <span className="relative z-10 pl-[0.45em] text-label uppercase tracking-[0.45em] text-[#141210] transition-colors duration-300 group-hover:text-[#c9b99a]">
+              {copy.bookCta}
             </span>
           </Link>
 
@@ -81,8 +88,8 @@ export default function HeroSection() {
             className="group relative flex items-center justify-center overflow-hidden border border-white/20 bg-transparent py-4 transition-all duration-500 hover:border-[#c9b99a]/50 w-full"
           >
             <div className="absolute inset-0 translate-y-[101%] bg-white/5 transition-transform duration-500 group-hover:translate-y-0" />
-            <span className="relative z-10 pl-[0.45em] text-[0.7rem] uppercase tracking-[0.45em] text-white/80 transition-colors duration-300 group-hover:text-[#c9b99a]">
-              Ver Academia
+            <span className="relative z-10 pl-[0.45em] text-label uppercase tracking-[0.45em] text-white/80 transition-colors duration-300 group-hover:text-[#c9b99a]">
+              {copy.academyCta}
             </span>
           </Link>
         </motion.div>

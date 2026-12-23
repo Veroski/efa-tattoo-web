@@ -2,111 +2,91 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const __dir = dirname(fileURLToPath(import.meta.url));
-const root = resolve(__dir, "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = resolve(root, "dist");
-const BASE = "https://www.efa-tattoo.com";
-const OG_IMAGE = `${BASE}/og-banner.jpg`;
+const PLACEHOLDER = "<!-- PRERENDER_HEAD -->";
+// Etiquetas que React pinta dentro del HTML y que Google solo acepta en <head>.
+const HEAD_TAGS =
+  /<title>[\s\S]*?<\/title>|<meta [^>]*>|<link [^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
 
-const ROUTES = {
-  "/": {
-    title: "EFA Tattoo Barcelona · Fine Line & Microrealismo · Enric",
-    description: "Enric, tatuador fine line y micro-realismo en Barcelona. Diseños únicos, precisión técnica y conexión personal. Reserva tu cita hoy.",
-    canonical: `${BASE}/`,
-  },
-  "/about": {
-    title: "Enric · Tatuador Fine Line Barcelona · EFA Tattoo Barcelona",
-    description: "Conoce a Enric, tatuador barcelonés con formación médica y más de 7 años especializándose en fine line y microrealismo. Arte con criterio.",
-    canonical: `${BASE}/about`,
-  },
-  "/gallery": {
-    title: "Galería de Tatuajes · +400 Trabajos · EFA Tattoo Barcelona",
-    description: "Más de 400 tatuajes de línea fina, microrealismo, proyectos grandes y retratos de mascotas. Galería del estudio EFA Tattoo Barcelona.",
-    canonical: `${BASE}/gallery`,
-  },
-  "/tattoo": {
-    title: "Reservar Cita · Fine Line Barcelona · EFA Tattoo Barcelona",
-    description: "Solicita tu cita de tatuaje en EFA Tattoo Barcelona. Fine line y microrealismo personalizados. Plazas muy limitadas — rellena el formulario.",
-    canonical: `${BASE}/tattoo`,
-  },
-  "/academy": {
-    title: "Seminario Fine Line Barcelona 2026 · EFA Tattoo Barcelona",
-    description: "Seminario intensivo de línea fina en Barcelona. 2 días, grupos de 4 alumnos, práctica en piel real. Formación avanzada para tatuadores con experiencia.",
-    canonical: `${BASE}/academy`,
-  },
-  "/privacidad": {
-    title: "Política de Privacidad · EFA Tattoo Barcelona",
-    description: "Política de privacidad de EFA Tattoo. Información sobre el tratamiento de datos personales conforme al RGPD.",
-    canonical: `${BASE}/privacidad`,
-  },
-  "/aviso-legal": {
-    title: "Aviso Legal · EFA Tattoo Barcelona",
-    description: "Aviso legal de EFA Tattoo Barcelona. Condiciones de uso del sitio web, propiedad intelectual y normativa aplicable.",
-    canonical: `${BASE}/aviso-legal`,
-  },
-  "/politica-devoluciones": {
-    title: "Política de Devoluciones · EFA Tattoo Barcelona",
-    description: "Política de devoluciones de EFA Tattoo y EFA Academy. Información y condiciones sobre la reserva de seminarios y sesiones.",
-    canonical: `${BASE}/politica-devoluciones`,
-  },
-  "/cuidados-tatuaje": {
-    title: "Cuidados del Tatuaje · Guía Fine Line · EFA Tattoo Barcelona",
-    description: "Cómo cuidar tu tatuaje fine line día a día: lavado, hidratación, qué evitar durante la cicatrización y señales de alarma. Guía de EFA Tattoo Barcelona.",
-    canonical: `${BASE}/cuidados-tatuaje`,
-  },
-};
+// pathToFileURL: on Windows a bare absolute path ("C:\...") is rejected by the ESM loader.
+const server = await import(pathToFileURL(resolve(distDir, "server/entry-server.mjs")).href);
+const { render, PAGE_KEYS, SERVICE_KEYS, SERVICES, HOME, pageEntry, pageCopy, publicPath, publicUrl } = server;
+const template = readFileSync(resolve(distDir, "index.html"), "utf-8");
+if (!template.includes(PLACEHOLDER)) throw new Error("index.html no tiene PRERENDER_HEAD");
 
-function buildHeadTags({ title, description, canonical }) {
-  return `<title>${title}</title>
-    <meta name="description" content="${description}" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="${canonical}" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:locale:alternate" content="en_GB" />
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:image" content="${OG_IMAGE}" />
-    <meta property="og:image:alt" content="EFA Tattoo Barcelona — Fine Line &amp; Microrealismo" />
-    <meta name="twitter:title" content="${title}" />
-    <meta name="twitter:description" content="${description}" />
-    <meta name="twitter:image" content="${OG_IMAGE}" />`;
-}
-
-async function main() {
-  // pathToFileURL: on Windows a bare absolute path ("C:\...") is rejected by the ESM loader.
-  const { render } = await import(
-    pathToFileURL(resolve(distDir, "server/entry-server.mjs")).href
-  );
-  const template = readFileSync(resolve(distDir, "index.html"), "utf-8");
-
-  for (const [route, meta] of Object.entries(ROUTES)) {
-    try {
-      const html = render(route);
-      const headTags = buildHeadTags(meta);
-
-      const output = template
-        .replace("<!-- PRERENDER_HEAD -->", headTags)
-        .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-
-      const outFile =
-        route === "/"
-          ? resolve(distDir, "index.html")
-          : resolve(distDir, route.slice(1), "index.html");
-
-      mkdirSync(dirname(outFile), { recursive: true });
-      writeFileSync(outFile, output, "utf-8");
-      console.log(`  ✓ ${route}`);
-    } catch (err) {
-      console.error(`  ✗ ${route}:`, err.message);
-    }
+async function buildPage(url, lang, outFile) {
+  const html = await render(url);
+  const tags = html.match(HEAD_TAGS) ?? [];
+  if (tags.filter((tag) => tag.startsWith("<title>")).length !== 1) {
+    throw new Error(`${url}: se esperaba un único <title>`);
   }
-
-  rmSync(resolve(distDir, "server"), { recursive: true, force: true });
-  console.log("✅ Prerender complete");
+  const head = tags.map((tag) => tag.replace(/^<([a-z]+)/, "<$1 data-prerender")).join("\n    ");
+  const body = html.replace(HEAD_TAGS, "");
+  // Funciones en replace: el contenido puede llevar "$" y no debe interpretarse.
+  const output = template
+    .replace('<html lang="es">', `<html lang="${lang}">`)
+    .replace(PLACEHOLDER, () => head)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  mkdirSync(dirname(outFile), { recursive: true });
+  writeFileSync(outFile, output, "utf-8");
+  console.log(`  ✓ ${url}`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const langsOf = (key) => (pageEntry(key).en ? ["es", "en"] : ["es"]);
+
+for (const key of PAGE_KEYS) {
+  for (const lang of langsOf(key)) {
+    const path = publicPath(key, lang);
+    await buildPage(path, lang, resolve(distDir, `.${path}`, "index.html"));
+  }
+}
+await buildPage("/404", "es", resolve(distDir, "404.html"));
+
+// ── sitemap.xml ──────────────────────────────────────────────────────────────
+const sitemapEntry = (key, lang) => {
+  const alternates = pageEntry(key).en
+    ? [["es", "es"], ["en", "en"], ["x-default", "es"]]
+        .map(([code, l]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${publicUrl(key, l)}"/>`)
+        .join("")
+    : "";
+  const images = SERVICE_KEYS.includes(key)
+    ? SERVICES[lang][key].images
+        .map(({ src }) => `\n    <image:image><image:loc>https://www.efa-tattoo.com${src}</image:loc></image:image>`)
+        .join("")
+    : "";
+  return `  <url>\n    <loc>${publicUrl(key, lang)}</loc>${alternates}${images}\n  </url>`;
+};
+writeFileSync(
+  resolve(distDir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${PAGE_KEYS.flatMap((key) => langsOf(key).map((lang) => sitemapEntry(key, lang))).join("\n")}
+</urlset>
+`,
+);
+
+// ── llms.txt: resumen en texto plano para asistentes de IA ───────────────────
+const listed = PAGE_KEYS.filter((key) => pageEntry(key).priority > 0.2);
+writeFileSync(
+  resolve(distDir, "llms.txt"),
+  `# EFA Tattoo
+
+> ${HOME.es.intro.join(" ")}
+
+## Páginas
+
+${listed.map((key) => `- [${pageCopy(key, "es").title}](${publicUrl(key, "es")}): ${pageCopy(key, "es").description}`).join("\n")}
+
+## English
+
+${listed.filter((key) => pageEntry(key).en).map((key) => `- [${pageCopy(key, "en").title}](${publicUrl(key, "en")}): ${pageCopy(key, "en").description}`).join("\n")}
+
+## Preguntas frecuentes
+
+${HOME.es.faqs.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}
+`,
+);
+
+rmSync(resolve(distDir, "server"), { recursive: true, force: true });
+console.log("✅ Prerender, sitemap y llms.txt listos");

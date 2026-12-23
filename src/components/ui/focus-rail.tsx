@@ -377,7 +377,7 @@ export function FocusRail({
                         activeNode.play().catch(() => setAudioActive(false));
                       }
                     }}
-                    className="absolute bottom-3 right-3 z-30 rounded-full border border-white/30 bg-black/65 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-white backdrop-blur transition hover:border-white/50 hover:bg-black/80"
+                    className="absolute bottom-3 right-3 z-30 rounded-full border border-white/30 bg-black/65 px-3 py-1.5 text-label uppercase tracking-[0.2em] text-white backdrop-blur transition hover:border-white/50 hover:bg-black/80"
                     aria-label={audioOptIn && audioActive ? t("academy.soundOff", "Silenciar") : t("academy.soundOn", "Tap sonido")}
                   >
                     {audioOptIn && audioActive ? t("academy.soundOff", "Silenciar") : t("academy.soundOn", "Tap sonido")}
@@ -405,7 +405,7 @@ export function FocusRail({
                 className="space-y-2"
               >
                 {activeItem.meta && (
-                  <span className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-[#c9b99a]">
+                  <span className="text-label font-medium uppercase tracking-[0.3em] text-[#c9b99a]">
                     {activeItem.meta}
                   </span>
                 )}
@@ -430,7 +430,7 @@ export function FocusRail({
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <span className="min-w-[40px] text-center text-[0.65rem] font-light tracking-[0.2em] text-[#c9b99a]">
+              <span className="min-w-[40px] text-center text-label font-light tracking-[0.2em] text-[#c9b99a]">
                 {activeIndex + 1} / {count}
               </span>
               <button

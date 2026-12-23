@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
+import { businessNode } from "@/seo/schemas";
 
 type CityOption = "" | "barcelona" | "zurich";
 type FormStatus = "idle" | "loading" | "success" | "error";
@@ -45,14 +46,14 @@ function readFileAsBase64(file: File): Promise<string> {
 }
 
 const inputClass =
-  "w-full bg-white/[0.02] border border-white/10 text-white text-[0.75rem] py-2 px-3 outline-none " +
-  "focus:border-[#c9b99a]/50 focus:bg-white/[0.04] transition-all duration-300 placeholder:text-white/20 tracking-wide font-light rounded-[1px]";
+  "w-full bg-white/[0.02] border border-white/10 text-white text-copy py-2 px-3 outline-none " +
+  "focus:border-[#c9b99a]/50 focus:bg-white/[0.04] transition-all duration-300 placeholder:text-white/45 tracking-wide font-light rounded-[1px]";
 
 const selectClass =
-  "w-full bg-[#0a0a0a] border border-white/10 text-white/70 text-[0.75rem] py-2 px-3 outline-none " +
+  "w-full bg-[#0a0a0a] border border-white/10 text-white/70 text-copy py-2 px-3 outline-none " +
   "focus:border-[#c9b99a]/50 transition-all duration-300 tracking-wide appearance-none rounded-[1px] font-light cursor-pointer";
 
-const labelClass = "block text-white/60 text-[0.55rem] tracking-[0.3em] uppercase mb-1 pl-0.5";
+const labelClass = "block text-white/60 text-label tracking-[0.3em] uppercase mb-1 pl-0.5";
 
 function SelectChevron() {
   return (
@@ -97,18 +98,13 @@ const GOOGLE_REVIEWS = [
   { id: 10, name: "Angel", time: "hace 3 semanas", text: "Muy simpático y profesionales me a encantado el resultado una locura 11 de 10 y en persona se ve muncho mejor el tatto" },
 ];
 
-const BASE_URL = "https://www.efa-tattoo.com";
-
 /**
  * Rating + reviews for the business, declared on this page because this is where the
  * reviews are actually rendered — Google requires the markup to match visible content.
  */
 const reviewsSchema = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "TattooParlor"],
-  "@id": `${BASE_URL}/#business`,
-  name: "EFA Tattoo",
-  url: BASE_URL,
+  ...businessNode("es"),
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5",
@@ -234,7 +230,7 @@ export default function BookingSection() {
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Nombre + Ciudad */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 items-end gap-4">
               <div>
                 <label htmlFor="b-name" className={labelClass}>{t("booking.name")}</label>
                 <input
@@ -267,7 +263,7 @@ export default function BookingSection() {
             </div>
 
             {/* Teléfono + Email */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 items-end gap-4">
               <div>
                 <label htmlFor="b-phone" className={labelClass}>{t("booking.phone")}</label>
                 <input
@@ -309,7 +305,7 @@ export default function BookingSection() {
             </div>
 
             {/* Zona del cuerpo + Disponibilidad */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 items-end gap-4">
               <div>
                 <label htmlFor="b-zone" className={labelClass}>{t("booking.zone")}</label>
                 <input
@@ -359,7 +355,7 @@ export default function BookingSection() {
             <div>
               <label htmlFor="b-extra" className={labelClass}>
                 {t("booking.extra")}{" "}
-                <span className="text-white/30 normal-case tracking-normal">{t("booking.extraOptional")}</span>
+                <span className="text-white/60 normal-case tracking-normal">{t("booking.extraOptional")}</span>
               </label>
               <textarea
                 id="b-extra"
@@ -375,7 +371,7 @@ export default function BookingSection() {
             <div>
               <label className={labelClass}>
                 {t("booking.imageLabel")}{" "}
-                <span className="text-white/30 normal-case tracking-normal">{t("booking.extraOptional")}</span>
+                <span className="text-white/60 normal-case tracking-normal">{t("booking.extraOptional")}</span>
               </label>
 
               {imageFile ? (
@@ -385,13 +381,13 @@ export default function BookingSection() {
                     <circle cx="4.5" cy="4.5" r="1" fill="currentColor" />
                     <path d="M1 9.5L4 7L6.5 9.5L9.5 6L13 9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <span className="text-white/60 text-[0.72rem] tracking-wide font-light truncate flex-1">
+                  <span className="text-white/60 text-label tracking-wide font-light truncate flex-1">
                     {imageFile.name}
                   </span>
                   <button
                     type="button"
                     onClick={removeFile}
-                    className="text-white/30 hover:text-white/70 transition-colors flex-shrink-0"
+                    className="text-white/60 hover:text-white/80 transition-colors flex-shrink-0"
                     aria-label={t("booking.imageRemove")}
                   >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -417,7 +413,7 @@ export default function BookingSection() {
                     <path d="M9 12V4M9 4L6 7M9 4L12 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M3 14H15" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                   </svg>
-                  <span className="text-white/35 text-[0.65rem] tracking-[0.2em] uppercase">
+                  <span className="text-white/60 text-label tracking-[0.2em] uppercase">
                     {t("booking.imageHint")}
                   </span>
                 </div>
@@ -433,12 +429,12 @@ export default function BookingSection() {
               />
 
               {imageError && (
-                <p className="text-red-400/70 text-[0.63rem] tracking-wide mt-1">{imageError}</p>
+                <p className="text-red-400/70 text-label tracking-wide mt-1">{imageError}</p>
               )}
             </div>
 
             {status === "error" && (
-              <p className="text-red-400/80 text-[0.65rem] tracking-wide text-center">
+              <p className="text-red-400/80 text-label tracking-wide text-center">
                 {t("booking.errorMsg")}
               </p>
             )}
@@ -446,7 +442,7 @@ export default function BookingSection() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full bg-[#c9b99a] text-[#0a0a0a] border border-[#c9b99a] text-[0.65rem] font-bold
+              className="w-full bg-[#c9b99a] text-[#0a0a0a] border border-[#c9b99a] text-label font-bold
                 tracking-[0.45em] uppercase py-3 hover:bg-transparent hover:text-white
                 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed mt-4 shadow-lg shadow-black/20"
             >
@@ -458,9 +454,9 @@ export default function BookingSection() {
         {/* Panel Informativo (Derecha) */}
         <div className="bg-[#0a0a0a]/80 border border-white/[0.05] p-6 sm:p-8 rounded-sm relative overflow-hidden flex flex-col justify-center backdrop-blur-md">
           <div className="absolute top-0 left-0 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#c9b99a]/30 to-transparent" />
-          <h3 className="text-white/90 text-[0.7rem] tracking-[0.3em] uppercase mb-6 font-medium">{t("booking.infoTitle")}</h3>
+          <h3 className="text-white/90 text-label tracking-[0.3em] uppercase mb-6 font-medium">{t("booking.infoTitle")}</h3>
 
-          <div className="space-y-6 text-white/50 text-[0.75rem] font-light leading-relaxed tracking-wide">
+          <div className="space-y-6 text-white/50 text-label font-light leading-relaxed tracking-wide">
             <p>
               {t("booking.infoP1Pre")}<span className="text-[#c9b99a]">{t("booking.infoP1Highlight")}</span>{t("booking.infoP1Post")}
             </p>
@@ -490,7 +486,7 @@ export default function BookingSection() {
               <div className="flex text-[#FFC107] text-lg">
                 ★★★★★
               </div>
-              <span className="text-white/40 text-[0.7rem] tracking-wide ml-1">
+              <span className="text-white/40 text-label tracking-wide ml-1">
                 {t("booking.reviewsSubtitle")}
               </span>
             </div>
@@ -533,7 +529,7 @@ export default function BookingSection() {
                     </div>
                     <div>
                       <p className="text-white/95 text-sm font-medium tracking-wide group-hover:text-[#c9b99a] transition-colors">{review.name}</p>
-                      <p className="text-white/40 text-[0.7rem] tracking-wide mt-0.5">{review.time}</p>
+                      <p className="text-white/40 text-label tracking-wide mt-0.5">{review.time}</p>
                     </div>
                   </div>
                   <div className="opacity-80 group-hover:opacity-100 transition-opacity">
@@ -541,11 +537,11 @@ export default function BookingSection() {
                   </div>
                 </div>
                 
-                <div className="flex text-[#FFC107] text-[0.8rem] tracking-widest mt-[-0.2rem] relative z-10">
+                <div className="flex text-[#FFC107] text-copy tracking-widest mt-[-0.2rem] relative z-10">
                   ★★★★★
                 </div>
                 
-                <p className="text-white/70 text-[0.85rem] font-light leading-relaxed relative z-10 group-hover:text-white/80 transition-colors">
+                <p className="text-white/70 text-copy font-light leading-relaxed relative z-10 group-hover:text-white/80 transition-colors">
                   "{review.text}"
                 </p>
               </div>

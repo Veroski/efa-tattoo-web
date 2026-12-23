@@ -61,7 +61,7 @@ export default function GalleryGrid({ items }: GalleryGridProps) {
                   Ver detalle
                 </span>
                 {item.style && (
-                  <span className="text-white/55 text-[0.65rem] tracking-[0.3em] uppercase opacity-0 group-hover:opacity-70 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-75">
+                  <span className="text-white/55 text-label tracking-[0.3em] uppercase opacity-0 group-hover:opacity-70 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-75">
                     {item.style}
                   </span>
                 )}
@@ -119,7 +119,7 @@ export default function GalleryGrid({ items }: GalleryGridProps) {
                   {selectedItem.alt}
                 </p>
                 {selectedItem.style && (
-                  <span className="text-[#c9b99a] text-[0.65rem] tracking-[0.35em] uppercase">
+                  <span className="text-[#c9b99a] text-label tracking-[0.35em] uppercase">
                     {selectedItem.style}
                   </span>
                 )}

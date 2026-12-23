@@ -2,15 +2,18 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { setLanguage, type Lang } from "@/i18n";
+import { SERVICES, SERVICE_KEYS } from "@/content/services";
+import { useLang } from "@/i18n";
+import { pagePath, translatedPath } from "@/seo/pages";
 
 export default function Header() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language as Lang;
+  const { t } = useTranslation();
+  const lang = useLang();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileTattooOpen, setMobileTattooOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [offerEnglish, setOfferEnglish] = useState(false);
   const { pathname } = useLocation();
 
   const navItems = [
@@ -20,6 +23,7 @@ export default function Header() {
       label: t("nav.tattoo"),
       href: "/tattoo",
       children: [
+        ...SERVICE_KEYS.map((key) => ({ label: SERVICES[lang][key].menu, href: pagePath(key, lang) })),
         { label: t("nav.gallery"), href: "/gallery" },
         { label: t("nav.reservar"), href: "/tattoo" },
       ],
@@ -33,6 +37,11 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // La URL manda, así que a quien navega en otro idioma se le ofrece el inglés sin redirigirle.
+  useEffect(() => {
+    setOfferEnglish(lang === "es" && !/^(es|ca|gl|eu)\b/i.test(navigator.language));
+  }, [lang]);
+
   useEffect(() => {
     setMobileOpen(false);
     setMobileTattooOpen(false);
@@ -41,35 +50,28 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  function LangToggle({ mobile = false }: { mobile?: boolean }) {
-    return (
-      <div className={`flex items-center gap-1 ${mobile ? "" : ""}`}>
-        <button
-          type="button"
-          onClick={() => setLanguage("es")}
-          className={`text-[0.6rem] tracking-[0.2em] transition-colors duration-200 ${
-            lang === "es"
-              ? "text-[#c9b99a]"
-              : "text-white/35 hover:text-white/65"
-          }`}
-        >
-          ES
-        </button>
-        <span className="text-white/20 text-[0.55rem]">|</span>
-        <button
-          type="button"
-          onClick={() => setLanguage("en")}
-          className={`text-[0.6rem] tracking-[0.2em] transition-colors duration-200 ${
-            lang === "en"
-              ? "text-[#c9b99a]"
-              : "text-white/35 hover:text-white/65"
-          }`}
-        >
-          EN
-        </button>
-      </div>
-    );
-  }
+  // <a> normal: cambiar de idioma cambia de URL y deja un enlace rastreable a cada versión.
+  const langToggle = (
+    <div className="flex items-center gap-1 text-xs tracking-[0.1em]">
+      {(["es", "en"] as const).map((code, i) => (
+        <span key={code} className="flex items-center gap-1">
+          {i > 0 && <span className="text-white/30" aria-hidden="true">|</span>}
+          <a
+            href={translatedPath(pathname, lang, code)}
+            hrefLang={code}
+            lang={code}
+            aria-label={code === "es" ? "Español" : "English"}
+            aria-current={lang === code ? "true" : undefined}
+            className={`px-1.5 py-2 transition-colors duration-200 ${
+              lang === code ? "text-[#c9b99a]" : "text-white/65 hover:text-white"
+            }`}
+          >
+            {code.toUpperCase()}
+          </a>
+        </span>
+      ))}
+    </div>
+  );
 
   return (
     <header
@@ -102,7 +104,7 @@ export default function Header() {
                     {item.label}
                   </Link>
                   {item.children && (
-                    <span className="text-white/40 text-[0.55rem] transition-transform duration-300 group-hover:translate-y-[1px]">
+                    <span className="text-white/40 text-label transition-transform duration-300 group-hover:translate-y-[1px]">
                       ▾
                     </span>
                   )}
@@ -127,7 +129,7 @@ export default function Header() {
                         <Link
                           key={child.href}
                           to={child.href}
-                          className="block whitespace-nowrap border border-transparent px-4 py-3 text-[0.65rem] uppercase
+                          className="block whitespace-nowrap border border-transparent px-4 py-3 text-label uppercase
                             tracking-[0.35em] text-white/70 transition-colors duration-300
                             hover:border-white/10 hover:bg-white/5 hover:text-[#c9b99a]"
                         >
@@ -158,13 +160,13 @@ export default function Header() {
 
           {/* Language toggle */}
           <li>
-            <LangToggle />
+            {langToggle}
           </li>
         </ul>
 
         {/* Mobile right side: lang + menu toggle */}
         <div className="md:hidden flex items-center gap-4">
-          <LangToggle mobile />
+          {langToggle}
           <button
             className="text-white/80 hover:text-white transition-colors"
             onClick={() => {
@@ -176,12 +178,25 @@ export default function Header() {
             aria-label={mobileOpen ? t("nav.close") : t("nav.menu")}
             aria-expanded={mobileOpen}
           >
-            <span className="text-[0.7rem] tracking-[0.3em] uppercase">
+            <span className="text-label tracking-[0.3em] uppercase">
               {mobileOpen ? t("nav.close") : t("nav.menu")}
             </span>
           </button>
         </div>
       </nav>
+
+      {offerEnglish && !scrolled && !mobileOpen && (
+        <p className="mx-auto mt-3 max-w-[1445px] text-right text-sm">
+          <a
+            href={translatedPath(pathname, "es", "en")}
+            hrefLang="en"
+            lang="en"
+            className="border-b border-[#c9b99a]/60 pb-0.5 text-[#c9b99a] hover:text-white"
+          >
+            View this site in English
+          </a>
+        </p>
+      )}
 
       {/* Mobile menu */}
       <AnimatePresence>

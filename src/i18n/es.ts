@@ -41,7 +41,7 @@ const es = {
     passionTitle: "Pasión por\nel tatuaje",
     features: [
       { num: "01", title: "Diseños únicos", body: "Diseño cada tatuaje de forma personalizada para convertir historias personales en un trazo fino, preciso y con intención." },
-      { num: "02", title: "Precisión técnica", body: "Combino mi formación médica con el dominio artístico en cada pieza. Llevo más de siete años perfeccionando mi técnica." },
+      { num: "02", title: "Precisión técnica", body: "Combino mi formación en enfermería con el dominio artístico en cada pieza. Llevo más de ocho años perfeccionando mi técnica." },
       { num: "03", title: "Conexión personal", body: "Cada tatuaje nace de una colaboración real entre tu visión y mi criterio para construir una pieza con sentido." },
     ],
     bookingCta: "Reservar cita",
@@ -100,7 +100,7 @@ const es = {
     reviewsSubtitle: "5,0 · 11 reseñas en Google",
     locationEyebrow: "El estudio",
     locationTitle: "Cómo llegar",
-    locationDesc: "El estudio está en el corazón de L'Eixample, en Barcelona: bien conectado en metro y a pocos minutos de Diagonal. Trabajamos siempre con cita previa.",
+    locationDesc: "El estudio está en el barrio de Gràcia, en Barcelona. Trabajamos siempre con cita previa.",
     locationQuote: '"Un espacio tranquilo y privado, pensado para que cada sesión se haga sin prisas y con la máxima higiene."',
   },
 
@@ -126,7 +126,7 @@ const es = {
   },
 
   academy: {
-    heroEyebrow: "Seminario EFA Tattoo",
+    heroEyebrow: "Curso de tatuaje fine line en Barcelona",
     heroTitle: "Seminarios\nLínea Fina",
     heroSubtitle: "Dos días en estudio para afinar tu técnica, ganar criterio y salir con una forma de trabajar que se nota en cada trazo.",
     heroCta: "Más información",
@@ -187,9 +187,9 @@ const es = {
     locationEyebrow: "El espacio",
     locationTitle: "EFA Tattoo Studio",
     locationDesc: "Un espacio creativo diseñado para la concentración, la precisión técnica y el trabajo profesional durante todo el fin de semana.",
-    locationCity: "Barcelona, España",
-    locationAddress: "Carrer Còrsega 163",
-    locationDistrict: "L'Eixample, Barcelona",
+    locationCity: "Summit Tattoo & Piercing Barcelona",
+    locationAddress: "Carrer de Bonavista, 8",
+    locationDistrict: "Gràcia, 08012 Barcelona",
     locationQuote: '"Un espacio creativo diseñado para la inspiración, con iluminación cuidada y equipamiento de primer nivel."',
     locationDirections: "Cómo llegar",
     locationCopy: "Copiar dirección",
@@ -319,6 +319,7 @@ const es = {
   footer: {
     reservar: "Reservar cita",
     galeria: "Galería",
+    servicios: "Tatuajes",
     sobreEnric: "Sobre Enric",
     academia: "Academia",
     cuidados: "Cuidados",
@@ -332,10 +333,10 @@ const es = {
   pages: {
     aboutTitle: "Conoce a Enric",
     galleryTitle: "Galería",
-    gallerySubtitle: "400 trabajos seleccionados",
+    gallerySubtitle: "400 tatuajes hechos por Enric",
     tattooTitle: "Reservar cita",
-    tattooSubtitle: "Solicitud de sesión",
-    notFoundTitle: "Not Found",
+    tattooSubtitle: "Tatuajes fine line y microrealismo en Barcelona",
+    notFoundTitle: "Página no encontrada",
     notFoundSubtitle: "La ruta que buscas no existe",
     notFoundText: "Esta ruta no existe. Vuelve al inicio para seguir navegando.",
     notFoundLink: "Volver al inicio",

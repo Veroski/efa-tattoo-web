@@ -23,7 +23,7 @@ export default function PoliticaDevolucionesPage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="text-white/40 text-[0.68rem] tracking-[0.35em] uppercase mb-12"
+          className="text-white/40 text-label tracking-[0.35em] uppercase mb-12"
         >
           {t("pages.lastUpdateDevoluciones")}
         </motion.p>

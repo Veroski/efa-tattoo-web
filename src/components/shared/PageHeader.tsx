@@ -47,7 +47,7 @@ export default function PageHeader({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="text-white/55 text-xs tracking-[0.45em] uppercase mt-5"
+            className="px-6 text-center text-white/75 text-xs tracking-[0.45em] uppercase mt-5"
           >
             {subtitle}
           </motion.p>
