@@ -27,6 +27,7 @@ export default function HomeSections() {
         text={copy.serviceText.microRealism}
         cta={copy.serviceLink}
         to={pagePath("microRealism", lang)}
+        figure="left-1/2 top-[6svh] h-[78svh] w-auto -translate-x-1/2 md:left-[76%] md:top-[-2svh] md:h-[104svh]"
         image={{ src: "/img/aura/venus.webp", alt: copy.serviceAlt.microRealism, width: 627, height: 1464 }}
         side="left"
       />

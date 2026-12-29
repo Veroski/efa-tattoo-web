@@ -242,7 +242,7 @@ export default function CookieBanner() {
           aria-modal="false"
         >
           <div
-            className="glass overflow-hidden rounded-3xl !bg-[rgb(43_34_30/0.86)] shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
+            className="glass overflow-hidden rounded-3xl !bg-[rgb(14_14_16/0.86)] shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
           >
             {/* Header */}
             <div className="px-5 pt-5 pb-3">

@@ -1,5 +1,5 @@
 /**
- * Un solo lienzo fijo detrás de toda la web: penumbra cálida, luz de vela y bruma suave. Las escenas (AuraScene)
+ * Un solo lienzo fijo detrás de toda la web: fondo de estudio, luz suave y cromo. Las escenas (AuraScene)
  * registran su foto y el lienzo la dibuja donde el CSS la ha colocado, así que el diseño
  * sigue mandando en el CSS y, si no hay WebGL, se ve la <img> de siempre.
  */
@@ -27,14 +27,15 @@ uniform float wA,wB,wL,t,scroll,seed;
 float smk(vec2 p){return texture(smoke,p).r;}
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 
-// Recorte con alfa premultiplicada. Al salir se desenfoca y se posa como niebla, sin romperse.
-vec4 figure(sampler2D s,vec4 r,float w,vec2 px,vec2 q,float n,out float halo){
+// Recorte con alfa premultiplicada. Al salir se desenfoca un poco y se apaga.
+vec4 figure(sampler2D s,vec4 r,float w,vec2 px,vec2 q,out float halo){
   if(w<=0.){halo=0.;return vec4(0.);}
   float k=1.-w;
   vec2 uv=(px-r.xy)/r.zw+(q-.5)*k*.12+vec2(0.,-k*.03);
   vec4 c=texture(s,uv,k*2.5);
-  halo=textureLod(s,clamp((uv-.5)*.82+.5,0.,1.),7.).a*w;
-  return c*smoothstep(0.,.55,w*1.55-n*.55);
+  vec2 g=(uv-vec2(.5,.42))*vec2(r.z/r.w*1.5,1.);
+  halo=exp(-dot(g,g)*3.4)*w;
+  return c*w;
 }
 
 float studio(vec3 r){
@@ -49,25 +50,22 @@ void main(){
   vec2 p=px/m+vec2(0.,scroll*.22/m);
   vec2 w=p*.42+vec2(t*.0035,-t*.0025);
   vec2 q=vec2(smk(w),smk(w.yx+vec2(.37,.71)));
-  float n1=smk(p*.62+(q-.5)*.55+vec2(-t*.0045,t*.006));
-  float n2=smk(p.yx*1.4+(q.yx-.5)*.6+vec2(t*.008,t*.005));
-  float n=n1*.68+n2*.32;
-  float fog=smoothstep(.3,.86,n);
+  float n=smk(p*.3+(q-.5)*.2+vec2(-t*.003,t*.004));
 
   float d=length(px-light)/s;
   float lamp=exp(-d*d*3.2);
-  float lit=.86+.2*lamp;
+  float lit=.96+.14*lamp;
 
   float hA,hB,bA,bB;
-  vec4 A=figure(texA,rectA,wA,px,q,n,hA),B=figure(texB,rectB,wB,px,q,n,hB);
+  vec4 A=figure(texA,rectA,wA,px,q,hA),B=figure(texB,rectB,wB,px,q,hB);
 
-  // Pared en penumbra: topo cálido, un resplandor detrás de la figura y otro que sigue a la luz.
-  float glow=.2+.3*lamp+.42*(hA+hB)+.3*(fog-.35)+.12*(1.-v.y);
-  vec3 c=mix(vec3(.135,.108,.096),vec3(.55,.43,.365),clamp(glow,0.,1.));
+  // Fondo de estudio: negro liso, un halo perlado detrás de la figura y otro que sigue a la luz.
+  float glow=.02+.17*lamp+.66*(hA+hB)+.05*(n-.5)*lamp;
+  vec3 c=mix(vec3(.016,.016,.018),vec3(.42,.425,.435),clamp(glow,0.,1.));
   c=c*(1.-A.a)+A.rgb*lit;c=c*(1.-B.a)+B.rgb*lit;
   // Suelo y borde superior algo más oscuros para que el texto y el menú se lean.
-  c*=1.-.38*smoothstep(.55,1.,v.y);
-  c*=1.-.45*smoothstep(110.,0.,px.y);
+  c*=1.-.5*smoothstep(.55,1.,v.y);
+  c*=1.-.72*smoothstep(130.,20.,px.y);
 
   if(wL>0.){
     vec2 u=(px-rectL.xy)/rectL.zw;
@@ -76,7 +74,7 @@ void main(){
       vec3 l=vec3(texture(logo,u,1.6).rg,texture(logo,u).b);
       float a=smoothstep(.25,.75,l.b)*wL;
       float bloom=textureLod(logo,u,4.5).b;
-      c*=1.-.3*textureLod(logo,u-vec2(.004,.012),3.).b*wL;
+      c*=1.-.62*smoothstep(0.,.5,textureLod(logo,u-vec2(.004,.012),4.).b)*wL;
       if(a>0.){
         vec2 g=(l.rg*2.-1.)*1.02+(q-.5)*.34;
         vec3 N=vec3(g,sqrt(max(.04,1.-dot(g,g))));
@@ -84,16 +82,16 @@ void main(){
         vec2 dir=(light-px)/s;
         R.x+=dir.x*.55;R.y=-R.y-dir.y*.32+.14*sin(R.x*3.+t*.25);
         float h=studio(R)+lamp*.22;
-        c=mix(c,h*vec3(1.,.945,.89)+vec3(.05,.03,.02),a);
+        c=mix(c,vec3(h*1.12-.03),a);
       }
-      c+=bloom*vec3(.07,.055,.045)*wL;
+      c+=bloom*vec3(.06)*wL;
     }
   }
 
   vec2 e=v-.5;
   c*=1.-dot(e,e)*.3;
   float gr=(hash(gl_FragCoord.xy+seed)+hash(gl_FragCoord.yx+seed+17.))*.5-.5;
-  c+=gr*.045;
+  c+=gr*.022;
   o=vec4(max(c,0.),1.);
 }`;
 

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* Todo ocurre en una sola penumbra cálida: la luz y la bruma las pinta AuraCanvas detrás del contenido. */
+/* Todo ocurre en un mismo fondo de estudio: la luz la pinta AuraCanvas detrás del contenido. */
 :root {
-  --ink: #251e1a;
-  --coal: #2a221e;
-  --steel: #c3b5aa;
-  --mist: #f6efe8;
-  --red: #e8b59a;
+  --ink: #070708;
+  --coal: #151517;
+  --steel: #c3c5c9;
+  --mist: #fafafa;
+  --red: #ffffff;
 
   --bg: var(--ink);
   --fg: var(--mist);
-  --glass: rgb(43 34 30 / 0.5);
-  --hair: rgb(255 240 228 / 0.2);
+  --glass: rgb(20 20 23 / 0.5);
+  --hair: rgb(255 255 255 / 0.18);
 
   --gutter: clamp(1.25rem, 2.2vw, 2.25rem);
   --section: clamp(5.5rem, 11vw, 11rem);
@@ -84,7 +84,7 @@ body {
 @layer components {
   /* Texto sobre humo: un velo muy suave asegura el contraste sin cortar la atmósfera en bloques. */
   .veil {
-    background: linear-gradient(180deg, transparent, rgb(37 30 26 / 0.62) 12%, rgb(37 30 26 / 0.62) 88%, transparent);
+    background: linear-gradient(180deg, transparent, rgb(7 7 8 / 0.62) 12%, rgb(7 7 8 / 0.62) 88%, transparent);
   }
   .glass {
     border: 1px solid var(--hair);
@@ -134,7 +134,7 @@ body {
 
   /* Las fotos con pared clara se apagan y se funden con el negro; al señalar o abrir recuperan la luz. */
   .mono {
-    filter: grayscale(1) sepia(0.62) saturate(0.78) hue-rotate(-17deg) contrast(0.84) brightness(0.92);
+    filter: grayscale(1) contrast(1.14) brightness(0.98);
   }
   .lit {
     transition: filter 500ms var(--ease-out);
@@ -152,7 +152,7 @@ body {
     line-height: 1.15;
     letter-spacing: 0;
     white-space: nowrap;
-    text-shadow: 0 0 0.35em rgb(255 255 255 / 0.25);
+    text-shadow: 0 0 0.12em rgb(0 0 0 / 0.55), 0 0 0.5em rgb(0 0 0 / 0.5);
   }
 
   .btn {
@@ -164,8 +164,8 @@ body {
     border: 1px solid transparent;
     border-radius: 99px;
     background:
-      linear-gradient(175deg, #fffaf5, #e3d3c5 60%, #f6ebe1) padding-box,
-      linear-gradient(175deg, #fff, #c4ab99) border-box;
+      linear-gradient(175deg, #ffffff, #c3c6cb 60%, #f1f1f3) padding-box,
+      linear-gradient(175deg, #fff, #a3a5aa) border-box;
     color: var(--ink);
     font-weight: 540;
     line-height: 1.15;
@@ -180,7 +180,7 @@ body {
   }
   .btn-line {
     border-color: rgb(255 255 255 / 0.32);
-    background: rgb(43 34 30 / 0.35);
+    background: rgb(20 20 23 / 0.35);
     color: var(--fg);
   }
   .btn:active {
@@ -206,7 +206,7 @@ body {
   @media (hover: hover) and (pointer: fine) {
     .lit:hover,
     .group:hover > .lit {
-      filter: grayscale(0) sepia(0) saturate(1) hue-rotate(0deg) contrast(1) brightness(1);
+      filter: grayscale(0) contrast(1) brightness(1);
     }
     .btn:hover {
       filter: brightness(1.12);
@@ -317,8 +317,8 @@ body {
   height: 100lvh;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 62% 34%, rgb(214 170 142 / 0.34), transparent),
-    radial-gradient(50% 45% at 20% 80%, rgb(214 170 142 / 0.2), transparent),
+    radial-gradient(60% 50% at 62% 34%, rgb(214 217 222 / 0.26), transparent),
+    radial-gradient(50% 45% at 20% 80%, rgb(214 217 222 / 0.06), transparent),
     var(--ink);
 }
 .aura-sky canvas {
@@ -353,7 +353,7 @@ body {
   position: absolute;
   inset: 0 0 -1.75rem;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(37 30 26 / 0.82), rgb(37 30 26 / 0.5) 55%, transparent);
+  background: linear-gradient(180deg, rgb(7 7 8 / 0.82), rgb(7 7 8 / 0.5) 55%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   mask-image: linear-gradient(180deg, #000 55%, transparent);

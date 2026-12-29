@@ -31,7 +31,7 @@ export default function HeroSection() {
     >
       <h1 className="absolute inset-0">
         {/* La firma de la marca, en cromo: la pinta el lienzo; sin WebGL queda la imagen. */}
-        <span className="hero-logo absolute left-1/2 top-[50svh] block w-[min(70vw,30svh)] -translate-x-1/2 md:left-[4vw] md:top-[12svh] md:w-[min(50vw,86svh)] md:translate-x-0">
+        <span className="hero-logo absolute left-1/2 top-[52svh] block w-[min(70vw,30svh)] -translate-x-1/2 md:left-[4vw] md:top-[12svh] md:w-[min(50vw,86svh)] md:translate-x-0">
           <span ref={logo} className="block h-full w-full">
             <img src="/img/aura/logo.webp" alt="EFA Tattoo" width={1400} height={1193} className="h-full w-full" />
           </span>

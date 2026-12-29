@@ -126,7 +126,7 @@ export default function GalleryView() {
   return (
     <>
       <div ref={tabsRef} className="pointer-events-none sticky top-[calc(var(--header-h)+0.25rem)] z-30 flex scroll-mt-[var(--header-h)] px-[var(--gutter)] md:justify-center">
-        <div className="glass no-scrollbar pointer-events-auto flex max-w-full gap-6 overflow-x-auto rounded-full !bg-[rgb(43_34_30/0.82)] px-6 py-1.5 md:gap-9 md:px-8">
+        <div className="glass no-scrollbar pointer-events-auto flex max-w-full gap-6 overflow-x-auto rounded-full !bg-[rgb(14_14_16/0.82)] px-6 py-1.5 md:gap-9 md:px-8">
           {categories.map((cat) => {
             const isActive = cat.id === activeId;
             return (

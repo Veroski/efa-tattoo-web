@@ -169,7 +169,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-0 overflow-y-auto bg-[rgb(43_34_30/0.86)] backdrop-blur-2xl pt-[var(--header-h)] transition-[clip-path,visibility] lg:hidden ${
+        className={`fixed inset-0 overflow-y-auto bg-[rgb(14_14_16/0.86)] backdrop-blur-2xl pt-[var(--header-h)] transition-[clip-path,visibility] lg:hidden ${
           open
             ? "visible duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] [clip-path:inset(0)]"
             : "invisible duration-[260ms] ease-out [clip-path:inset(0_0_100%_0)]"
