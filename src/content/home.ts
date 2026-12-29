@@ -35,7 +35,7 @@ export const HOME: Record<Lang, HomeContent> = {
   es: {
     heroLead: "Hay personas que se llevan para siempre.",
     heroLine: "Tatuajes fine line y microrealismo en Barcelona",
-    heroAlt: "Mujer de espaldas, con el pelo recogido y pequeños tatuajes de línea fina, trabajo de EFA Tattoo",
+    heroAlt: "El tatuador de EFA Tattoo, de perfil y con gorra negra, dibuja un lettering en una tableta",
     enricAlt: "Enric, tatuador de EFA Tattoo, sentado en el estudio",
     serviceAlt: {
       fineLine: "Mujer de espaldas con pequeños tatuajes de línea fina repartidos",
@@ -112,7 +112,7 @@ export const HOME: Record<Lang, HomeContent> = {
   en: {
     heroLead: "Some people stay with you for good.",
     heroLine: "Fine line and micro-realism tattoos in Barcelona",
-    heroAlt: "Woman seen from behind, hair tied up, with small fine line tattoos, by EFA Tattoo",
+    heroAlt: "The EFA Tattoo artist in profile, wearing a black cap, drawing lettering on a tablet",
     enricAlt: "Enric, tattoo artist at EFA Tattoo, sitting in the studio",
     serviceAlt: {
       fineLine: "Woman seen from behind with small scattered fine line tattoos",

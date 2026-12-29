@@ -35,11 +35,11 @@ export default function AboutContent() {
       <section className="wrap grid items-center gap-12 py-[var(--section)] lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-6">
           <img
-            src="/img/Linea%20Fina/linea_fina_47.webp"
+            src="/img/ui/lettering.webp"
             alt={t("about.imgAlt2")}
             loading="lazy"
             decoding="async"
-            className="mono melt aspect-[4/5] w-full object-cover object-[50%_30%]"
+            className="mono aspect-[4/5] w-full object-cover"
           />
         </Reveal>
         <div className="lg:col-span-5 lg:col-start-8">
@@ -60,7 +60,7 @@ export default function AboutContent() {
             alt={t("about.practiceAlt")}
             loading="lazy"
             decoding="async"
-            className="mono melt aspect-[4/5] w-full object-cover"
+            className="mono aspect-[4/5] w-full object-cover"
           />
         </div>
         <div className="lg:col-span-5">

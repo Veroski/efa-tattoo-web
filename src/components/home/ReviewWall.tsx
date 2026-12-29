@@ -19,8 +19,8 @@ export default function ReviewWall() {
     <AuraScene
       src="/img/aura/butterfly.webp"
       alt={copy.reviewAlt}
-      width={746}
-      height={1215}
+      width={1193}
+      height={1943}
       className="h-[130svh]"
       figure="left-[64%] top-[-8svh] h-[58svh] w-auto -translate-x-1/2 md:left-[16%] lg:left-[27%] md:top-[-4svh] md:h-[112svh]"
     >

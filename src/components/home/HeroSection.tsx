@@ -27,18 +27,18 @@ export default function HeroSection() {
 
   return (
     <AuraScene
-      src="/img/aura/back.webp"
+      src="/img/aura/hero.webp"
       alt={copy.heroAlt}
-      width={962}
-      height={1470}
+      width={2011}
+      height={2212}
       priority
       label={t("hero.ariaLabel")}
       className="h-[140svh]"
-      figure="left-1/2 top-[4svh] h-[64svh] w-auto -translate-x-1/2 md:left-auto md:right-[2vw] md:top-[-3svh] md:h-[112svh] md:translate-x-0"
+      figure="right-[-4vw] top-[5svh] h-[min(49svh,112vw)] w-auto md:right-0 md:top-auto md:bottom-0 md:h-[min(97svh,64vw)] md:portrait:h-[86vw]"
     >
       <h1 className="absolute inset-0">
         {/* La firma de la marca, en cromo: la pinta el lienzo; sin WebGL queda la imagen. */}
-        <span className="hero-logo absolute left-1/2 top-[46svh] block [@media(max-height:700px)]:top-[37svh] w-[min(70vw,30svh)] -translate-x-1/2 md:left-[4vw] md:!top-[12svh] md:w-[min(50vw,86svh)] md:translate-x-0">
+        <span className="hero-logo absolute left-1/2 top-[47svh] block [@media(max-height:700px)]:top-[40svh] w-[min(70vw,30svh)] [@media(max-height:700px)]:w-[25svh] -translate-x-1/2 md:left-[4vw] md:!top-[12svh] md:w-[min(50vw,86svh)] md:translate-x-0">
           <span ref={logo} className="block h-full w-full">
             <img src="/img/aura/logo.webp" alt="EFA Tattoo" width={1400} height={1193} className="h-full w-full" />
           </span>

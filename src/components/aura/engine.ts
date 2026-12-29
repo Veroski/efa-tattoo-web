@@ -46,17 +46,17 @@ uniform float wA,wB,wL,wN,t,scroll,seed,needle,rise,riseB,pen,sign;
 float smk(vec2 p){return texture(smoke,p).r;}
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 
-// Recorte con alfa premultiplicada. Al salir se desenfoca un poco y se apaga.
 // Las copias reducidas de una textura se ven a cuadros al ampliarlas; cuatro muestras a medio píxel las alisan.
 vec4 soft(sampler2D s,vec2 u,float l){
   vec2 h=.5*exp2(l)/vec2(textureSize(s,0));
   return .25*(textureLod(s,u+h,l)+textureLod(s,u-h,l)+textureLod(s,u+vec2(h.x,-h.y),l)+textureLod(s,u+vec2(-h.x,h.y),l));
 }
+// Recorte con alfa premultiplicada, siempre a foco: al salir solo se apaga.
 vec4 figure(sampler2D s,vec4 r,float w,vec2 px,vec2 q,out float halo,out vec2 uv){
   uv=vec2(-1.);if(w<=0.){halo=0.;return vec4(0.);}
   float k=1.-w;
   uv=(px-r.xy)/r.zw+(q-.5)*k*.12+vec2(0.,-k*.03);
-  vec4 c=texture(s,uv,k*2.5);
+  vec4 c=texture(s,uv,-.6);
   vec2 g=(uv-vec2(.5,.42))*vec2(r.z/r.w*1.5,1.);
   halo=exp(-dot(g,g)*3.4)*w;
   return c*w;
@@ -74,7 +74,6 @@ void main(){
   vec2 p=px/m+vec2(0.,scroll*.22/m);
   vec2 w=p*.42+vec2(t*.0035,-t*.0025);
   vec2 q=vec2(smk(w),smk(w.yx+vec2(.37,.71)));
-  float n=smk(p*.3+(q-.5)*.2+vec2(-t*.003,t*.004));
 
   float d=length(px-light)/s;
   float lamp=exp(-d*d*3.2);
@@ -82,10 +81,10 @@ void main(){
 
   float hA,hB;vec2 uA,uB;
   vec4 A=figure(texA,rectA,wA,px,q,hA,uA),B=figure(texB,rectB,wB,px,q,hB,uB);
-  float dimA=mix(.26,1.,rise),dimB=mix(.26,1.,riseB);
+  float dimA=mix(.55,1.,rise),dimB=mix(.55,1.,riseB);
 
   // Fondo de estudio: negro liso, un halo perlado detrás de la figura y otro que sigue a la luz.
-  float glow=.02+.17*lamp+.66*(hA*mix(.3,1.,rise)+hB*mix(.3,1.,riseB))+.05*(n-.5)*lamp;
+  float glow=.02+.17*lamp+.42*(hA*mix(.4,1.,rise)+hB*mix(.4,1.,riseB));
   vec3 c=mix(vec3(.016,.016,.018),vec3(.42,.425,.435),clamp(glow,0.,1.));
   c=c*(1.-A.a)+A.rgb*lit*dimA;c=c*(1.-B.a)+B.rgb*lit*dimB;
   // La línea del tatuaje se enciende al paso de la aguja y se apaga cuando sube la luz.
@@ -139,7 +138,7 @@ void main(){
   vec2 e=v-.5;
   c*=1.-dot(e,e)*.3;
   float gr=(hash(gl_FragCoord.xy+seed)+hash(gl_FragCoord.yx+seed+17.))*.5-.5;
-  c+=gr*.022;
+  c+=gr*.008;
   o=vec4(max(c,0.),1.);
 }`;
 
@@ -243,7 +242,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     if (!text.width) return null;
     const size = parseFloat(style.fontSize);
     const pad = size * 0.7;
-    const scale = Math.min(window.devicePixelRatio, 2, 2800 / (text.width + pad * 2));
+    const scale = Math.min(window.devicePixelRatio, 3, 4000 / (text.width + pad * 2));
     const paper = document.createElement("canvas");
     paper.width = Math.ceil((text.width + pad * 2) * scale);
     paper.height = Math.ceil((text.height + pad * 2) * scale);
@@ -278,7 +277,10 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   let last = 0;
   let clock = 20;
   let busy = 0;
-  let quality = 1;
+  /** Equipos justos: se baja la resolución solo mientras se hace scroll; en reposo, siempre a foco. */
+  let struggling = false;
+  let scrolled = 0;
+  let sharpness = 1;
   let slow = 0;
   let width = 0;
   let height = 0;
@@ -288,13 +290,18 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   const light = { x: 0, y: 0 };
   let pointer: { x: number; y: number } | null = null;
 
-  const resize = () => {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    const dpr = Math.min(window.devicePixelRatio, 2) * quality;
+  // Toda la densidad de la pantalla (los móviles llegan a 3x), con un tope de píxeles para monitores enormes.
+  const fit = () => {
+    const dpr = Math.min(window.devicePixelRatio, 3, Math.sqrt(9e6 / (width * height || 1))) * sharpness;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
+  };
+
+  const resize = () => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    fit();
     for (const slot of slots.values()) {
       if (slot.lettering) gl.deleteTexture(slot.lettering.texture);
       slot.lettering = null;
@@ -371,9 +378,9 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     const age = since(lead);
     if (lead?.start && age < 2600) busy = now;
     bind(4, lead?.ink ?? black);
-    gl.uniform1f(u.needle, smooth(0, 1500, age));
-    gl.uniform1f(u.rise, smooth(800, 2200, age));
-    gl.uniform1f(u.riseB, smooth(800, 2200, since(shown[1]?.slot)));
+    gl.uniform1f(u.needle, smooth(0, 1200, age));
+    gl.uniform1f(u.rise, smooth(500, 1500, age));
+    gl.uniform1f(u.riseB, smooth(500, 1500, since(shown[1]?.slot)));
     gl.uniform1f(u.pen, smooth(100, 1600, age));
     const lettering = lead?.lettering;
     bind(5, lettering?.texture ?? black);
@@ -405,22 +412,23 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     if (dead || document.hidden || !ready()) return;
     const gap = now - last;
     const active = now - busy < 500 || now - born < 3200;
-    // En reposo el humo va a 30 fps: no se nota y gasta la mitad.
-    if (!active && gap < 30) {
+    // En reposo el fondo va a 30 fps (a 15 en equipos justos): no se nota y gasta mucho menos.
+    if (!active && gap < (struggling ? 60 : 30)) {
       raf = requestAnimationFrame(tick);
       return;
     }
     last = now;
     if (!still.matches) clock += Math.min(gap, 60) / 1000;
+    const wanted = struggling && now - scrolled < 160 ? 0.7 : 1;
+    if (wanted !== sharpness) {
+      sharpness = wanted;
+      fit();
+    }
     render(now);
 
-    if (active && gap > 26 && gap < 400) slow += 1;
+    if (now - scrolled < 160 && gap > 26 && gap < 400) slow += 1;
     else slow = Math.max(0, slow - 0.5);
-    if (slow > 14 && quality > 0.6) {
-      quality *= 0.75;
-      slow = 0;
-      resize();
-    }
+    if (slow > 14) struggling = true;
     if (!still.matches || now - busy < 300) raf ||= requestAnimationFrame(tick);
   };
 
@@ -430,6 +438,10 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   const poke = () => {
     busy = performance.now();
     kick();
+  };
+  const onScroll = () => {
+    scrolled = performance.now();
+    poke();
   };
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -450,7 +462,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
 
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  window.addEventListener("scroll", poke, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pointermove", onMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", onLeave);
   document.addEventListener("visibilitychange", poke);
@@ -482,7 +494,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     dead = true;
     cancelAnimationFrame(raf);
     observer.disconnect();
-    window.removeEventListener("scroll", poke);
+    window.removeEventListener("scroll", onScroll);
     window.removeEventListener("pointermove", onMove);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     document.removeEventListener("visibilitychange", poke);

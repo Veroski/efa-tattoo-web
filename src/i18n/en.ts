@@ -38,7 +38,7 @@ const en: Translations = {
     ],
     storyMore: "Read the full story",
     imgAlt1: "Enric in the studio — EFA Tattoo Barcelona",
-    imgAlt2: "Enric in the studio — EFA Tattoo",
+    imgAlt2: "Tattooed hand drawing lettering on a tablet — EFA Tattoo",
     imgAlt3: "Dragon with flowers — large project EFA Tattoo",
     practiceAlt: "Gloved hand practising with a tattoo machine at the seminar",
     kitAlt: "Materials laid out for the seminar",

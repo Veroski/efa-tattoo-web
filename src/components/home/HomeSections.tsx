@@ -23,7 +23,7 @@ export default function HomeSections() {
         text={copy.serviceText.fineLine}
         cta={copy.serviceLink}
         to={pagePath("fineLine", lang)}
-        image={{ src: "/img/aura/fine.webp", alt: copy.serviceAlt.fineLine, width: 883, height: 1258 }}
+        image={{ src: "/img/aura/fine.webp", alt: copy.serviceAlt.fineLine, width: 1414, height: 2012 }}
         side="right"
       />
       <Chapter
@@ -33,7 +33,7 @@ export default function HomeSections() {
         to={pagePath("microRealism", lang)}
         size="text-[min(15.5vw,8rem)] md:text-[clamp(7rem,13.5vw,16rem)]"
         figure="left-1/2 top-[5svh] h-[69svh] w-auto -translate-x-1/2 md:left-[80%] md:top-[-2svh] md:h-[104svh]"
-        image={{ src: "/img/aura/venus.webp", alt: copy.serviceAlt.microRealism, width: 627, height: 1464 }}
+        image={{ src: "/img/aura/venus.webp", alt: copy.serviceAlt.microRealism, width: 1001, height: 2342 }}
         side="left"
       />
       <Chapter
@@ -41,7 +41,7 @@ export default function HomeSections() {
         text={copy.serviceText.petPortraits}
         cta={copy.serviceLink}
         to={pagePath("petPortraits", lang)}
-        image={{ src: "/img/aura/dog.webp", alt: copy.serviceAlt.petPortraits, width: 786, height: 1464 }}
+        image={{ src: "/img/aura/dog.webp", alt: copy.serviceAlt.petPortraits, width: 1258, height: 2342 }}
         side="right"
       />
       <Orbit />

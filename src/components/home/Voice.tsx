@@ -43,8 +43,8 @@ export default function Voice() {
     <AuraScene
       src="/img/aura/enric.webp"
       alt={copy.enricAlt}
-      width={993}
-      height={1364}
+      width={1589}
+      height={2181}
       name={name}
       className="h-[210svh]"
       figure="left-1/2 top-[7svh] h-[60svh] w-auto -translate-x-1/2 md:left-[70%] md:top-[5svh] md:h-[104svh]"

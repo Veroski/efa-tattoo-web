@@ -483,7 +483,7 @@ export default function AcademyPage() {
             alt="Práctica guiada durante un seminario EFA Tattoo"
             loading="lazy"
             decoding="async"
-            className="mono melt aspect-[4/5] w-full object-cover"
+            className="mono aspect-[4/5] w-full object-cover"
           />
         </Reveal>
         <div className="lg:col-span-5 lg:col-start-8">
@@ -508,7 +508,7 @@ export default function AcademyPage() {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="mono melt aspect-[4/5] w-full object-cover"
+                  className="mono aspect-[4/5] w-full object-cover"
                 />
                 <h3 className="relative -mt-14 md:-mt-20">
                   <span className="script block text-[clamp(4rem,8vw,7.5rem)]">{day}</span>

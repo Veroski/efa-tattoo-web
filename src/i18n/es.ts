@@ -36,7 +36,7 @@ const es = {
     ],
     storyMore: "Leer la historia completa",
     imgAlt1: "Enric en el estudio — EFA Tattoo Barcelona",
-    imgAlt2: "Enric en el estudio con monstera — EFA Tattoo",
+    imgAlt2: "Mano tatuada dibujando un lettering en una tableta — EFA Tattoo",
     imgAlt3: "Dragón con flores — proyecto grande EFA Tattoo",
     practiceAlt: "Mano con guante practicando con la máquina de tatuar en el seminario",
     kitAlt: "Material preparado para el seminario",

@@ -1,13 +1,13 @@
 import AuraScene from "@/components/aura/AuraScene";
 
 const FIGURES = {
-  dragon: { width: 1105, height: 1398, place: "md:left-[70%] md:top-[-6svh] md:h-[104svh]" },
-  butterfly: { width: 746, height: 1215, place: "md:left-[66%] md:top-[-8svh] md:h-[112svh]" },
-  fine: { width: 883, height: 1258, place: "md:left-[70%] md:top-[2svh] md:h-[104svh]" },
-  venus: { width: 627, height: 1464, place: "md:left-[68%] md:top-[-6svh] md:h-[108svh]" },
-  dog: { width: 786, height: 1464, place: "md:left-[68%] md:top-[-8svh] md:h-[108svh]" },
-  enric: { width: 993, height: 1364, place: "md:left-[66%] md:top-[4svh] md:h-[106svh]" },
-  mentor: { width: 1200, height: 1800, place: "md:left-[68%] md:top-[-14svh] md:h-[128svh]" },
+  dragon: { width: 1768, height: 2237, place: "md:left-[70%] md:top-[-6svh] md:h-[104svh]" },
+  butterfly: { width: 1193, height: 1943, place: "md:left-[66%] md:top-[-8svh] md:h-[112svh]" },
+  fine: { width: 1414, height: 2012, place: "md:left-[70%] md:top-[2svh] md:h-[104svh]" },
+  venus: { width: 1001, height: 2342, place: "md:left-[68%] md:top-[-6svh] md:h-[108svh]" },
+  dog: { width: 1258, height: 2342, place: "md:left-[68%] md:top-[-8svh] md:h-[108svh]" },
+  enric: { width: 1589, height: 2181, place: "md:left-[66%] md:top-[4svh] md:h-[106svh]" },
+  mentor: { width: 1800, height: 2700, place: "md:left-[68%] md:top-[-14svh] md:h-[128svh]" },
 } as const;
 
 interface PageHeaderProps {
