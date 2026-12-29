@@ -183,10 +183,10 @@ export default function BookingSection({ landing = false }: BookingSectionProps)
     <>
       <section
         id="reserva"
-        className="paper wrap grid gap-x-8 gap-y-12 overflow-hidden py-[clamp(4.5rem,8vw,8rem)] lg:grid-cols-12"
+        className="paper wrap grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 overflow-hidden py-[clamp(4.5rem,8vw,8rem)] lg:grid-cols-12"
       >
         <header className="lg:col-span-12">
-          <h2 className="script pl-[0.12em] text-[min(14.5vw,7rem)] md:text-[clamp(7rem,13vw,15rem)]">{copy.formTitle}</h2>
+          <h2 className="script pl-[0.12em] text-[min(12.4vw,7rem)] md:text-[clamp(7rem,13vw,15rem)]">{copy.formTitle}</h2>
           <p className="lede mt-3 max-w-[40ch]">{copy.formText}</p>
         </header>
         <form onSubmit={handleSubmit} className="space-y-8 lg:col-span-7">

@@ -89,7 +89,7 @@ export default function Orbit() {
   return (
     <section className="relative overflow-hidden py-[var(--section)]">
       <div ref={stage} className="orbit pb-20 pt-10 md:pb-28">
-        <ul ref={ring} aria-label={copy.stripTitle} className="orbit-ring">
+        <ul ref={ring} aria-label={copy.stripLabel} className="orbit-ring">
           {copy.stripAlts.map((alt, i) => (
             <li key={alt} style={{ "--i": i } as CSSProperties}>
               <img

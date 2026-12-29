@@ -1,11 +1,13 @@
 import type { Lang } from "@/seo/pages";
 
 interface HomeContent {
+  heroLead: string;
   heroLine: string;
   heroAlt: string;
   enricAlt: string;
   serviceAlt: { fineLine: string; microRealism: string; petPortraits: string };
   stripTitle: string;
+  stripLabel: string;
   stripAlts: string[];
   reviewAlt: string;
   reviewPrev: string;
@@ -31,6 +33,7 @@ interface HomeContent {
 
 export const HOME: Record<Lang, HomeContent> = {
   es: {
+    heroLead: "Hay personas que se llevan para siempre.",
     heroLine: "Tatuajes fine line y microrealismo en Barcelona",
     heroAlt: "Mujer de espaldas, con el pelo recogido y pequeños tatuajes de línea fina, trabajo de EFA Tattoo",
     enricAlt: "Enric, tatuador de EFA Tattoo, sentado en el estudio",
@@ -39,7 +42,8 @@ export const HOME: Record<Lang, HomeContent> = {
       microRealism: "Venus de Botticelli en microrealismo, tatuada en el antebrazo",
       petPortraits: "Retrato de un bulldog francés tatuado en el antebrazo",
     },
-    stripTitle: "Trabajos hechos en el estudio",
+    stripTitle: "Detrás de cada uno hay alguien",
+    stripLabel: "Trabajos hechos en el estudio",
     stripAlts: [
       "Espalda con varios tatuajes pequeños de línea fina",
       "Golondrina en microrealismo en el brazo",
@@ -60,21 +64,21 @@ export const HOME: Record<Lang, HomeContent> = {
     intro:
       "Tatuador de fine line y microrealismo en Barcelona. Más de 8 años tatuando y, antes, enfermero. Cada diseño se dibuja a medida.",
     quote: "Para mí, un tatuaje nunca es solo tinta. Es una historia, un recuerdo, una persona o una etapa de vida.",
-    enricLine: "Antes de tatuar fue enfermero. Lleva más de 8 años con la aguja.",
+    enricLine: "Fue enfermero antes que tatuador. Primero te escucha y después dibuja.",
     filmAlt: "Alumnos tatuando durante un seminario de EFA Academy",
-    formTitle: "Cuéntame tu idea",
-    formText: "Te respondemos por WhatsApp para hablar del diseño, la fecha y el presupuesto.",
+    formTitle: "Cuéntame tu historia",
+    formText: "A quién o qué quieres llevar contigo y qué significa para ti. Te respondemos por WhatsApp para hablar del diseño, la fecha y el presupuesto.",
     aboutLink: "Conoce a Enric",
     servicesTitle: "Qué tatuamos",
     serviceText: {
-      fineLine: "Frases, flores y símbolos con un trazo muy delgado.",
-      microRealism: "Retratos, arte y animales con todo el detalle, en pequeño.",
-      petPortraits: "Tu perro o tu gato, dibujado a partir de tus fotos.",
+      fineLine: "Su nombre, una fecha, la frase que siempre te decía.",
+      microRealism: "Esa foto que siempre vuelves a mirar, en tu piel y con todo su detalle.",
+      petPortraits: "Quien te espera siempre en la puerta, contigo a todas partes.",
     },
     serviceLink: "Ver tatuajes",
     galleryLink: "Ver la galería completa",
     academyText:
-      "Dos días en Barcelona, 4 alumnos como máximo y práctica en modelo real. Para tatuadores con experiencia.",
+      "Alguien llevará tu línea toda la vida. Dos días en Barcelona para afinarla, con 4 alumnos como máximo y modelo real. Para tatuadores con experiencia.",
     academyLink: "Ver el seminario",
     faqTitle: "Preguntas frecuentes",
     faqs: [
@@ -106,6 +110,7 @@ export const HOME: Record<Lang, HomeContent> = {
     ],
   },
   en: {
+    heroLead: "Some people stay with you for good.",
     heroLine: "Fine line and micro-realism tattoos in Barcelona",
     heroAlt: "Woman seen from behind, hair tied up, with small fine line tattoos, by EFA Tattoo",
     enricAlt: "Enric, tattoo artist at EFA Tattoo, sitting in the studio",
@@ -114,7 +119,8 @@ export const HOME: Record<Lang, HomeContent> = {
       microRealism: "Botticelli’s Venus in micro-realism on the forearm",
       petPortraits: "French bulldog portrait tattooed on the forearm",
     },
-    stripTitle: "Work done in the studio",
+    stripTitle: "There is someone behind each one",
+    stripLabel: "Work done in the studio",
     stripAlts: [
       "Back with several small fine line tattoos",
       "Micro-realism swallow on the arm",
@@ -135,21 +141,21 @@ export const HOME: Record<Lang, HomeContent> = {
     intro:
       "Fine line and micro-realism tattoo artist in Barcelona. Over 8 years tattooing and, before that, a nurse. Every design is drawn to measure.",
     quote: "To me, a tattoo is never just ink. It is a story, a memory, a person or a chapter of life.",
-    enricLine: "A nurse before he was a tattoo artist. Over 8 years with the needle.",
+    enricLine: "He was a nurse before he was a tattoo artist. First he listens, then he draws.",
     filmAlt: "Students tattooing during an EFA Academy seminar",
-    formTitle: "Tell me your idea",
-    formText: "We reply on WhatsApp to talk through the design, the date and the price.",
+    formTitle: "Tell me your story",
+    formText: "Who or what you want to carry with you, and what it means to you. We reply on WhatsApp about the design, the date and the price.",
     aboutLink: "Meet Enric",
     servicesTitle: "What we tattoo",
     serviceText: {
-      fineLine: "Lettering, florals and symbols in a very thin line.",
-      microRealism: "Portraits, art and animals in full detail, at small scale.",
-      petPortraits: "Your dog or cat, drawn from your own photos.",
+      fineLine: "Their name, a date, the words they always said to you.",
+      microRealism: "The photo you keep going back to, on your skin, down to the last detail.",
+      petPortraits: "The one always waiting at the door, with you everywhere you go.",
     },
     serviceLink: "See tattoos",
     galleryLink: "See the full gallery",
     academyText:
-      "Two days in Barcelona, 4 students maximum and practice on a real model. For experienced tattoo artists.",
+      "Someone will wear your line for life. Two days in Barcelona to refine it, with 4 students maximum and a real model. For experienced tattoo artists.",
     academyLink: "See the seminar",
     faqTitle: "Frequently asked questions",
     faqs: [

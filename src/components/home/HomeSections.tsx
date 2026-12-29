@@ -32,7 +32,7 @@ export default function HomeSections() {
         cta={copy.serviceLink}
         to={pagePath("microRealism", lang)}
         size="text-[min(15.5vw,8rem)] md:text-[clamp(7rem,13.5vw,16rem)]"
-        figure="left-1/2 top-[6svh] h-[78svh] w-auto -translate-x-1/2 md:left-[80%] md:top-[-2svh] md:h-[104svh]"
+        figure="left-1/2 top-[5svh] h-[69svh] w-auto -translate-x-1/2 md:left-[80%] md:top-[-2svh] md:h-[104svh]"
         image={{ src: "/img/aura/venus.webp", alt: copy.serviceAlt.microRealism, width: 627, height: 1464 }}
         side="left"
       />

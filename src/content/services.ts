@@ -40,7 +40,7 @@ const es: Record<ServiceKey, ServiceContent> = {
       {
         title: "Ideas que funcionan bien en línea fina",
         body: [
-          "Lettering y frases cortas, fechas, nombres, ramas y flores, mariposas, símbolos pequeños y piezas verticales en la columna o el antebrazo.",
+          "El nombre de alguien, una fecha, una frase corta: en línea fina, algo muy pequeño puede decirlo todo. También ramas y flores, mariposas, símbolos pequeños y piezas verticales en la columna o el antebrazo.",
           "Si el diseño lleva mucho detalle en poco espacio, te propondremos ampliarlo o simplificarlo para que se siga leyendo bien con los años.",
         ],
       },
@@ -103,7 +103,7 @@ const es: Record<ServiceKey, ServiceContent> = {
         title: "Qué es el microrealismo",
         body: [
           "El microrealismo (también escrito microrrealismo) lleva el realismo a un tamaño reducido. En lugar de apoyarse en contornos marcados, construye la imagen con sombras, contrastes y texturas muy finas.",
-          "Funciona especialmente bien con fotografías, esculturas y cuadros, porque conserva el gesto y la luz de la imagen original.",
+          "Funciona especialmente bien con fotografías, esculturas y cuadros, porque conserva el gesto y la luz de la imagen original: lo que te hace reconocer a alguien de un vistazo.",
         ],
       },
       {
@@ -161,10 +161,10 @@ const es: Record<ServiceKey, ServiceContent> = {
     eyebrow: "Retratos de perros y gatos",
     title: "Tatuajes de mascotas en Barcelona",
     summary:
-      "En EFA Tattoo, en el barrio de Gràcia de Barcelona, Enric tatúa retratos de perros y gatos en microrealismo a partir de tu foto. Cada retrato se dibuja a medida para que reconozcas la mirada y la expresión de tu mascota.",
+      "En EFA Tattoo, en el barrio de Gràcia de Barcelona, Enric tatúa retratos de perros y gatos en microrealismo a partir de tu foto. Cada retrato se dibuja a medida para que, al mirarlo, sea tu mascota: su mirada, sus orejas, su expresión.",
     sections: [
       {
-        title: "Un retrato, no un perro cualquiera",
+        title: "Que sea él, no un perro cualquiera",
         body: [
           "Lo que hace reconocible a tu mascota son los detalles: la caída de una oreja, una mancha, la forma de mirar. El diseño parte de esos rasgos, no de una plantilla de la raza.",
           "Se puede tatuar solo la cara, varias mascotas juntas o acompañar el retrato con su nombre, flores o un marco fino.",
@@ -234,7 +234,7 @@ const en: Record<ServiceKey, ServiceContent> = {
       {
         title: "Ideas that work well in fine line",
         body: [
-          "Lettering and short phrases, dates, names, branches and flowers, butterflies, small symbols and vertical pieces along the spine or forearm.",
+          "Someone’s name, a date, a few words: in fine line, something very small can say it all. Also branches and flowers, butterflies, small symbols and vertical pieces along the spine or forearm.",
           "If a design packs too much detail into a small area, we will suggest making it larger or simpler so it still reads well years from now.",
         ],
       },
@@ -297,7 +297,7 @@ const en: Record<ServiceKey, ServiceContent> = {
         title: "What is micro-realism?",
         body: [
           "Micro-realism brings realism down to a small size. Instead of relying on strong outlines, it builds the image with shading, contrast and very fine texture.",
-          "It works especially well with photographs, sculptures and paintings, because it keeps the gesture and light of the original.",
+          "It works especially well with photographs, sculptures and paintings, because it keeps the gesture and light of the original: what makes you recognise someone at a glance.",
         ],
       },
       {
@@ -355,7 +355,7 @@ const en: Record<ServiceKey, ServiceContent> = {
     eyebrow: "Dog and cat portraits",
     title: "Pet portrait tattoos in Barcelona",
     summary:
-      "At EFA Tattoo, in Barcelona's Gràcia neighbourhood, Enric tattoos micro-realism portraits of dogs and cats from your own photo. Each portrait is drawn from scratch so you recognise your pet's eyes and expression.",
+      "At EFA Tattoo, in Barcelona's Gràcia neighbourhood, Enric tattoos micro-realism portraits of dogs and cats from your own photo. Each portrait is drawn from scratch so that when you look at it, it is your pet: the eyes, the ears, the expression.",
     sections: [
       {
         title: "Your pet, not just any dog",

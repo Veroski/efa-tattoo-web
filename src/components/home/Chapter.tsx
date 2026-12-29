@@ -27,7 +27,7 @@ export default function Chapter({ name, text, cta, to, image, side, figure, size
       className="h-[165svh]"
       figure={
         figure ??
-        `left-1/2 top-[6svh] h-[78svh] w-auto -translate-x-1/2 md:top-[-2svh] md:h-[104svh] ${
+        `left-1/2 top-[5svh] h-[69svh] w-auto -translate-x-1/2 md:top-[-2svh] md:h-[104svh] ${
           right ? "md:left-[36%]" : "md:left-[64%]"
         }`
       }

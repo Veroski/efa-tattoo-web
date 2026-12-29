@@ -5,7 +5,9 @@ import { HOME } from "@/content/home";
 import { GOOGLE_REVIEWS } from "@/content/reviews";
 import { useLang } from "@/i18n";
 
-const PICKS = GOOGLE_REVIEWS.filter((review) => [1, 4, 2, 6].includes(review.id));
+const PICKS = GOOGLE_REVIEWS.filter((review) => [8, 1, 4, 2].includes(review.id)).sort(
+  (a, b) => Number(b.id === 8) - Number(a.id === 8),
+);
 
 export default function ReviewWall() {
   const { t } = useTranslation();
@@ -38,7 +40,7 @@ export default function ReviewWall() {
               }`}
             >
               <blockquote lang="es" className="headline [text-wrap:pretty]">
-                {review.text}
+                {review.excerpt ?? review.text}
               </blockquote>
               <figcaption className="copy mt-4">{review.name}</figcaption>
             </figure>

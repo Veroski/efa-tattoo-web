@@ -47,6 +47,11 @@ float smk(vec2 p){return texture(smoke,p).r;}
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 
 // Recorte con alfa premultiplicada. Al salir se desenfoca un poco y se apaga.
+// Las copias reducidas de una textura se ven a cuadros al ampliarlas; cuatro muestras a medio píxel las alisan.
+vec4 soft(sampler2D s,vec2 u,float l){
+  vec2 h=.5*exp2(l)/vec2(textureSize(s,0));
+  return .25*(textureLod(s,u+h,l)+textureLod(s,u-h,l)+textureLod(s,u+vec2(h.x,-h.y),l)+textureLod(s,u+vec2(-h.x,h.y),l));
+}
 vec4 figure(sampler2D s,vec4 r,float w,vec2 px,vec2 q,out float halo,out vec2 uv){
   uv=vec2(-1.);if(w<=0.){halo=0.;return vec4(0.);}
   float k=1.-w;
@@ -88,8 +93,8 @@ void main(){
     vec2 k=texture(ink,uA).rg;
     float f=needle*1.08,done=smoothstep(f,f-.03,k.g)*(1.-rise);
     float tip=exp(-pow((k.g-f)/.035,2.))*(1.-rise);
-    float soft=textureLod(ink,uA,3.5).r;
-    c+=vec3(.94,.96,1.)*wA*(k.r*(done*.8+tip*1.2)+soft*(done*.2+tip*1.1));
+    float glint=soft(ink,uA,3.).r;
+    c+=vec3(.94,.96,1.)*wA*(k.r*(done*.8+tip*1.2)+glint*(done*.2+tip*1.1));
   }
   // Suelo y borde superior algo más oscuros para que el texto y el menú se lean.
   float base=1.-.5*smoothstep(.55,1.,v.y);c*=base;
@@ -100,12 +105,10 @@ void main(){
     vec2 b=step(vec2(0.),u)*step(u,vec2(1.));
     if(b.x*b.y>0.){
       float a=texture(name,u).r*smoothstep(0.,.06,pen*1.08-u.x-(u.y-.5)*.04)*wN;
-      vec4 under=textureLod(texA,uA,3.);
+      vec4 under=soft(texA,uA,2.);
       float skin=dot(under.rgb,vec3(.3333))*dimA*wA*base;
-      float dark=smoothstep(.38,.5,skin);
+      float dark=smoothstep(.36,.46,skin);
       vec3 stroke=mix(vec3(.98),vec3(.02),dark);
-      // Una sombra muy suave despega el trazo blanco donde la piel se va apagando.
-      c*=1.-.78*smoothstep(0.,.3,textureLod(name,u,4.).r*(1.-dark))*smoothstep(0.,.1,pen*1.08-u.x)*wN;
       c=mix(c,stroke,a);
     }
   }
@@ -117,8 +120,8 @@ void main(){
       vec3 l=vec3(texture(logo,u,1.6).rg,texture(logo,u).b);
       float od=texture(order,u).r,go=smoothstep(0.,.02,sign*1.03-od);
       float a=smoothstep(.25,.75,l.b)*wL*go;
-      float bloom=textureLod(logo,u,4.5).b*go;
-      c*=1.-.62*smoothstep(0.,.5,textureLod(logo,u-vec2(.004,.012),4.).b)*wL*go;
+      float bloom=soft(logo,u,4.).b*go;
+      c*=1.-.4*soft(logo,u-vec2(.003,.01),4.).b*wL*go;
       if(a>0.){
         vec2 g=(l.rg*2.-1.)*1.02+(q-.5)*.34;
         vec3 N=vec3(g,sqrt(max(.04,1.-dot(g,g))));

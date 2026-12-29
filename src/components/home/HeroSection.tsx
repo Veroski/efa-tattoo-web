@@ -38,13 +38,14 @@ export default function HeroSection() {
     >
       <h1 className="absolute inset-0">
         {/* La firma de la marca, en cromo: la pinta el lienzo; sin WebGL queda la imagen. */}
-        <span className="hero-logo absolute left-1/2 top-[52svh] block [@media(max-height:700px)]:top-[45svh] w-[min(70vw,30svh)] -translate-x-1/2 md:left-[4vw] md:!top-[12svh] md:w-[min(50vw,86svh)] md:translate-x-0">
+        <span className="hero-logo absolute left-1/2 top-[46svh] block [@media(max-height:700px)]:top-[37svh] w-[min(70vw,30svh)] -translate-x-1/2 md:left-[4vw] md:!top-[12svh] md:w-[min(50vw,86svh)] md:translate-x-0">
           <span ref={logo} className="block h-full w-full">
             <img src="/img/aura/logo.webp" alt="EFA Tattoo" width={1400} height={1193} className="h-full w-full" />
           </span>
         </span>{" "}
-        <span className="lede wrap absolute bottom-[7.25rem] left-0 block max-w-[21rem] md:bottom-9 md:max-w-[24rem]">
-          {copy.heroLine}
+        <span className="wrap absolute bottom-[6.75rem] left-0 block md:bottom-9">
+          <span className="headline block max-w-[15ch]">{copy.heroLead}</span>{" "}
+          <span className="copy mt-2 block md:mt-3">{copy.heroLine}</span>
         </span>
       </h1>
       <div className="wrap absolute inset-x-0 bottom-8 flex gap-3 md:left-auto">

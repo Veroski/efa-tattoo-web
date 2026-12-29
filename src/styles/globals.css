@@ -152,13 +152,11 @@ body {
     line-height: 1.15;
     letter-spacing: 0;
     white-space: nowrap;
-    text-shadow: 0 0 0.12em rgb(0 0 0 / 0.55), 0 0 0.5em rgb(0 0 0 / 0.5);
   }
 
   /* Escrito en el lienzo: aquí queda solo para leerlo. */
   [data-aura] .script[data-inked] {
     color: transparent;
-    text-shadow: none;
   }
 
   .spoken {
@@ -183,9 +181,6 @@ body {
     position: relative;
     background: linear-gradient(168deg, #ffffff, #ececee 55%, #d6d7da);
     color: var(--fg);
-  }
-  .paper .script {
-    text-shadow: none;
   }
   .paper .btn {
     background: var(--ink);
@@ -358,6 +353,11 @@ body {
   .reveal[data-reveal="out"] {
     transform: none;
   }
+}
+
+/* La barra de Vercel solo sale en los enlaces de prueba y tapa el diseño. */
+vercel-live-feedback {
+  display: none !important;
 }
 
 /* ── Atmósfera ────────────────────────────────────────────────────────── */
