@@ -48,17 +48,20 @@ export default function AuraScene({
   return (
     <section ref={section} aria-label={label} className={`relative ${className}`}>
       <div className="sticky top-0 h-svh min-h-[32rem] overflow-hidden">
-        <img
-          ref={img}
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          fetchPriority={priority ? "high" : undefined}
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          className={`aura-figure ${figure}`}
-        />
+        <picture className="contents">
+          <source media="(max-width: 767px)" srcSet={src.replace(".webp", "-m.webp")} />
+          <img
+            ref={img}
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            fetchPriority={priority ? "high" : undefined}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            className={`aura-figure ${figure}`}
+          />
+        </picture>
         {children}
       </div>
     </section>

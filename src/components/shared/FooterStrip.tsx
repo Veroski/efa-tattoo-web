@@ -30,6 +30,8 @@ export default function FooterStrip() {
     <footer className="veil pb-8 pt-16 md:pt-24">
       <img
         src="/img/aura/logo.webp"
+        srcSet="/img/aura/logo-m.webp 560w, /img/aura/logo.webp 1000w"
+        sizes="(max-width: 767px) 180px, 27vw"
         alt=""
         width={1400}
         height={1193}

@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { categories } from "./galleryData";
 import GalleryLightbox from "./GalleryLightbox";
@@ -182,7 +181,6 @@ export default function GalleryView() {
       {/* ═══════════════════════════════════════════
        *  LIGHTBOX
        * ═══════════════════════════════════════════ */}
-      <AnimatePresence>
         {lightboxIndex !== null && (
           <GalleryLightbox
             key="lightbox"
@@ -193,7 +191,6 @@ export default function GalleryView() {
             onNavigate={handleLightboxNav}
           />
         )}
-      </AnimatePresence>
     </>
   );
 }

@@ -27,11 +27,12 @@ export default function Orbit() {
 
     const tick = () => {
       raf = 0;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
       if (!drag) {
         spin += speed;
         speed *= 0.95;
       }
-      const r = el.getBoundingClientRect();
       const along = still ? 0 : (r.top + r.height / 2) / window.innerHeight - 0.5;
       const goal = spin + along * 85;
       shown = Number.isNaN(shown) || still ? goal : shown + (goal - shown) * 0.14;
@@ -100,7 +101,6 @@ export default function Orbit() {
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="mono"
               />
             </li>
           ))}

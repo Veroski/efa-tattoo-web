@@ -1,5 +1,4 @@
-import { useEffect, useCallback, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { type CSSProperties, useEffect, useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 interface GalleryLightboxProps {
@@ -82,16 +81,12 @@ export default function GalleryLightbox({
   };
 
   return (
-    <motion.div
+    <div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={t("gallery.ariaModal", { title: categoryTitle, current: currentIndex + 1, total: images.length })}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-className="bg-[rgb(14_14_16/0.9)] backdrop-blur-2xl fixed inset-0 z-[60] flex items-center justify-center"
+      className="rise [--from-y:0] bg-[rgb(10_10_11)] fixed inset-0 z-[60] flex items-center justify-center"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -117,23 +112,17 @@ className="bg-[rgb(14_14_16/0.9)] backdrop-blur-2xl fixed inset-0 z-[60] flex it
       </div>
 
       {/* ── Image ── */}
-      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-        <motion.img
+      <img
           key={images[currentIndex]}
           src={images[currentIndex]}
           alt={t("gallery.imageAlt", { title: categoryTitle, num: currentIndex + 1 })}
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          custom={direction}
-          initial={{ opacity: 0, x: direction * 28 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction * -28 }}
-          transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-          className="max-h-[calc(100svh-9rem)] max-w-[calc(100vw-1.5rem)] md:max-h-[calc(100svh-5.5rem)] md:max-w-[78vw] object-contain select-none pointer-events-none"
+          style={{ "--from-x": `${direction * 28}px`, "--from-y": 0 } as CSSProperties}
+          className="rise max-h-[calc(100svh-9rem)] max-w-[calc(100vw-1.5rem)] md:max-h-[calc(100svh-5.5rem)] md:max-w-[78vw] object-contain select-none pointer-events-none"
           draggable={false}
         />
-      </AnimatePresence>
 
       {/* ── Prev arrow ── */}
       {currentIndex > 0 && (
@@ -186,6 +175,6 @@ className="bg-[rgb(14_14_16/0.9)] backdrop-blur-2xl fixed inset-0 z-[60] flex it
           </svg>
         </button>
       )}
-    </motion.div>
+    </div>
   );
 }

@@ -35,8 +35,8 @@ export default function ReviewWall() {
             <figure
               key={review.id}
               inert={i !== index}
-              className={`col-start-1 row-start-1 transition-[opacity,filter,visibility] ease-out ${
-                i === index ? "visible opacity-100 duration-700" : "invisible opacity-0 blur-[10px] duration-300"
+              className={`col-start-1 row-start-1 transition-[opacity,visibility] ease-out ${
+                i === index ? "visible opacity-100 duration-700" : "invisible opacity-0 duration-300"
               }`}
             >
               <blockquote lang="es" className="headline [text-wrap:pretty]">

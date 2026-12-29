@@ -14,6 +14,7 @@ export default function Header() {
 
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [onCover, setOnCover] = useState(pathname === "/");
   const [onPaper, setOnPaper] = useState(false);
   const [offerEnglish, setOfferEnglish] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -36,6 +37,7 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      setOnCover(pathname === "/" && window.scrollY < window.innerHeight * 0.45);
       // Sobre la lámina blanca del formulario, la cabecera pasa a tinta.
       const paper = document.querySelector(".paper")?.getBoundingClientRect();
       setOnPaper(Boolean(paper && paper.top < 34 && paper.bottom > 34));
@@ -96,7 +98,7 @@ export default function Header() {
   const atTop = !scrolled && !open;
 
   return (
-    <header data-scrolled={scrolled && !open} data-paper={onPaper && !open} className="head-fade fixed inset-x-0 top-0 z-50 text-[0.9375rem] font-[480]">
+    <header data-scrolled={scrolled && !open} data-cover={onCover && !open} data-paper={onPaper && !open} className="head-fade fixed inset-x-0 top-0 z-50 text-[0.9375rem] font-[480]">
       <nav className="wrap relative z-10 flex h-[var(--header-h)] items-center justify-between" aria-label="EFA Tattoo">
         <Link to="/" className="py-1">
           <img src="/img/aura/mark.webp" alt="EFA Tattoo" width={360} height={280} className="mark h-11 w-auto" />

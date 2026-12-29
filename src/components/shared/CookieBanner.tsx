@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
 interface CookiePreferences {
@@ -228,21 +227,16 @@ export default function CookieBanner() {
   }
 
   return (
-    <AnimatePresence>
+    <>
       {visible && (
-        <motion.div
-          key="cookie-banner"
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 40, opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-[27rem] z-[9999]"
+        <div
+          className="rise fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-[27rem] z-[9999]"
           role="dialog"
           aria-label={t("cookie.title")}
           aria-modal="false"
         >
           <div
-            className="glass overflow-hidden rounded-3xl !bg-[rgb(14_14_16/0.86)] shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
+            className="overflow-hidden rounded-3xl border border-[var(--hair)] bg-[rgb(14_14_16)] shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
           >
             {/* Header */}
             <div className="px-5 pt-5 pb-3">
@@ -268,16 +262,8 @@ export default function CookieBanner() {
             </div>
 
             {/* Expandable preferences */}
-            <AnimatePresence initial={false}>
               {expanded && (
-                <motion.div
-                  key="prefs-panel"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
+                <div className="rise">
                   <div className="px-5 py-4 space-y-3">
                     {/* Essential */}
                     <div className="flex items-center justify-between gap-4">
@@ -328,9 +314,8 @@ export default function CookieBanner() {
                       />
                     </div>
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
 
             {/* Actions */}
             <div className="px-5 pb-5 pt-3 flex flex-col gap-2">
@@ -371,8 +356,8 @@ export default function CookieBanner() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }
