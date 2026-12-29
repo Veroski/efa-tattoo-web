@@ -19,6 +19,7 @@ interface HomeContent {
   formTitle: string;
   formText: string;
   aboutLink: string;
+  servicesTitle: string;
   serviceText: { fineLine: string; microRealism: string; petPortraits: string };
   serviceLink: string;
   galleryLink: string;
@@ -64,6 +65,7 @@ export const HOME: Record<Lang, HomeContent> = {
     formTitle: "Cuéntame tu idea",
     formText: "Te respondemos por WhatsApp para hablar del diseño, la fecha y el presupuesto.",
     aboutLink: "Conoce a Enric",
+    servicesTitle: "Qué tatuamos",
     serviceText: {
       fineLine: "Frases, flores y símbolos con un trazo muy delgado.",
       microRealism: "Retratos, arte y animales con todo el detalle, en pequeño.",
@@ -138,6 +140,7 @@ export const HOME: Record<Lang, HomeContent> = {
     formTitle: "Tell me your idea",
     formText: "We reply on WhatsApp to talk through the design, the date and the price.",
     aboutLink: "Meet Enric",
+    servicesTitle: "What we tattoo",
     serviceText: {
       fineLine: "Lettering, florals and symbols in a very thin line.",
       microRealism: "Portraits, art and animals in full detail, at small scale.",
