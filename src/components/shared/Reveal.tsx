@@ -22,12 +22,12 @@ export default function Reveal({ children, className = "", kind = "rise", delay 
     setState("out");
     const io = new IntersectionObserver(
       ([entry]) => {
-        // Si se llega saltando (ancla, Fin), lo que queda por encima también debe verse.
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        if (!entry.isIntersecting) return;
         setState("in");
         io.disconnect();
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      // El margen superior enorme cubre los saltos (ancla, tecla Fin): lo que queda arriba también se muestra.
+      { rootMargin: "100000px 0px -12% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
