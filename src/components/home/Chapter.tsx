@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import AuraScene from "@/components/aura/AuraScene";
 import Reveal from "@/components/shared/Reveal";
@@ -11,14 +12,18 @@ interface ChapterProps {
   /** Lado en el que se escribe el nombre; la figura queda al otro. */
   side: "left" | "right";
   figure?: string;
+  /** Cuerpo del nombre; los largos necesitan uno menor. */
+  size?: string;
 }
 
 /** Una pieza, su nombre y una frase. Nada más. */
-export default function Chapter({ name, text, cta, to, image, side, figure }: ChapterProps) {
+export default function Chapter({ name, text, cta, to, image, side, figure, size = "text-[min(22vw,9rem)] md:text-[clamp(8rem,17vw,19rem)]" }: ChapterProps) {
   const right = side === "right";
+  const title = useRef<HTMLHeadingElement>(null);
   return (
     <AuraScene
       {...image}
+      name={title}
       className="h-[165svh]"
       figure={
         figure ??
@@ -28,15 +33,14 @@ export default function Chapter({ name, text, cta, to, image, side, figure }: Ch
       }
     >
       <div
-        className={`wrap absolute inset-x-0 bottom-9 flex flex-col md:bottom-[12svh] ${
+        className={`wrap absolute inset-x-0 bottom-8 flex flex-col md:bottom-[9svh] ${
           right ? "md:items-end md:text-right" : "md:items-start"
         }`}
       >
-        <Reveal>
-          <h2 className="script -ml-[0.08em] pr-[0.1em] text-[min(16.5vw,8rem)] md:text-[clamp(6rem,11.5vw,13rem)]">
-            {name}
-          </h2>
-        </Reveal>
+        {/* El lienzo lo escribe sobre la figura; sin WebGL se lee aquí tal cual. */}
+        <h2 ref={title} className={`script ${right ? "pl-[0.12em] md:pl-0" : "pl-[0.12em]"} ${size}`}>
+          {name}
+        </h2>
         <Reveal delay={120} className="mt-3 md:mt-6">
           <p className="lede max-w-[30ch]">{text}</p>
           <Link to={to} className="btn btn-line mt-6">

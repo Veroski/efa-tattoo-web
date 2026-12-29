@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
+import { HOME } from "@/content/home";
 import { GOOGLE_REVIEWS } from "@/content/reviews";
+import { useLang } from "@/i18n";
 import { businessNode } from "@/seo/schemas";
 
 type CityOption = "" | "barcelona" | "zurich";
@@ -68,7 +70,22 @@ const reviewsSchema = {
   })),
 };
 
-export default function BookingSection() {
+/** Dibujos sacados de tatuajes de la galería, como una lámina de flash. */
+const FLASH = [
+  { key: "dog", width: 495, height: 527 },
+  { key: "venus", width: 376, height: 498 },
+  { key: "butterfly", width: 418, height: 693 },
+];
+
+/** Al enviar, la sección encoge: sin esto el aviso quedaría por encima de la pantalla. */
+const showThanks = (el: HTMLElement | null) => el?.scrollIntoView({ behavior: "instant" });
+
+interface BookingSectionProps {
+  /** En la portada va con su propio título y sin la lista de reseñas, que ya sale antes. */
+  landing?: boolean;
+}
+
+export default function BookingSection({ landing = false }: BookingSectionProps) {
   const [form, setForm] = useState<BookingFormData>(initial);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -82,6 +99,7 @@ export default function BookingSection() {
       setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const { t } = useTranslation();
+  const copy = HOME[useLang()];
 
   const validateAndSetFile = (file: File | null) => {
     setImageError("");
@@ -154,7 +172,7 @@ export default function BookingSection() {
 
   if (status === "success") {
     return (
-      <section id="reserva" className="wrap py-24 md:py-36" role="status">
+      <section id="reserva" className="paper wrap grid min-h-[70svh] content-center py-24 md:py-36" role="status" ref={showThanks}>
         <p className="display">{t("booking.successTitle")}</p>
         <p className="lede mt-6 max-w-[34ch]">{t("booking.successText")}</p>
       </section>
@@ -163,8 +181,15 @@ export default function BookingSection() {
 
   return (
     <>
-      <section id="reserva" className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
-        <form onSubmit={handleSubmit} className="glass space-y-8 rounded-3xl p-6 md:p-10 lg:col-span-7">
+      <section
+        id="reserva"
+        className="paper wrap grid gap-x-8 gap-y-12 overflow-hidden py-[clamp(4.5rem,8vw,8rem)] lg:grid-cols-12"
+      >
+        <header className="lg:col-span-12">
+          <h2 className="script pl-[0.12em] text-[min(14.5vw,7rem)] md:text-[clamp(7rem,13vw,15rem)]">{copy.formTitle}</h2>
+          <p className="lede mt-3 max-w-[40ch]">{copy.formText}</p>
+        </header>
+        <form onSubmit={handleSubmit} className="space-y-8 lg:col-span-7">
           <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
             <div>
               <label htmlFor="b-name" className="field-label">{t("booking.name")}</label>
@@ -305,7 +330,7 @@ export default function BookingSection() {
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
                 className={`mt-3 block w-full cursor-pointer rounded-2xl border border-dashed px-5 py-8 text-center transition-colors duration-200 ${
-                  isDragging ? "border-white bg-white/10" : "border-white/40 hover:border-white"
+                  isDragging ? "border-fg bg-fg/10" : "border-fg/40 hover:border-fg"
                 }`}
               >
                 {t("booking.imageHint")}
@@ -320,10 +345,10 @@ export default function BookingSection() {
               className="sr-only"
               aria-label={t("booking.imageLabel")}
             />
-            {imageError && <p role="alert" className="mt-3 font-[560] text-[#ff8a7e]">{imageError}</p>}
+            {imageError && <p role="alert" className="mt-3 font-[560] text-[#a3190f]">{imageError}</p>}
           </div>
 
-          {status === "error" && <p role="alert" className="font-[560] text-[#ff8a7e]">{t("booking.errorMsg")}</p>}
+          {status === "error" && <p role="alert" className="font-[560] text-[#a3190f]">{t("booking.errorMsg")}</p>}
 
           <button type="submit" disabled={status === "loading"} className="btn w-full sm:w-auto sm:min-w-[16rem]">
             {status === "loading" ? t("booking.submitting") : t("booking.submit")}
@@ -331,16 +356,21 @@ export default function BookingSection() {
         </form>
 
         <aside className="lg:col-span-4 lg:col-start-9">
-          <div className="space-y-5 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+          <div className="flash" aria-hidden="true">
+            {FLASH.map(({ key, width, height }) => (
+              <img key={key} src={`/img/aura/flash-${key}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
+            ))}
+          </div>
+          <div className="mt-10 space-y-4">
             <h2 className="title">{t("booking.infoTitle")}</h2>
             <p className="copy">
               {t("booking.infoP1Pre")}
-              <strong className="font-[560] text-mist">{t("booking.infoP1Highlight")}</strong>
+              <strong className="font-[560] text-fg">{t("booking.infoP1Highlight")}</strong>
               {t("booking.infoP1Post")}
             </p>
             <p className="copy">
               {t("booking.infoP2Pre")}
-              <strong className="font-[560] text-mist">{t("booking.infoP2Highlight")}</strong>
+              <strong className="font-[560] text-fg">{t("booking.infoP2Highlight")}</strong>
               {t("booking.infoP2Post")}
             </p>
             <p className="copy">{t("booking.infoP3")}</p>
@@ -348,7 +378,7 @@ export default function BookingSection() {
         </aside>
       </section>
 
-      <section className="wrap py-[var(--section)]">
+      {!landing && <section className="wrap py-[var(--section)]">
         <Helmet>
           <script type="application/ld+json">{JSON.stringify(reviewsSchema)}</script>
         </Helmet>
@@ -364,7 +394,7 @@ export default function BookingSection() {
             </figure>
           ))}
         </div>
-      </section>
+      </section>}
     </>
   );
 }

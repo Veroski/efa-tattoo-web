@@ -2,16 +2,35 @@
  * Un solo lienzo fijo detrás de toda la web: fondo de estudio, luz suave y cromo. Las escenas (AuraScene)
  * registran su foto y el lienzo la dibuja donde el CSS la ha colocado, así que el diseño
  * sigue mandando en el CSS y, si no hay WebGL, se ve la <img> de siempre.
+ *
+ * Cada escena se presenta igual que se tatúa: a media luz, la aguja recorre el dibujo y escribe
+ * el nombre; después se encienden las luces y queda la tinta en la piel.
  */
 export interface Scene {
   section: HTMLElement;
   img: HTMLImageElement;
+  /** Mapa del tatuaje: R = línea, G = orden en que se recorre. */
+  ink?: string;
+  /** Rótulo que se escribe sobre la figura: blanco en el fondo, tinta negra en la piel. */
+  name?: HTMLElement | null;
+}
+
+interface Lettering {
+  texture: WebGLTexture;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 interface Slot {
   scene: Scene;
   texture: WebGLTexture | null;
+  ink: WebGLTexture | null;
+  lettering: Lettering | null;
   since: number;
+  /** Momento en que empieza la aguja; 0 mientras no ha llegado. */
+  start: number;
 }
 
 const VERT = `#version 300 es
@@ -20,18 +39,18 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
 const FRAG = `#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform sampler2D smoke,texA,texB,logo;
-uniform vec2 res,light;uniform vec4 rectA,rectB,rectL;
-uniform float wA,wB,wL,t,scroll,seed;
+uniform sampler2D smoke,texA,texB,logo,ink,name,order;
+uniform vec2 res,light;uniform vec4 rectA,rectB,rectL,rectN;
+uniform float wA,wB,wL,wN,t,scroll,seed,needle,rise,riseB,pen,sign;
 
 float smk(vec2 p){return texture(smoke,p).r;}
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 
 // Recorte con alfa premultiplicada. Al salir se desenfoca un poco y se apaga.
-vec4 figure(sampler2D s,vec4 r,float w,vec2 px,vec2 q,out float halo){
-  if(w<=0.){halo=0.;return vec4(0.);}
+vec4 figure(sampler2D s,vec4 r,float w,vec2 px,vec2 q,out float halo,out vec2 uv){
+  uv=vec2(-1.);if(w<=0.){halo=0.;return vec4(0.);}
   float k=1.-w;
-  vec2 uv=(px-r.xy)/r.zw+(q-.5)*k*.12+vec2(0.,-k*.03);
+  uv=(px-r.xy)/r.zw+(q-.5)*k*.12+vec2(0.,-k*.03);
   vec4 c=texture(s,uv,k*2.5);
   vec2 g=(uv-vec2(.5,.42))*vec2(r.z/r.w*1.5,1.);
   halo=exp(-dot(g,g)*3.4)*w;
@@ -56,25 +75,50 @@ void main(){
   float lamp=exp(-d*d*3.2);
   float lit=.96+.14*lamp;
 
-  float hA,hB,bA,bB;
-  vec4 A=figure(texA,rectA,wA,px,q,hA),B=figure(texB,rectB,wB,px,q,hB);
+  float hA,hB;vec2 uA,uB;
+  vec4 A=figure(texA,rectA,wA,px,q,hA,uA),B=figure(texB,rectB,wB,px,q,hB,uB);
+  float dimA=mix(.26,1.,rise),dimB=mix(.26,1.,riseB);
 
   // Fondo de estudio: negro liso, un halo perlado detrás de la figura y otro que sigue a la luz.
-  float glow=.02+.17*lamp+.66*(hA+hB)+.05*(n-.5)*lamp;
+  float glow=.02+.17*lamp+.66*(hA*mix(.3,1.,rise)+hB*mix(.3,1.,riseB))+.05*(n-.5)*lamp;
   vec3 c=mix(vec3(.016,.016,.018),vec3(.42,.425,.435),clamp(glow,0.,1.));
-  c=c*(1.-A.a)+A.rgb*lit;c=c*(1.-B.a)+B.rgb*lit;
+  c=c*(1.-A.a)+A.rgb*lit*dimA;c=c*(1.-B.a)+B.rgb*lit*dimB;
+  // La línea del tatuaje se enciende al paso de la aguja y se apaga cuando sube la luz.
+  if(wA>0.&&rise<1.){
+    vec2 k=texture(ink,uA).rg;
+    float f=needle*1.08,done=smoothstep(f,f-.03,k.g)*(1.-rise);
+    float tip=exp(-pow((k.g-f)/.035,2.))*(1.-rise);
+    float soft=textureLod(ink,uA,3.5).r;
+    c+=vec3(.94,.96,1.)*wA*(k.r*(done*.8+tip*1.2)+soft*(done*.2+tip*1.1));
+  }
   // Suelo y borde superior algo más oscuros para que el texto y el menú se lean.
-  c*=1.-.5*smoothstep(.55,1.,v.y);
+  float base=1.-.5*smoothstep(.55,1.,v.y);c*=base;
   c*=1.-.72*smoothstep(130.,20.,px.y);
+
+  if(wN>0.){
+    vec2 u=(px-rectN.xy)/rectN.zw;
+    vec2 b=step(vec2(0.),u)*step(u,vec2(1.));
+    if(b.x*b.y>0.){
+      float a=texture(name,u).r*smoothstep(0.,.06,pen*1.08-u.x-(u.y-.5)*.04)*wN;
+      vec4 under=textureLod(texA,uA,3.);
+      float skin=dot(under.rgb,vec3(.3333))*dimA*wA*base;
+      float dark=smoothstep(.38,.5,skin);
+      vec3 stroke=mix(vec3(.98),vec3(.02),dark);
+      // Una sombra muy suave despega el trazo blanco donde la piel se va apagando.
+      c*=1.-.78*smoothstep(0.,.3,textureLod(name,u,4.).r*(1.-dark))*smoothstep(0.,.1,pen*1.08-u.x)*wN;
+      c=mix(c,stroke,a);
+    }
+  }
 
   if(wL>0.){
     vec2 u=(px-rectL.xy)/rectL.zw;
     vec2 b=step(vec2(0.),u)*step(u,vec2(1.));
     if(b.x*b.y>0.){
       vec3 l=vec3(texture(logo,u,1.6).rg,texture(logo,u).b);
-      float a=smoothstep(.25,.75,l.b)*wL;
-      float bloom=textureLod(logo,u,4.5).b;
-      c*=1.-.62*smoothstep(0.,.5,textureLod(logo,u-vec2(.004,.012),4.).b)*wL;
+      float od=texture(order,u).r,go=smoothstep(0.,.02,sign*1.03-od);
+      float a=smoothstep(.25,.75,l.b)*wL*go;
+      float bloom=textureLod(logo,u,4.5).b*go;
+      c*=1.-.62*smoothstep(0.,.5,textureLod(logo,u-vec2(.004,.012),4.).b)*wL*go;
       if(a>0.){
         vec2 g=(l.rg*2.-1.)*1.02+(q-.5)*.34;
         vec3 N=vec3(g,sqrt(max(.04,1.-dot(g,g))));
@@ -85,6 +129,7 @@ void main(){
         c=mix(c,vec3(h*1.12-.03),a);
       }
       c+=bloom*vec3(.06)*wL;
+      c+=smoothstep(.15,.7,l.b)*exp(-pow((od-sign*1.03)/.012,2.))*step(sign,.999)*1.4;
     }
   }
 
@@ -95,14 +140,14 @@ void main(){
   o=vec4(max(c,0.),1.);
 }`;
 
-const TEXTURES = { smoke: "/img/aura/smoke.webp", logo: "/img/aura/logo-normal.webp" };
+const TEXTURES = { smoke: "/img/aura/smoke.webp", logo: "/img/aura/logo-normal.webp", order: "/img/aura/logo-order.webp" };
 
 const slots = new Map<Scene, Slot>();
 let logoEl: HTMLElement | null = null;
 let kick = () => {};
 
 export function addScene(scene: Scene) {
-  slots.set(scene, { scene, texture: null, since: 0 });
+  slots.set(scene, { scene, texture: null, ink: null, lettering: null, since: 0, start: 0 });
   kick();
   return () => {
     dropTexture?.(scene);
@@ -154,12 +199,15 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   gl.enableVertexAttribArray(at);
   gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
 
-  const names = "smoke texA texB logo res light rectA rectB rectL wA wB wL t scroll seed".split(" ");
+  const names = "smoke texA texB logo ink name order res light rectA rectB rectL rectN wA wB wL wN t scroll seed needle rise riseB pen sign".split(" ");
   const u = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
   gl.uniform1i(u.smoke, 0);
   gl.uniform1i(u.texA, 1);
   gl.uniform1i(u.texB, 2);
   gl.uniform1i(u.logo, 3);
+  gl.uniform1i(u.ink, 4);
+  gl.uniform1i(u.name, 5);
+  gl.uniform1i(u.order, 6);
 
   const upload = (source: TexImageSource, wrap: number, premultiply = false) => {
     const texture = gl.createTexture();
@@ -182,6 +230,44 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
+  // El rótulo se dibuja con la tipografía y el sitio exactos que le da el CSS.
+  const letter = (el: HTMLElement): Lettering | null => {
+    const style = getComputedStyle(el);
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    if (!text.width) return null;
+    const size = parseFloat(style.fontSize);
+    const pad = size * 0.7;
+    const scale = Math.min(window.devicePixelRatio, 2, 2800 / (text.width + pad * 2));
+    const paper = document.createElement("canvas");
+    paper.width = Math.ceil((text.width + pad * 2) * scale);
+    paper.height = Math.ceil((text.height + pad * 2) * scale);
+    const ctx = paper.getContext("2d")!;
+    ctx.fillRect(0, 0, paper.width, paper.height);
+    ctx.scale(scale, scale);
+    ctx.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+    ctx.fillStyle = "#fff";
+    const m = ctx.measureText(el.textContent!);
+    const drop = (text.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+    ctx.fillText(el.textContent!, pad, pad + drop + m.fontBoundingBoxAscent);
+    return {
+      texture: upload(paper, gl.CLAMP_TO_EDGE)!,
+      x: text.left - box.left - pad,
+      y: text.top - box.top - pad,
+      width: text.width + pad * 2,
+      height: text.height + pad * 2,
+    };
+  };
+  const release = (slot: Slot) => {
+    gl.deleteTexture(slot.texture);
+    gl.deleteTexture(slot.ink);
+    if (slot.lettering) gl.deleteTexture(slot.lettering.texture);
+    slot.scene.name?.removeAttribute("data-inked");
+    slot.texture = slot.ink = slot.lettering = null;
+  };
+
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const base: Partial<Record<keyof typeof TEXTURES, WebGLTexture | null>> = {};
   let dead = false;
@@ -194,16 +280,22 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   let width = 0;
   let height = 0;
   let born = 0;
+  let signed = 0;
+  let scriptReady = false;
   const light = { x: 0, y: 0 };
   let pointer: { x: number; y: number } | null = null;
 
   const resize = () => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const dpr = Math.min(window.devicePixelRatio, 1.5) * quality;
+    const dpr = Math.min(window.devicePixelRatio, 2) * quality;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
+    for (const slot of slots.values()) {
+      if (slot.lettering) gl.deleteTexture(slot.lettering.texture);
+      slot.lettering = null;
+    }
     busy = performance.now();
     kick();
   };
@@ -222,7 +314,22 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
         slot.texture = upload(img, gl.CLAMP_TO_EDGE, true);
         // La portada releva a su <img>, ya visible; las que cargan más tarde entran con un fundido.
         slot.since = now - born < 1000 ? 0 : now;
+        if (slot.scene.ink) {
+          const map = new Image();
+          map.onload = () => {
+            if (dead || !slots.has(slot.scene)) return;
+            slot.ink = upload(map, gl.CLAMP_TO_EDGE);
+            poke();
+          };
+          map.src = slot.scene.ink;
+        }
       }
+      if (slot.scene.name && !slot.lettering && scriptReady) {
+        slot.lettering = letter(slot.scene.name);
+        if (slot.lettering) slot.scene.name.dataset.inked = "";
+      }
+      // La aguja espera a que la figura esté delante y a tener el dibujo; si tarda, empieza igual.
+      if (!slot.start && cover > 0.62 && (slot.ink || !slot.scene.ink || now - slot.since > 1200)) slot.start = now;
       shown.push({ slot, cover, top: r.top, bottom: r.bottom });
     }
     shown.sort((a, b) => b.cover - a.cover);
@@ -252,13 +359,32 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
       const dx = ((light.x / width) * 2 - 1) * -10 * sway;
       const dy = ((light.y / vh) * 2 - 1) * -7 * sway;
       gl.uniform4f(u[`rect${key}`], r.left + dx, r.top - hold * 0.88 + dy, r.width, r.height);
-            // Con las dos escenas a medias no hay ninguna figura: primero se va una y luego llega la otra.
-      gl.uniform1f(u[`w${key}`], smooth(0.5, 0.92, item.cover) * (still.matches ? 1 : smooth(0, 600, now - item.slot.since)));
+      // Con las dos escenas a medias no hay ninguna figura: primero se va una y luego llega la otra.
+      gl.uniform1f(u[`w${key}`], smooth(0.46, 0.8, item.cover) * (still.matches ? 1 : smooth(0, 600, now - item.slot.since)));
     });
+
+    const lead = shown[0]?.slot;
+    const since = (slot?: Slot) => (still.matches ? 1e6 : slot?.start ? now - slot.start : 0);
+    const age = since(lead);
+    if (lead?.start && age < 2600) busy = now;
+    bind(4, lead?.ink ?? black);
+    gl.uniform1f(u.needle, smooth(0, 1500, age));
+    gl.uniform1f(u.rise, smooth(800, 2200, age));
+    gl.uniform1f(u.riseB, smooth(800, 2200, since(shown[1]?.slot)));
+    gl.uniform1f(u.pen, smooth(100, 1600, age));
+    const lettering = lead?.lettering;
+    bind(5, lettering?.texture ?? black);
+    gl.uniform1f(u.wN, lettering ? smooth(0.46, 0.76, shown[0].cover) : 0);
+    if (lettering) {
+      const at = lead.scene.name!.getBoundingClientRect();
+      gl.uniform4f(u.rectN, at.left + lettering.x, at.top + lettering.y, lettering.width, lettering.height);
+    }
 
     const box = logoEl?.getBoundingClientRect();
     const onScreen = box && box.bottom > 0 && box.top < vh;
     gl.uniform1f(u.wL, onScreen ? 1 : 0);
+    if (onScreen && !signed) signed = now;
+    gl.uniform1f(u.sign, still.matches ? 1 : clamp((now - signed - 150) / 2300));
     if (onScreen) gl.uniform4f(u.rectL, box.left, box.top, box.width, box.height);
 
     gl.uniform2f(u.res, width, height);
@@ -269,11 +395,13 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
+  const ready = () => base.smoke && base.logo && base.order;
+
   const tick = (now: number) => {
     raf = 0;
-    if (dead || document.hidden || !base.smoke || !base.logo) return;
+    if (dead || document.hidden || !ready()) return;
     const gap = now - last;
-    const active = now - busy < 500 || now - born < 2200;
+    const active = now - busy < 500 || now - born < 3200;
     // En reposo el humo va a 30 fps: no se nota y gasta la mitad.
     if (!active && gap < 30) {
       raf = requestAnimationFrame(tick);
@@ -285,7 +413,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
 
     if (active && gap > 26 && gap < 400) slow += 1;
     else slow = Math.max(0, slow - 0.5);
-    if (slow > 14 && quality > 0.4) {
+    if (slow > 14 && quality > 0.6) {
       quality *= 0.75;
       slow = 0;
       resize();
@@ -310,7 +438,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   };
   dropTexture = (scene) => {
     const slot = slots.get(scene);
-    if (slot?.texture) gl.deleteTexture(slot.texture);
+    if (slot) release(slot);
   };
   const fail = (e: Event) => {
     e.preventDefault();
@@ -332,13 +460,18 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     image.onload = () => {
       if (dead) return;
       base[key] = upload(image, key === "smoke" ? gl.REPEAT : gl.CLAMP_TO_EDGE);
-      bind(key === "smoke" ? 0 : 3, base[key]!);
-      if (base.smoke && base.logo) {
+      bind(key === "smoke" ? 0 : key === "logo" ? 3 : 6, base[key]!);
+      if (ready()) {
         document.documentElement.dataset.aura = "";
         poke();
       }
     };
     image.src = TEXTURES[key];
+  });
+
+  document.fonts.load('40px "Ballet"').finally(() => {
+    scriptReady = true;
+    kick();
   });
 
   function stop() {
@@ -352,7 +485,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     document.removeEventListener("visibilitychange", poke);
     document.removeEventListener("load", poke, true);
     delete document.documentElement.dataset.aura;
-    for (const slot of slots.values()) slot.texture = null;
+    for (const slot of slots.values()) release(slot);
     dropTexture = null;
     kick = () => {};
     gl!.getExtension("WEBGL_lose_context")?.loseContext();

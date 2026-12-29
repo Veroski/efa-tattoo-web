@@ -13,9 +13,12 @@ interface HomeContent {
   bookCta: string;
   academyCta: string;
   intro: string;
-  academyAlt: string;
+  quote: string;
+  enricLine: string;
+  filmAlt: string;
+  formTitle: string;
+  formText: string;
   aboutLink: string;
-  servicesTitle: string;
   serviceText: { fineLine: string; microRealism: string; petPortraits: string };
   serviceLink: string;
   galleryLink: string;
@@ -55,9 +58,12 @@ export const HOME: Record<Lang, HomeContent> = {
     academyCta: "Ver academia",
     intro:
       "Tatuador de fine line y microrealismo en Barcelona. Más de 8 años tatuando y, antes, enfermero. Cada diseño se dibuja a medida.",
-    academyAlt: "Sesión de práctica durante un seminario de EFA Academy",
+    quote: "Para mí, un tatuaje nunca es solo tinta. Es una historia, un recuerdo, una persona o una etapa de vida.",
+    enricLine: "Antes de tatuar fue enfermero. Lleva más de 8 años con la aguja.",
+    filmAlt: "Alumnos tatuando durante un seminario de EFA Academy",
+    formTitle: "Cuéntame tu idea",
+    formText: "Te respondemos por WhatsApp para hablar del diseño, la fecha y el presupuesto.",
     aboutLink: "Conoce a Enric",
-    servicesTitle: "Qué tatuamos",
     serviceText: {
       fineLine: "Frases, flores y símbolos con un trazo muy delgado.",
       microRealism: "Retratos, arte y animales con todo el detalle, en pequeño.",
@@ -126,9 +132,12 @@ export const HOME: Record<Lang, HomeContent> = {
     academyCta: "Academy",
     intro:
       "Fine line and micro-realism tattoo artist in Barcelona. Over 8 years tattooing and, before that, a nurse. Every design is drawn to measure.",
-    academyAlt: "Practice session during an EFA Academy seminar",
+    quote: "To me, a tattoo is never just ink. It is a story, a memory, a person or a chapter of life.",
+    enricLine: "A nurse before he was a tattoo artist. Over 8 years with the needle.",
+    filmAlt: "Students tattooing during an EFA Academy seminar",
+    formTitle: "Tell me your idea",
+    formText: "We reply on WhatsApp to talk through the design, the date and the price.",
     aboutLink: "Meet Enric",
-    servicesTitle: "What we tattoo",
     serviceText: {
       fineLine: "Lettering, florals and symbols in a very thin line.",
       microRealism: "Portraits, art and animals in full detail, at small scale.",

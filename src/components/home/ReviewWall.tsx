@@ -20,9 +20,9 @@ export default function ReviewWall() {
       width={746}
       height={1215}
       className="h-[130svh]"
-      figure="left-1/2 top-[-4svh] h-[72svh] w-auto -translate-x-1/2 md:left-[27%] md:top-[-4svh] md:h-[112svh]"
+      figure="left-[64%] top-[-8svh] h-[58svh] w-auto -translate-x-1/2 md:left-[16%] lg:left-[27%] md:top-[-4svh] md:h-[112svh]"
     >
-      <div className="wrap absolute inset-x-0 bottom-9 flex flex-col gap-6 md:inset-y-0 md:left-[46%] md:justify-center md:gap-8">
+      <div className="wrap absolute inset-x-0 bottom-9 flex flex-col gap-6 md:inset-y-0 md:left-[50%] lg:left-[46%] md:justify-center md:gap-8">
         <h2 className="copy">
           {t("booking.reviewsTitle")}
           <span className="block">{t("booking.reviewsSubtitle")}</span>

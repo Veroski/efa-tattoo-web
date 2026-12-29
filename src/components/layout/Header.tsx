@@ -14,6 +14,7 @@ export default function Header() {
 
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [onPaper, setOnPaper] = useState(false);
   const [offerEnglish, setOfferEnglish] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -33,11 +34,16 @@ export default function Header() {
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // Sobre la lámina blanca del formulario, la cabecera pasa a tinta.
+      const paper = document.querySelector(".paper")?.getBoundingClientRect();
+      setOnPaper(Boolean(paper && paper.top < 34 && paper.bottom > 34));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // La URL manda, así que a quien navega en otro idioma se le ofrece el inglés sin redirigirle.
   useEffect(() => {
@@ -90,10 +96,10 @@ export default function Header() {
   const atTop = !scrolled && !open;
 
   return (
-    <header data-scrolled={scrolled && !open} className="head-fade fixed inset-x-0 top-0 z-50 text-[0.9375rem] font-[480]">
+    <header data-scrolled={scrolled && !open} data-paper={onPaper && !open} className="head-fade fixed inset-x-0 top-0 z-50 text-[0.9375rem] font-[480]">
       <nav className="wrap relative z-10 flex h-[var(--header-h)] items-center justify-between" aria-label="EFA Tattoo">
         <Link to="/" className="py-1">
-          <img src="/img/aura/mark.webp" alt="EFA Tattoo" width={360} height={280} className="h-11 w-auto" />
+          <img src="/img/aura/mark.webp" alt="EFA Tattoo" width={360} height={280} className="mark h-11 w-auto" />
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">

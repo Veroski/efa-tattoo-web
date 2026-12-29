@@ -1,5 +1,8 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { addScene } from "@/components/aura/engine";
+
+/** Figuras con el dibujo del tatuaje ya trazado para la aguja. */
+const INKED = new Set(["back", "fine", "venus", "butterfly", "dog", "dragon"].map((key) => `/img/aura/${key}.webp`));
 
 interface AuraSceneProps {
   src: string;
@@ -12,6 +15,8 @@ interface AuraSceneProps {
   className?: string;
   priority?: boolean;
   label?: string;
+  /** Rótulo que el lienzo escribe sobre la figura. */
+  name?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 
@@ -24,14 +29,20 @@ export default function AuraScene({
   className = "h-[150svh]",
   priority = false,
   label,
+  name,
   children,
 }: AuraSceneProps) {
   const section = useRef<HTMLElement>(null);
   const img = useRef<HTMLImageElement>(null);
 
   useEffect(
-    () => addScene({ section: section.current!, img: img.current! }),
-    [src],
+    () => addScene({
+        section: section.current!,
+        img: img.current!,
+        ink: INKED.has(src) ? src.replace("aura/", "aura/ink/") : undefined,
+        name: name?.current,
+      }),
+    [src, name],
   );
 
   return (

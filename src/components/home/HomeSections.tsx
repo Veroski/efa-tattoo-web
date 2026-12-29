@@ -1,7 +1,10 @@
 import Chapter from "@/components/home/Chapter";
+import Film from "@/components/home/Film";
 import Orbit from "@/components/home/Orbit";
 import ReviewWall from "@/components/home/ReviewWall";
+import Voice from "@/components/home/Voice";
 import FaqList from "@/components/shared/FaqList";
+import BookingSection from "@/components/tattoo/BookingSection";
 import { HOME } from "@/content/home";
 import { SERVICES } from "@/content/services";
 import { useLang } from "@/i18n";
@@ -14,6 +17,7 @@ export default function HomeSections() {
 
   return (
     <>
+      <Voice />
       <Chapter
         name={services.fineLine.menu}
         text={copy.serviceText.fineLine}
@@ -27,7 +31,8 @@ export default function HomeSections() {
         text={copy.serviceText.microRealism}
         cta={copy.serviceLink}
         to={pagePath("microRealism", lang)}
-        figure="left-1/2 top-[6svh] h-[78svh] w-auto -translate-x-1/2 md:left-[76%] md:top-[-2svh] md:h-[104svh]"
+        size="text-[min(15.5vw,8rem)] md:text-[clamp(7rem,13.5vw,16rem)]"
+        figure="left-1/2 top-[6svh] h-[78svh] w-auto -translate-x-1/2 md:left-[80%] md:top-[-2svh] md:h-[104svh]"
         image={{ src: "/img/aura/venus.webp", alt: copy.serviceAlt.microRealism, width: 627, height: 1464 }}
         side="left"
       />
@@ -40,23 +45,9 @@ export default function HomeSections() {
         side="right"
       />
       <Orbit />
-      <Chapter
-        name="Enric"
-        text={copy.intro}
-        cta={copy.aboutLink}
-        to={pagePath("about", lang)}
-        image={{ src: "/img/aura/enric.webp", alt: copy.enricAlt, width: 993, height: 1364 }}
-        side="left"
-      />
-      <Chapter
-        name="Academy"
-        text={copy.academyText}
-        cta={copy.academyLink}
-        to={pagePath("academy", lang)}
-        image={{ src: "/img/aura/mentor.webp", alt: copy.academyAlt, width: 1200, height: 1800 }}
-        side="right"
-      />
+      <Film />
       <ReviewWall />
+      <BookingSection landing />
       <FaqList title={copy.faqTitle} items={copy.faqs} />
     </>
   );

@@ -155,6 +155,57 @@ body {
     text-shadow: 0 0 0.12em rgb(0 0 0 / 0.55), 0 0 0.5em rgb(0 0 0 / 0.5);
   }
 
+  /* Escrito en el lienzo: aquí queda solo para leerlo. */
+  [data-aura] .script[data-inked] {
+    color: transparent;
+    text-shadow: none;
+  }
+
+  .spoken {
+    font-weight: 500;
+    font-size: clamp(1.625rem, 3.7vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    text-wrap: pretty;
+  }
+  .spoken > span {
+    opacity: clamp(0.22, (var(--p, 1) * (var(--n) + 5) - var(--i)) / 4, 1);
+  }
+
+  .film {
+    mask-image: linear-gradient(180deg, transparent, #000 16%, #000 72%, transparent);
+  }
+
+  /* Lámina de papel: el único momento blanco de la web. */
+  .paper {
+    --fg: #0b0b0d;
+    --bg: #f1f1f2;
+    position: relative;
+    background: linear-gradient(168deg, #ffffff, #ececee 55%, #d6d7da);
+    color: var(--fg);
+  }
+  .paper .script {
+    text-shadow: none;
+  }
+  .paper .btn {
+    background: var(--ink);
+    color: var(--mist);
+  }
+  .flash {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .flash img {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+  .flash img:last-child {
+    grid-area: 1 / 2 / span 2;
+  }
+
   .btn {
     display: inline-flex;
     min-height: 3rem;
@@ -336,9 +387,23 @@ body {
 [data-aura] .aura-figure {
   opacity: 0;
 }
-.aura-figure[loading="eager"],
-.hero-logo img {
+.aura-figure[loading="eager"] {
   transition: opacity 500ms ease 250ms;
+  animation: lights-up 1.8s 1.2s ease-in-out backwards;
+}
+/* La firma se escribe en el lienzo; si no hay WebGL, la imagen aparece al subir la luz. */
+.hero-logo img {
+  animation: sign-in 900ms 1.8s ease-out backwards;
+}
+@keyframes lights-up {
+  from {
+    filter: brightness(0.2);
+  }
+}
+@keyframes sign-in {
+  from {
+    opacity: 0;
+  }
 }
 .hero-logo {
   aspect-ratio: 1400 / 1193;
@@ -362,6 +427,24 @@ body {
 }
 .head-fade[data-scrolled="true"]::before {
   opacity: 1;
+}
+.head-fade {
+  transition: color 200ms ease;
+}
+.head-fade .mark {
+  transition: filter 200ms ease;
+}
+.head-fade[data-paper="true"] {
+  color: var(--ink);
+}
+.head-fade[data-paper="true"] .mark {
+  filter: brightness(0);
+}
+.head-fade[data-paper="true"]::before {
+  background: linear-gradient(180deg, rgb(247 247 248 / 0.9), rgb(247 247 248 / 0.6) 55%, transparent);
+}
+.head-fade .glass {
+  color: var(--mist);
 }
 
 /* ── Carrusel curvo ───────────────────────────────────────────────────── */
