@@ -72,7 +72,7 @@ writeFileSync(
   resolve(distDir, "llms.txt"),
   `# EFA Tattoo
 
-> ${HOME.es.intro.join(" ")}
+> ${HOME.es.intro}
 
 ## Páginas
 

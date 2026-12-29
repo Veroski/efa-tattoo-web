@@ -154,7 +154,7 @@ export default function BookingSection() {
 
   if (status === "success") {
     return (
-      <section id="reserva" className="on-paper wrap py-24 md:py-36" role="status">
+      <section id="reserva" className="wrap py-24 md:py-36" role="status">
         <p className="display">{t("booking.successTitle")}</p>
         <p className="lede mt-6 max-w-[34ch]">{t("booking.successText")}</p>
       </section>
@@ -163,8 +163,8 @@ export default function BookingSection() {
 
   return (
     <>
-      <section id="reserva" className="on-paper wrap grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
-        <form onSubmit={handleSubmit} className="space-y-8 lg:col-span-7">
+      <section id="reserva" className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
+        <form onSubmit={handleSubmit} className="glass space-y-8 rounded-3xl p-6 md:p-10 lg:col-span-7">
           <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
             <div>
               <label htmlFor="b-name" className="field-label">{t("booking.name")}</label>
@@ -290,7 +290,7 @@ export default function BookingSection() {
               {t("booking.imageLabel")} {t("booking.extraOptional")}
             </p>
             {imageFile ? (
-              <div className="mt-3 flex items-center justify-between gap-4 border border-ink px-5 py-4">
+              <div className="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-hair px-5 py-4">
                 <span className="truncate font-[560]">{imageFile.name}</span>
                 <button type="button" onClick={removeFile} className="link shrink-0 cursor-pointer">
                   {t("booking.imageRemove")}
@@ -304,8 +304,8 @@ export default function BookingSection() {
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`mt-3 block w-full cursor-pointer border border-dashed px-5 py-8 text-center transition-colors duration-200 ${
-                  isDragging ? "border-ink bg-ink text-white" : "border-ink/45 hover:border-ink"
+                className={`mt-3 block w-full cursor-pointer rounded-2xl border border-dashed px-5 py-8 text-center transition-colors duration-200 ${
+                  isDragging ? "border-white bg-white/10" : "border-white/40 hover:border-white"
                 }`}
               >
                 {t("booking.imageHint")}
@@ -320,10 +320,10 @@ export default function BookingSection() {
               className="sr-only"
               aria-label={t("booking.imageLabel")}
             />
-            {imageError && <p role="alert" className="mt-3 font-[560] text-[#c01508]">{imageError}</p>}
+            {imageError && <p role="alert" className="mt-3 font-[560] text-[#ff8a7e]">{imageError}</p>}
           </div>
 
-          {status === "error" && <p role="alert" className="font-[560] text-[#c01508]">{t("booking.errorMsg")}</p>}
+          {status === "error" && <p role="alert" className="font-[560] text-[#ff8a7e]">{t("booking.errorMsg")}</p>}
 
           <button type="submit" disabled={status === "loading"} className="btn w-full sm:w-auto sm:min-w-[16rem]">
             {status === "loading" ? t("booking.submitting") : t("booking.submit")}
@@ -335,12 +335,12 @@ export default function BookingSection() {
             <h2 className="title">{t("booking.infoTitle")}</h2>
             <p className="copy">
               {t("booking.infoP1Pre")}
-              <strong className="font-[620] text-ink">{t("booking.infoP1Highlight")}</strong>
+              <strong className="font-[560] text-mist">{t("booking.infoP1Highlight")}</strong>
               {t("booking.infoP1Post")}
             </p>
             <p className="copy">
               {t("booking.infoP2Pre")}
-              <strong className="font-[620] text-ink">{t("booking.infoP2Highlight")}</strong>
+              <strong className="font-[560] text-mist">{t("booking.infoP2Highlight")}</strong>
               {t("booking.infoP2Post")}
             </p>
             <p className="copy">{t("booking.infoP3")}</p>
@@ -348,17 +348,17 @@ export default function BookingSection() {
         </aside>
       </section>
 
-      <section className="on-fog wrap py-[var(--section)]">
+      <section className="wrap py-[var(--section)]">
         <Helmet>
           <script type="application/ld+json">{JSON.stringify(reviewsSchema)}</script>
         </Helmet>
         <h2 className="headline max-w-[14ch]">{t("booking.reviewsTitle")}</h2>
         <p className="lede mt-4">{t("booking.reviewsSubtitle")}</p>
-        <div className="mt-14 gap-8 md:columns-2 xl:columns-3">
+        <div className="mt-12 gap-6 md:columns-2 xl:columns-3">
           {GOOGLE_REVIEWS.map((review) => (
-            <figure key={review.id} className="mb-12 break-inside-avoid">
-              <blockquote lang="es" className="lede">{review.text}</blockquote>
-              <figcaption className="mt-3">
+            <figure key={review.id} className="glass mb-6 break-inside-avoid rounded-2xl p-6">
+              <blockquote lang="es" className="copy !text-mist">{review.text}</blockquote>
+              <figcaption className="copy mt-3">
                 {review.name}, {review.time}
               </figcaption>
             </figure>

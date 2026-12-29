@@ -13,8 +13,8 @@ export default function LegalDocument({ title, subtitle, updated, sections }: Le
   return (
     <main>
       <Header />
-      <PageHeader title={title} subtitle={subtitle} compact />
-      <div className="on-paper wrap py-16 md:py-24">
+      <PageHeader title={title} subtitle={subtitle} />
+      <div className="veil wrap py-16 md:py-24">
         <p>{updated}</p>
         {sections.map((section) => (
           <section key={section.title} className="mt-14 grid gap-4 md:mt-20 md:grid-cols-12 md:gap-8">

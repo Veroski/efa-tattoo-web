@@ -27,9 +27,17 @@ export default function FooterStrip() {
   ];
 
   return (
-    <footer className="on-paper overflow-hidden pt-16 md:pt-24">
+    <footer className="veil pb-8 pt-16 md:pt-24">
+      <img
+        src="/img/aura/logo.webp"
+        alt=""
+        width={1400}
+        height={1193}
+        loading="lazy"
+        className="mx-auto mb-16 w-[min(62vw,24rem)] md:mb-24"
+      />
       <div className="wrap grid gap-12 md:grid-cols-12 md:gap-8">
-        <address className="text-xl font-[560] not-italic leading-[1.2] tracking-[-0.035em] md:col-span-5 md:text-2xl">
+        <address className="lede not-italic md:col-span-5">
           EFA Tattoo
           <br />
           Summit Tattoo &amp; Piercing Barcelona
@@ -69,7 +77,7 @@ export default function FooterStrip() {
         </nav>
       </div>
 
-      <div className="wrap mt-14 flex flex-col gap-x-8 gap-y-2 text-label text-ink/75 md:mt-20 md:flex-row md:items-center md:justify-between">
+      <div className="wrap mt-14 flex flex-col gap-x-8 gap-y-2 text-label text-white/70 md:mt-20 md:flex-row md:items-center md:justify-between">
         <p>{t("footer.copyright", { year })}</p>
         <nav aria-label="Legal" className="-ml-2 flex flex-wrap">
           {legalLinks.map((link) => (
@@ -87,13 +95,6 @@ export default function FooterStrip() {
         </nav>
       </div>
 
-      {/* El nombre sale por debajo del borde de la página. */}
-      <p
-        aria-hidden="true"
-        className="-mb-[0.2em] mt-6 select-none whitespace-nowrap text-center text-[21.6vw] font-[640] leading-[0.92] tracking-[-0.07em]"
-      >
-        EFA Tattoo
-      </p>
     </footer>
   );
 }

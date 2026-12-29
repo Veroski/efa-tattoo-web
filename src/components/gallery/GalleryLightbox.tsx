@@ -91,7 +91,7 @@ export default function GalleryLightbox({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-className="on-ink fixed inset-0 z-[60] flex items-center justify-center"
+className="bg-[rgb(43_34_30/0.9)] backdrop-blur-2xl fixed inset-0 z-[60] flex items-center justify-center"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}

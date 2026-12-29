@@ -7,8 +7,7 @@ import { pagePath, translatedPath } from "@/seo/pages";
 
 const INSTAGRAM = "https://instagram.com/efa_tattoo";
 
-/** `tone`: color del texto mientras flota sobre la primera foto; "solid" si la foto no deja leer. */
-export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "solid" }) {
+export default function Header() {
   const { t } = useTranslation();
   const lang = useLang();
   const { pathname } = useLocation();
@@ -89,21 +88,12 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
   );
 
   const atTop = !scrolled && !open;
-  const floating = atTop && tone !== "solid";
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 font-[560] tracking-[-0.02em] transition-colors duration-200 ${
-        floating
-          ? tone === "ink"
-            ? "text-ink [--fg:var(--ink)]"
-            : "text-white"
-          : "bg-ink text-white"
-      }`}
-    >
+    <header data-scrolled={scrolled && !open} className="head-fade fixed inset-x-0 top-0 z-50 text-[0.9375rem] font-[480]">
       <nav className="wrap relative z-10 flex h-[var(--header-h)] items-center justify-between" aria-label="EFA Tattoo">
-        <Link to="/" className="py-3 text-xl font-[650] tracking-[-0.055em]">
-          EFA Tattoo
+        <Link to="/" className="py-1">
+          <img src="/img/aura/mark.webp" alt="EFA Tattoo" width={360} height={280} className="h-11 w-auto" />
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -121,7 +111,7 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
 
               {item.children && (
                 <div
-                  className="on-paper invisible absolute -left-5 top-full w-max origin-top-left scale-[0.97] py-2 opacity-0
+                  className="glass invisible absolute -left-5 top-full w-max rounded-2xl origin-top-left scale-[0.97] py-2 opacity-0
                     transition-[opacity,transform,visibility] duration-150 ease-out
                     group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100
                     group-hover:visible group-hover:scale-100 group-hover:opacity-100"
@@ -130,7 +120,7 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
                     <Link
                       key={child.label}
                       to={child.href}
-                      className="block px-5 py-2.5 text-lg decoration-1 underline-offset-4 hover:underline focus-visible:-outline-offset-2"
+                      className="block px-5 py-2 decoration-1 underline-offset-4 hover:underline focus-visible:-outline-offset-2"
                     >
                       {child.label}
                     </Link>
@@ -179,7 +169,7 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
       <div
         id="mobile-menu"
         inert={!open}
-        className={`on-ink fixed inset-0 overflow-y-auto pt-[var(--header-h)] transition-[clip-path,visibility] lg:hidden ${
+        className={`fixed inset-0 overflow-y-auto bg-[rgb(43_34_30/0.86)] backdrop-blur-2xl pt-[var(--header-h)] transition-[clip-path,visibility] lg:hidden ${
           open
             ? "visible duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] [clip-path:inset(0)]"
             : "invisible duration-[260ms] ease-out [clip-path:inset(0_0_100%_0)]"
@@ -192,7 +182,7 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
                 to={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="block py-1 text-[clamp(2.6rem,13vw,4.5rem)] font-[620] leading-[0.95] tracking-[-0.065em]"
+                className="display block py-2"
               >
                 {item.label}
               </Link>
@@ -200,7 +190,7 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
                 <ul className="mb-4 mt-1 grid grid-cols-2 gap-x-4">
                   {item.children.map((child) => (
                     <li key={child.label}>
-                      <Link to={child.href} onClick={() => setOpen(false)} className="block py-2 text-lg text-white/75">
+                      <Link to={child.href} onClick={() => setOpen(false)} className="copy block py-2">
                         {child.label}
                       </Link>
                     </li>
@@ -210,7 +200,7 @@ export default function Header({ tone = "light" }: { tone?: "light" | "ink" | "s
             </li>
           ))}
           <li className="mt-auto pt-8">
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="link text-lg">
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="link">
               Instagram
             </a>
           </li>

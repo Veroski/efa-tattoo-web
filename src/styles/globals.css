@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
-/* Dos familias: Inter Tight para todo y Ballet solo como caligrafía grande sobre foto o metal. */
+/* Todo ocurre en una sola penumbra cálida: la luz y la bruma las pinta AuraCanvas detrás del contenido. */
 :root {
-  --ink: #0c0c0d;
-  --coal: #161617;
-  --steel: #a6a8aa;
-  --fog: #d6d7d8;
-  --paper: #f3f3f3;
-  --red: #ff2a1a;
+  --ink: #251e1a;
+  --coal: #2a221e;
+  --steel: #c3b5aa;
+  --mist: #f6efe8;
+  --red: #e8b59a;
 
   --bg: var(--ink);
-  --fg: #ffffff;
+  --fg: var(--mist);
+  --glass: rgb(43 34 30 / 0.5);
+  --hair: rgb(255 240 228 / 0.2);
 
   --gutter: clamp(1.25rem, 2.2vw, 2.25rem);
-  --section: clamp(5rem, 10vw, 10rem);
+  --section: clamp(5.5rem, 11vw, 11rem);
   --header-h: 4.25rem;
 
   --size-label: 0.875rem;
@@ -30,8 +31,9 @@
   --color-ink: var(--ink);
   --color-coal: var(--coal);
   --color-steel: var(--steel);
-  --color-fog: var(--fog);
-  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-glass: var(--glass);
+  --color-hair: var(--hair);
   --color-red: var(--red);
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -43,13 +45,8 @@
   --ease-in-out: var(--ease-in-out);
 }
 
-@property --p {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-
 html {
+  background: var(--ink);
   scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
@@ -61,12 +58,11 @@ html {
 }
 
 body {
-  background: var(--ink);
-  color: #fff;
+  color: var(--fg);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.5;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -86,29 +82,15 @@ body {
 }
 
 @layer components {
-  /* Cada sección fija su par fondo/texto; todo lo de dentro hereda de --fg. */
-  .on-ink {
-    --bg: var(--ink);
-    --fg: #fff;
+  /* Texto sobre humo: un velo muy suave asegura el contraste sin cortar la atmósfera en bloques. */
+  .veil {
+    background: linear-gradient(180deg, transparent, rgb(37 30 26 / 0.62) 12%, rgb(37 30 26 / 0.62) 88%, transparent);
   }
-  .on-coal {
-    --bg: var(--coal);
-    --fg: #fff;
-  }
-  .on-fog {
-    --bg: var(--fog);
-    --fg: var(--ink);
-  }
-  .on-paper {
-    --bg: var(--paper);
-    --fg: var(--ink);
-  }
-  .on-ink,
-  .on-coal,
-  .on-fog,
-  .on-paper {
-    background-color: var(--bg);
-    color: var(--fg);
+  .glass {
+    border: 1px solid var(--hair);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
   }
 
   .wrap {
@@ -116,78 +98,89 @@ body {
   }
 
   .display {
-    font-weight: 620;
-    font-size: clamp(3.1rem, 9.2vw, 10.5rem);
-    line-height: 0.86;
-    letter-spacing: -0.065em;
+    font-weight: 500;
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
     text-wrap: balance;
   }
   .headline {
-    font-weight: 600;
-    font-size: clamp(2.35rem, 5.4vw, 5.6rem);
-    line-height: 0.94;
-    letter-spacing: -0.055em;
+    font-weight: 500;
+    font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.042em;
     text-wrap: balance;
   }
   .title {
-    font-weight: 600;
-    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
-    line-height: 1.04;
-    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .lede {
-    font-weight: 500;
-    font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
-    line-height: 1.28;
-    letter-spacing: -0.025em;
+    font-weight: 450;
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
     text-wrap: pretty;
   }
   .copy {
     max-width: 62ch;
-    font-size: 1.0625rem;
-    line-height: 1.5;
-    color: color-mix(in srgb, var(--fg) 76%, var(--bg));
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--fg) 78%, var(--bg));
     text-wrap: pretty;
   }
 
-  /* La web es en blanco y negro; el color original aparece al señalar o abrir la foto. */
+  /* Las fotos con pared clara se apagan y se funden con el negro; al señalar o abrir recuperan la luz. */
   .mono {
-    filter: grayscale(1) contrast(1.06);
+    filter: grayscale(1) sepia(0.62) saturate(0.78) hue-rotate(-17deg) contrast(0.84) brightness(0.92);
+  }
+  .lit {
+    transition: filter 500ms var(--ease-out);
+  }
+  .melt {
+    mask-image:
+      linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+      linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
+    mask-composite: intersect;
   }
 
   .script {
     font-family: var(--font-script);
     font-weight: 400;
-    line-height: 1;
+    line-height: 1.15;
     letter-spacing: 0;
     white-space: nowrap;
-    user-select: none;
-    pointer-events: none;
+    text-shadow: 0 0 0.35em rgb(255 255 255 / 0.25);
   }
 
   .btn {
     display: inline-flex;
-    min-height: 3.25rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.6rem;
-    border: 1px solid var(--fg);
-    background: var(--fg);
-    color: var(--bg);
-    font-weight: 560;
-    font-size: 1.0625rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    padding: 0.7rem 1.6rem;
+    border: 1px solid transparent;
+    border-radius: 99px;
+    background:
+      linear-gradient(175deg, #fffaf5, #e3d3c5 60%, #f6ebe1) padding-box,
+      linear-gradient(175deg, #fff, #c4ab99) border-box;
+    color: var(--ink);
+    font-weight: 540;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
     text-align: center;
     cursor: pointer;
     transition:
       transform 160ms var(--ease-out),
+      filter 200ms ease,
       background-color 200ms ease,
-      color 200ms ease;
+      border-color 200ms ease;
   }
   .btn-line {
-    background: transparent;
+    border-color: rgb(255 255 255 / 0.32);
+    background: rgb(43 34 30 / 0.35);
     color: var(--fg);
   }
   .btn:active {
@@ -211,13 +204,17 @@ body {
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .lit:hover,
+    .group:hover > .lit {
+      filter: grayscale(0) sepia(0) saturate(1) hue-rotate(0deg) contrast(1) brightness(1);
+    }
     .btn:hover {
-      background: transparent;
-      color: var(--fg);
+      filter: brightness(1.12);
     }
     .btn-line:hover {
-      background: var(--fg);
-      color: var(--bg);
+      border-color: rgb(255 255 255 / 0.75);
+      background-color: rgb(255 255 255 / 0.1);
+      filter: none;
     }
     .link:hover {
       text-decoration-color: currentColor;
@@ -235,9 +232,9 @@ body {
     border-radius: 0;
     background: transparent;
     color: var(--fg);
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-size: 1.0625rem;
+    font-weight: 450;
+    letter-spacing: -0.015em;
     line-height: 1.3;
     appearance: none;
     transition: border-color 200ms ease;
@@ -268,71 +265,26 @@ body {
   }
   .field-label {
     display: block;
-    font-size: 0.9375rem;
-    font-weight: 560;
+    font-size: 0.875rem;
+    font-weight: 500;
     letter-spacing: -0.015em;
   }
 
   /* Entrada al hacer scroll. Sin JS (y en el HTML prerenderizado) todo está visible. */
   .reveal[data-reveal="out"] {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
+    filter: blur(8px);
   }
   .reveal[data-reveal="in"] {
     opacity: 1;
     transform: none;
+    filter: none;
     transition:
-      opacity 700ms var(--ease-out),
-      transform 700ms var(--ease-out);
+      opacity 900ms var(--ease-out),
+      transform 900ms var(--ease-out),
+      filter 900ms var(--ease-out);
     transition-delay: var(--delay, 0ms);
-  }
-  .reveal-wipe[data-reveal="out"] {
-    clip-path: inset(0 0 100% 0);
-  }
-  .reveal-wipe[data-reveal="in"] {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 900ms var(--ease-in-out);
-  }
-}
-
-/* Persiana: la foto nueva entra por lamas verticales. */
-@utility slats {
-  mask-image: linear-gradient(90deg, #000 calc(var(--p) * 100%), transparent 0);
-  mask-size: calc(100% / 16) 100%;
-  mask-repeat: round;
-  animation: slats 720ms var(--ease-in-out) both;
-
-  & img {
-    animation: settle 1100ms var(--ease-out) both;
-  }
-}
-
-@keyframes slats {
-  from {
-    --p: 0;
-  }
-  to {
-    --p: 1;
-  }
-}
-@keyframes settle {
-  from {
-    transform: scale(1.07);
-  }
-}
-
-/* Portada: la foto entra enfocando y la caligrafía se escribe de izquierda a derecha. */
-@keyframes hero-focus {
-  from {
-    transform: scale(1.035);
-  }
-}
-@keyframes hero-write {
-  from {
-    clip-path: inset(-80% 100% -80% -10%);
-  }
-  to {
-    clip-path: inset(-80% -10% -80% -10%);
   }
 }
 
@@ -357,133 +309,95 @@ body {
   }
 }
 
-/* ── Portada ─────────────────────────────────────────────────────────────
-   La foto, el recorte y la tipografía comparten el mismo lienzo (--sw), así que
-   el nombre queda siempre detrás del hombro y la mariposa siempre libre. */
-.hero {
-  container-type: size;
-  position: relative;
-  height: 100svh;
-  min-height: 34rem;
-  overflow: hidden;
-  background: #1b1b1b;
-}
-.hero-stage {
-  --sw: max(100cqw, 80cqh);
-  position: absolute;
-  inset: 0;
-}
-.hero-photo {
-  position: absolute;
-  top: 0;
-  left: calc((100cqw - var(--sw)) * 0.47);
-  width: var(--sw);
-  max-width: none;
-  aspect-ratio: 4 / 5;
-  transform-origin: 40% 30%;
-  animation: hero-focus 1600ms var(--ease-out) both;
-}
-.hero-fg {
-  display: none;
-}
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(205 205 205 / 0.6), transparent 6rem),
-    linear-gradient(180deg, transparent 48%, rgb(12 12 13 / 0.72) 78%, rgb(12 12 13 / 0.94) 100%);
-}
-.hero-script {
-  position: absolute;
+/* ── Atmósfera ────────────────────────────────────────────────────────── */
+.aura-sky {
+  position: fixed;
   z-index: -1;
-  left: 5cqw;
-  bottom: calc(100% - 5cqw);
-  color: var(--red);
-  font-size: 23.5cqw;
-  animation: hero-write 1500ms 250ms var(--ease-in-out) both;
-}
-.hero-foot {
-  position: absolute;
-  z-index: 4;
-  inset: auto 0 0;
-  padding: 0 var(--gutter) 1.5rem;
-}
-.hero-name {
-  display: block;
-  font-size: calc((100cqw - 2 * var(--gutter)) / 3.46);
-  font-weight: 640;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
-  margin-left: -0.05em;
-}
-
-@media (min-width: 768px) and (min-aspect-ratio: 5/4) {
-  .hero-stage {
-    --sw: max(100cqw, 160cqh);
-  }
-  .hero-photo {
-    left: 0;
-    aspect-ratio: 8 / 5;
-  }
-  .hero-fg {
-    display: block;
-    z-index: 2;
-    aspect-ratio: 2400 / 930;
-    background: url("/img/ui/hero-wide-fg.webp") 0 0 / 100% 100%;
-    transform-origin: 40% 48.4%;
-  }
-  .hero-shade {
-    background: linear-gradient(180deg, transparent 62%, rgb(12 12 13 / 0.55) 100%);
-  }
-  .hero-name {
-    position: absolute;
-    z-index: 1;
-    top: calc(var(--header-h) + 0.75rem);
-    left: calc(var(--sw) * 0.444);
-    font-size: min(calc((100cqw - var(--sw) * 0.444 - var(--gutter)) / 3.44), calc(var(--sw) * 0.16));
-    color: var(--ink);
-    margin: 0;
-  }
-  .hero-script {
-    z-index: 3;
-    left: calc(var(--sw) * 0.125);
-    top: min(calc(var(--sw) * 0.315), 52cqh);
-    bottom: auto;
-    font-size: min(calc(var(--sw) * 0.212), 32.5cqh, calc((100cqw - var(--sw) * 0.125) / 3.95));
-  }
-  /* La F inglesa sube más que la L: algo menor para no tocar la mariposa. */
-  :lang(en) .hero-script {
-    font-size: min(calc(var(--sw) * 0.18), 28cqh);
-  }
-  /* El nombre se coloca respecto al lienzo; frase y botones, en la esquina. */
-  .hero-foot {
-    display: contents;
-  }
-  .hero-line,
-  .hero-cta {
-    position: absolute;
-    z-index: 4;
-    right: var(--gutter);
-    width: min(24rem, 34cqw);
-  }
-  .hero-line {
-    bottom: 6.5rem;
-  }
-  .hero-cta {
-    bottom: 2rem;
-  }
-}
-
-/* ── Fotos unidas por anillas ─────────────────────────────────────────── */
-.chrome-ring {
-  position: absolute;
-  right: 0;
-  z-index: 2;
-  width: clamp(5.5rem, 8vw, 8rem);
-  transform: translate(50%, 0);
-  margin-right: calc(var(--strip-gap) / -2);
+  inset: 0 0 auto;
+  height: 100lvh;
   pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 62% 34%, rgb(214 170 142 / 0.34), transparent),
+    radial-gradient(50% 45% at 20% 80%, rgb(214 170 142 / 0.2), transparent),
+    var(--ink);
 }
+.aura-sky canvas {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+[data-aura] .aura-sky canvas {
+  opacity: 1;
+}
+.aura-figure {
+  position: absolute;
+  max-width: none;
+}
+/* Cuando la foto ya está en el lienzo, la <img> sigue ahí para lectores de pantalla y buscadores. */
+[data-aura] .aura-figure {
+  opacity: 0;
+}
+.aura-figure[loading="eager"],
+.hero-logo img {
+  transition: opacity 500ms ease 250ms;
+}
+.hero-logo {
+  aspect-ratio: 1400 / 1193;
+}
+[data-aura] .hero-logo img {
+  opacity: 0;
+}
+
+/* Cabecera: sin barra; el contenido se desenfoca al pasar por debajo. */
+.head-fade::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.75rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(37 30 26 / 0.82), rgb(37 30 26 / 0.5) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.head-fade[data-scrolled="true"]::before {
+  opacity: 1;
+}
+
+/* ── Carrusel curvo ───────────────────────────────────────────────────── */
+.orbit {
+  --w: clamp(11rem, min(24vw, 44svh), 25rem);
+  perspective: calc(var(--w) * 4.6);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.orbit:active {
+  cursor: grabbing;
+}
+.orbit-ring {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-6deg) rotateY(var(--a, 0deg));
+  --r: calc(var(--w) * 1.72);
+}
+.orbit-ring > li {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(calc(var(--i) * 36deg)) translateZ(var(--r));
+  backface-visibility: hidden;
+  background: var(--ink);
+}
+.orbit-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--o, 1);
+}
+
 @media (pointer: coarse) {
   .strip {
     scroll-snap-type: x proximity;

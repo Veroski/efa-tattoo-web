@@ -70,18 +70,17 @@ export default function TattooCarePage() {
       <PageHeader
         title="Cuidados del tatuaje"
         subtitle="Guía para tatuajes fine line"
-        image="/img/ui/back-close.webp"
-        position="50% 30%"
+        image="fine"
       />
 
-      <div className="on-paper wrap py-20 md:py-28">
+      <div className="veil wrap py-20 md:py-28">
         <p className="headline max-w-[22ch]">
           Tu tatuaje es una herida superficial: cómo lo cuides estas semanas define cómo se verá para siempre.
         </p>
         <p className="lede mt-8 max-w-[34ch]">Sigue estos pasos y lávate siempre las manos antes de tocarlo.</p>
 
         {steps.map((step) => (
-          <section key={step.title} className="mt-16 grid gap-5 md:mt-24 md:grid-cols-12 md:gap-8">
+          <section key={step.title} className="mt-12 grid gap-5 border-t border-hair pt-8 md:mt-16 md:pt-10 md:grid-cols-12 md:gap-8">
             <h2 className="title md:col-span-5">{step.title}</h2>
             <ul className="space-y-3 md:col-span-7">
               {step.items.map((item) => (
@@ -94,8 +93,8 @@ export default function TattooCarePage() {
         ))}
       </div>
 
-      <section className="on-fog wrap py-20 md:py-28">
-        <p className="headline max-w-[20ch]">
+      <section className="wrap py-20 text-center md:py-28">
+        <p className="headline mx-auto max-w-[20ch]">
           Gracias por confiar en mí. Cuida tu tatuaje como yo he cuidado cada línea.
         </p>
         <p className="lede mt-6">Enric</p>

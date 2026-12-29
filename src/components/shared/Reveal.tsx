@@ -3,8 +3,6 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  /** "wipe" descubre la foto de arriba abajo; "rise" es la entrada normal del texto. */
-  kind?: "rise" | "wipe";
   delay?: number;
 }
 
@@ -12,7 +10,7 @@ interface RevealProps {
  * Entrada única al hacer scroll. El HTML sale visible del prerender y solo se
  * oculta, ya en el navegador, lo que todavía queda por debajo de la pantalla.
  */
-export default function Reveal({ children, className = "", kind = "rise", delay = 0 }: RevealProps) {
+export default function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"out" | "in" | undefined>();
 
@@ -37,7 +35,7 @@ export default function Reveal({ children, className = "", kind = "rise", delay 
     <div
       ref={ref}
       data-reveal={state}
-      className={`${kind === "wipe" ? "reveal-wipe" : "reveal"} ${className}`}
+      className={`reveal ${className}`}
       style={{ "--delay": `${delay}ms` } as CSSProperties}
     >
       {children}

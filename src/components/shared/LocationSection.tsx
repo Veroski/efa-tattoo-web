@@ -31,39 +31,34 @@ export default function LocationSection({
   };
 
   return (
-    <section className="on-ink">
-      <div className="grid lg:min-h-[42rem] lg:grid-cols-2">
-        <div className="wrap flex flex-col justify-between gap-12 py-16 md:py-20">
-          <h2 className="display">{t(`${copyPrefix}.locationTitle`)}</h2>
-          <div>
-            <p className="lede">
-              {t("academy.locationCity")}
-              <br />
-              {t("academy.locationAddress")}
-              <br />
-              {t("academy.locationDistrict")}
-            </p>
-            <p className="copy mt-6 !max-w-[46ch]">{t(`${copyPrefix}.locationDesc`)}</p>
-            <p className="copy mt-3 !max-w-[46ch]">{t(`${copyPrefix}.locationQuote`)}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href={googleMapsNavigationUrl} target="_blank" rel="noreferrer" className="btn">
-                {t("academy.locationDirections")}
-              </a>
-              <button type="button" onClick={handleCopy} className="btn btn-line" aria-live="polite">
-                {copied ? t("academy.locationCopied") : t("academy.locationCopy")}
-              </button>
-            </div>
-          </div>
+    <section className="wrap grid items-center gap-12 py-[var(--section)] lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-5">
+        <h2 className="headline">{t(`${copyPrefix}.locationTitle`)}</h2>
+        <p className="lede mt-6">
+          {t("academy.locationCity")}
+          <br />
+          {t("academy.locationAddress")}
+          <br />
+          {t("academy.locationDistrict")}
+        </p>
+        <p className="copy mt-4 !max-w-[42ch]">{t(`${copyPrefix}.locationDesc`)}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={googleMapsNavigationUrl} target="_blank" rel="noreferrer" className="btn">
+            {t("academy.locationDirections")}
+          </a>
+          <button type="button" onClick={handleCopy} className="btn btn-line" aria-live="polite">
+            {copied ? t("academy.locationCopied") : t("academy.locationCopy")}
+          </button>
         </div>
-        <div className="relative min-h-[26rem] bg-coal">
-          <iframe
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-            title={`${t(`${copyPrefix}.locationTitle`)}, Barcelona`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 h-full w-full border-0 [filter:grayscale(1)_invert(0.92)_contrast(0.92)]"
-          />
-        </div>
+      </div>
+      <div className="melt relative -mx-[var(--gutter)] min-h-[24rem] lg:col-span-7 lg:mx-0 lg:min-h-[34rem]">
+        <iframe
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+          title={`${t(`${copyPrefix}.locationTitle`)}, Barcelona`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="absolute inset-0 h-full w-full border-0 [filter:grayscale(1)_invert(0.94)_contrast(1.05)_brightness(0.8)]"
+        />
       </div>
     </section>
   );

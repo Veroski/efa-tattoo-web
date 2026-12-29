@@ -34,6 +34,7 @@ const es = {
       "Con los años he tenido la oportunidad de tatuar a cientos de personas, construir una comunidad de miles de seguidores y formar a otros tatuadores a través de seminarios y mentorías. Pero, por encima de todo, sigo disfrutando exactamente igual que el primer día cuando alguien confía en mí para crear algo que llevará para siempre.",
       "Si has llegado hasta aquí, espero que encuentres no solo un tatuador, sino alguien que valore tu historia tanto como tú y que te acompañe durante todo el proceso para convertir una idea en una pieza que siga teniendo sentido dentro de muchos años.",
     ],
+    storyMore: "Leer la historia completa",
     imgAlt1: "Enric en el estudio — EFA Tattoo Barcelona",
     imgAlt2: "Enric en el estudio con monstera — EFA Tattoo",
     imgAlt3: "Dragón con flores — proyecto grande EFA Tattoo",

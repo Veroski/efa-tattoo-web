@@ -1,62 +1,60 @@
-import { Link } from "react-router-dom";
+import Chapter from "@/components/home/Chapter";
+import Orbit from "@/components/home/Orbit";
 import ReviewWall from "@/components/home/ReviewWall";
-import RingStrip from "@/components/home/RingStrip";
-import ServiceStage from "@/components/home/ServiceStage";
 import FaqList from "@/components/shared/FaqList";
-import Reveal from "@/components/shared/Reveal";
-import SteelPlate from "@/components/shared/SteelPlate";
 import { HOME } from "@/content/home";
+import { SERVICES } from "@/content/services";
 import { useLang } from "@/i18n";
 import { pagePath } from "@/seo/pages";
 
 export default function HomeSections() {
   const lang = useLang();
   const copy = HOME[lang];
+  const services = SERVICES[lang];
 
   return (
     <>
-      <section className="on-paper overflow-hidden pb-[var(--section)] pt-6 md:pt-[var(--section)]">
-        <div className="wrap relative grid gap-y-10 md:grid-cols-12 md:gap-x-8">
-          <Reveal kind="wipe" className="-mx-[var(--gutter)] md:col-span-5 md:row-span-2 md:-ml-[var(--gutter)] md:mr-0">
-            <img
-              src="/img/ui/enric.webp"
-              alt={copy.enricAlt}
-              width={1300}
-              height={1950}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/5] w-full object-cover object-[50%_12%] md:aspect-[5/7]"
-            />
-          </Reveal>
-          <Reveal className="md:col-span-7">
-            <h2 className="display md:text-right">{copy.introTitle}</h2>
-          </Reveal>
-          <div className="space-y-5 self-end md:col-span-5 md:col-start-8">
-            {copy.intro.map((paragraph) => (
-              <p key={paragraph} className="copy">
-                {paragraph}
-              </p>
-            ))}
-            <Link to={pagePath("about", lang)} className="btn btn-line !mt-8">
-              {copy.aboutLink}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <ServiceStage />
-      <RingStrip />
-
-      <SteelPlate>
-        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
-          <h2 className="headline lg:col-span-6">{copy.academyTitle}</h2>
-          <p className="lede lg:col-span-4">{copy.academyText}</p>
-          <Link to={pagePath("academy", lang)} className="btn justify-self-start lg:col-span-2 lg:justify-self-end">
-            {copy.academyLink}
-          </Link>
-        </div>
-      </SteelPlate>
-
+      <Chapter
+        name={services.fineLine.menu}
+        text={copy.serviceText.fineLine}
+        cta={copy.serviceLink}
+        to={pagePath("fineLine", lang)}
+        image={{ src: "/img/aura/fine.webp", alt: copy.serviceAlt.fineLine, width: 883, height: 1258 }}
+        side="right"
+      />
+      <Chapter
+        name={services.microRealism.menu}
+        text={copy.serviceText.microRealism}
+        cta={copy.serviceLink}
+        to={pagePath("microRealism", lang)}
+        image={{ src: "/img/aura/venus.webp", alt: copy.serviceAlt.microRealism, width: 627, height: 1464 }}
+        side="left"
+      />
+      <Chapter
+        name={services.petPortraits.menu}
+        text={copy.serviceText.petPortraits}
+        cta={copy.serviceLink}
+        to={pagePath("petPortraits", lang)}
+        image={{ src: "/img/aura/dog.webp", alt: copy.serviceAlt.petPortraits, width: 786, height: 1464 }}
+        side="right"
+      />
+      <Orbit />
+      <Chapter
+        name="Enric"
+        text={copy.intro}
+        cta={copy.aboutLink}
+        to={pagePath("about", lang)}
+        image={{ src: "/img/aura/enric.webp", alt: copy.enricAlt, width: 993, height: 1364 }}
+        side="left"
+      />
+      <Chapter
+        name="Academy"
+        text={copy.academyText}
+        cta={copy.academyLink}
+        to={pagePath("academy", lang)}
+        image={{ src: "/img/aura/mentor.webp", alt: copy.academyAlt, width: 1200, height: 1800 }}
+        side="right"
+      />
       <ReviewWall />
       <FaqList title={copy.faqTitle} items={copy.faqs} />
     </>

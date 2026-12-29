@@ -20,7 +20,7 @@ export default function VideoStrip({ label, videos }: { label: string; videos: A
     <DragStrip label={label} className="mt-10 gap-4 md:mt-14 md:gap-6">
       {videos.map((video) => (
         <li key={video.id} className="w-[min(68vw,19rem)] shrink-0 snap-center">
-          <div className="relative aspect-[9/16] overflow-hidden bg-ink">
+          <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink">
             {playing === video.id ? (
               <video
                 autoPlay
@@ -46,16 +46,16 @@ export default function VideoStrip({ label, videos }: { label: string; videos: A
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="mono h-full w-full object-cover transition-[filter] duration-300 [@media(hover:hover)]:group-hover:filter-none"
+                  className="mono lit h-full w-full object-cover"
                 />
-                <span className="absolute bottom-4 left-4 bg-white px-4 py-2.5 font-[560] tracking-[-0.02em] text-ink transition-transform duration-150 ease-out group-active:scale-[0.97]">
+                <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 transition-transform duration-150 ease-out group-active:scale-[0.97]">
                   {t("academy.play")}
                 </span>
               </button>
             )}
           </div>
-          <h3 className="mt-4 text-xl font-[600] leading-[1.1] tracking-[-0.035em]">{video.title}</h3>
-          <p className="copy mt-2 !text-base">{video.description}</p>
+          <h3 className="title mt-4">{video.title}</h3>
+          <p className="copy mt-1.5">{video.description}</p>
         </li>
       ))}
     </DragStrip>

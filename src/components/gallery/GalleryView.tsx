@@ -32,7 +32,7 @@ function LazyImage({
   return (
     <button
       type="button"
-      className="group mb-2 block w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-coal md:mb-3"
+      className="group mb-2 block rounded-lg w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-coal md:mb-3"
       onClick={onClick}
       aria-label={t("gallery.ariaOpen", { title: alt })}
     >
@@ -45,7 +45,7 @@ function LazyImage({
         fetchPriority={eager ? "high" : "low"}
         decoding="async"
         onError={() => setError(true)}
-        className="mono block h-auto w-full transition-[filter] duration-300 ease-out group-focus-visible:filter-none [@media(hover:hover)]:group-hover:filter-none"
+        className="mono lit block h-auto w-full"
         style={{
           aspectRatio: `${GALLERY_IMAGE_WIDTH} / ${GALLERY_IMAGE_HEIGHT}`,
         }}
@@ -125,8 +125,8 @@ export default function GalleryView() {
 
   return (
     <>
-      <div ref={tabsRef} className="on-ink sticky top-[var(--header-h)] z-30 scroll-mt-[var(--header-h)]">
-        <div className="no-scrollbar flex gap-7 overflow-x-auto px-[var(--gutter)] pb-3 pt-2 md:gap-10">
+      <div ref={tabsRef} className="pointer-events-none sticky top-[calc(var(--header-h)+0.25rem)] z-30 flex scroll-mt-[var(--header-h)] px-[var(--gutter)] md:justify-center">
+        <div className="glass no-scrollbar pointer-events-auto flex max-w-full gap-6 overflow-x-auto rounded-full !bg-[rgb(43_34_30/0.82)] px-6 py-1.5 md:gap-9 md:px-8">
           {categories.map((cat) => {
             const isActive = cat.id === activeId;
             return (
@@ -135,7 +135,7 @@ export default function GalleryView() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => switchCategory(cat.id)}
-                className={`cursor-pointer whitespace-nowrap py-2 text-[clamp(1.25rem,2vw,1.75rem)] font-[600] tracking-[-0.045em]
+                className={`cursor-pointer whitespace-nowrap py-2
                   underline-offset-[0.3em] transition-colors duration-200 focus-visible:-outline-offset-2 ${
                     isActive ? "underline decoration-red decoration-2" : "text-white/65 hover:text-white"
                   }`}
@@ -148,10 +148,10 @@ export default function GalleryView() {
       </div>
 
       <section
-        className="on-ink wrap scroll-mt-16 min-h-[50vh] pb-24 pt-6"
+        className="wrap scroll-mt-16 min-h-[50vh] pb-24 pt-10"
         aria-label={t("gallery.ariaGallery", { title: catTitle })}
       >
-        <p className="lede mb-8 max-w-[34ch]">{catDesc}</p>
+        <p className="lede mx-auto mb-10 max-w-[34ch] text-center">{catDesc}</p>
         <div
           className={`columns-2 gap-2 transition-opacity duration-200 md:columns-3 md:gap-3 xl:columns-4 ${
             fading ? "opacity-0" : "opacity-100"

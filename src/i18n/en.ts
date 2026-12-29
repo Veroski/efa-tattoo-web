@@ -36,6 +36,7 @@ const en: Translations = {
       "Over the years, I have had the opportunity to tattoo hundreds of people, build a community of thousands of followers and train other tattoo artists through seminars and mentoring. Above all, I still enjoy it exactly as much as I did on the first day, whenever someone trusts me to create something they will wear forever.",
       "If you have made it this far, I hope you find not only a tattoo artist, but someone who values your story as much as you do and accompanies you throughout the process of turning an idea into a piece that will still make sense many years from now.",
     ],
+    storyMore: "Read the full story",
     imgAlt1: "Enric in the studio — EFA Tattoo Barcelona",
     imgAlt2: "Enric in the studio — EFA Tattoo",
     imgAlt3: "Dragon with flowers — large project EFA Tattoo",

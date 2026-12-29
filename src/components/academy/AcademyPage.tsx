@@ -7,8 +7,9 @@ import Header from "@/components/layout/Header";
 import FooterStrip from "@/components/shared/FooterStrip";
 import FaqList from "@/components/shared/FaqList";
 import LocationSection from "@/components/shared/LocationSection";
+import FoldList from "@/components/shared/FoldList";
+import PageHeader from "@/components/shared/PageHeader";
 import Reveal from "@/components/shared/Reveal";
-import SteelPlate from "@/components/shared/SteelPlate";
 import VideoStrip, { type AcademyVideo } from "@/components/academy/VideoStrip";
 
 const ACADEMY_GALLERY_MEDIA = [
@@ -180,7 +181,7 @@ function SegmentedChoices<T extends string>({
         return (
           <label
             key={option.value}
-            className={`flex min-h-[3.25rem] flex-1 cursor-pointer select-none items-center justify-center border px-4 text-lg font-[560] tracking-[-0.02em]
+            className={`flex min-h-[3.25rem] flex-1 cursor-pointer select-none items-center justify-center rounded-full border px-4
               transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 ${
                 checked ? "border-white bg-white text-ink" : "border-white/45 hover:border-white"
               }`}
@@ -455,131 +456,121 @@ export default function AcademyPage() {
         <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
         <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", ...faqNode(faqs) })}</script>
       </Helmet>
-      <Header tone="ink" />
+      <Header />
 
-      <SteelPlate priority>
-        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
-          <h1 className="display whitespace-pre-line lg:col-span-7">{t("academy.heroTitle")}</h1>
-          <div className="lg:col-span-5">
-            <p className="lede">{t("academy.heroSubtitle")}</p>
-            <a href="#academy-contact" className="btn mt-6">
-              {t("academy.heroCta")}
-            </a>
-          </div>
-        </div>
-      </SteelPlate>
+      <PageHeader
+        title={t("academy.heroTitle")}
+        subtitle={t("academy.heroSubtitle")}
+        image="mentor"
+        alt="Seminario de línea fina de EFA Tattoo en Barcelona: práctica guiada"
+      >
+        <a href="#academy-contact" className="btn">
+          {t("academy.heroCta")}
+        </a>
+      </PageHeader>
 
-      <section className="on-paper wrap grid gap-10 py-[var(--section)] md:grid-cols-12 md:gap-8">
-        <h2 className="display md:col-span-12">{t("academy.proposalTitle")}</h2>
-        <Reveal kind="wipe" className="md:col-span-7 md:row-start-2">
+      <section className="wrap flex flex-col items-center py-[var(--section)] text-center">
+        <Reveal>
+          <h2 className="display max-w-[18ch]">{t("academy.proposalTitle")}</h2>
+          <p className="lede mx-auto mt-6 max-w-[44ch]">{t("academy.proposalDesc")}</p>
+        </Reveal>
+      </section>
+
+      <section id="academy-info" className="wrap grid items-center gap-12 py-[var(--section)] lg:grid-cols-12 lg:gap-8">
+        <Reveal className="lg:col-span-6">
           <img
             src={ACADEMY_STORY_IMAGES.guidedPractice}
             alt="Práctica guiada durante un seminario EFA Tattoo"
             loading="lazy"
             decoding="async"
-            className="mono aspect-[4/5] w-full object-cover"
+            className="mono melt aspect-[4/5] w-full object-cover"
           />
         </Reveal>
-        <div className="space-y-6 md:col-span-4 md:col-start-9 md:row-start-2 md:self-end">
-          <p className="copy">{t("academy.proposalDesc")}</p>
-          <p className="title">{t("academy.proposalQuote")}</p>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <h2 className="headline">{t("academy.featuresTitle")}</h2>
+          <p className="copy mb-8 mt-4">{t("academy.featuresDesc")}</p>
+          <FoldList items={featureItems.map(({ title, description }) => ({ title, body: <p>{description}</p> }))} />
         </div>
       </section>
 
-      <section id="academy-info" className="on-ink">
-        <img
-          src={ACADEMY_STORY_IMAGES.action}
-          alt="Seminario de línea fina de EFA Tattoo en Barcelona: alumnos practicando durante la formación"
-          loading="lazy"
-          decoding="async"
-          className="mono aspect-[4/3] w-full object-cover md:aspect-[21/9]"
-        />
-        <div className="wrap py-16 md:py-24">
-          <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-            <h2 className="headline md:col-span-7">{t("academy.featuresTitle")}</h2>
-            <p className="copy md:col-span-5 md:self-end">{t("academy.featuresDesc")}</p>
+      <section className="wrap py-[var(--section)]">
+        <h2 className="headline mx-auto max-w-[20ch] text-center">{t("academy.structureTitle")}</h2>
+        <div className="mt-14 grid gap-14 md:mt-20 md:grid-cols-2 md:gap-8">
+          {[
+            { key: "day1", items: day1Items, image: ACADEMY_STORY_IMAGES.technique },
+            { key: "day2", items: day2Items, image: ACADEMY_STORY_IMAGES.livePractice },
+          ].map(({ key, items, image }) => {
+            const [day, theme] = t(`academy.${key}Label`).split(" · ");
+            return (
+              <article key={key}>
+                <img
+                  src={image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="mono melt aspect-[4/5] w-full object-cover"
+                />
+                <h3 className="relative -mt-14 md:-mt-20">
+                  <span className="script block text-[clamp(4rem,8vw,7.5rem)]">{day}</span>
+                  <span className="lede block">{theme}</span>
+                </h3>
+                <div className="mt-6">
+                  <FoldList
+                    items={[
+                      {
+                        title: t(`academy.${key}Title`),
+                        body: (
+                          <>
+                            <ul className="space-y-3">
+                              {items.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                            <p>{t(`academy.${key}Quote`)}</p>
+                          </>
+                        ),
+                      },
+                    ]}
+                  />
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="overflow-hidden py-[var(--section)]">
+        <h2 className="headline wrap">{t("academy.galleryTitle")}</h2>
+        <VideoStrip label={t("academy.galleryTitle")} videos={videos} />
+      </section>
+
+      <section className="veil py-[var(--section)]">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <h2 className="headline">{t("academy.profileTitle")}</h2>
+            <p className="copy mt-5">{t("academy.profileDesc")}</p>
           </div>
-          <dl className="mt-16 grid gap-x-8 gap-y-10 md:mt-24 md:grid-cols-2">
-            {featureItems.map((item) => (
-              <div key={item.title}>
-                <dt className="title">{item.title}</dt>
-                <dd className="copy mt-2 !max-w-[46ch]">{item.description}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="on-fog wrap py-[var(--section)]">
-        <h2 className="headline max-w-[18ch]">{t("academy.structureTitle")}</h2>
-        <p className="lede mt-6 max-w-[44ch]">{t("academy.structureDesc")}</p>
-        {[
-          { key: "day1", items: day1Items, image: ACADEMY_STORY_IMAGES.technique },
-          { key: "day2", items: day2Items, image: ACADEMY_STORY_IMAGES.livePractice },
-        ].map(({ key, items, image }) => (
-          <article key={key} className="mt-16 grid gap-6 md:mt-24 md:grid-cols-12 md:gap-8">
-            <img
-              src={image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="mono aspect-[4/5] w-full object-cover md:col-span-5"
-            />
-            <div className="flex flex-col justify-between gap-8 md:col-span-7">
-              <div>
-                <h3 className="headline">{t(`academy.${key}Label`)}</h3>
-                <p className="lede mt-3">{t(`academy.${key}Title`)}</p>
-              </div>
-              <div>
-                <ul className="space-y-3">
-                  {items.map((item) => (
-                    <li key={item} className="copy">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="title mt-9 max-w-[24ch]">{t(`academy.${key}Quote`)}</p>
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="on-paper wrap py-[var(--section)]">
-        <h2 className="display">{t("academy.profileTitle")}</h2>
-        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-8">
-          <img
-            src={ACADEMY_STORY_IMAGES.precision}
-            alt="Tatuaje fine line en práctica"
-            loading="lazy"
-            decoding="async"
-            className="mono aspect-[4/5] w-full object-cover md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:col-span-4 md:self-start"
-          />
-          <div className="md:col-span-7 md:col-start-6">
-            <p className="lede max-w-[40ch]">{t("academy.profileDesc")}</p>
-            <ul className="mt-10 space-y-4">
+          <div className="lg:col-span-6 lg:col-start-7">
+            <ul className="space-y-3">
               {studentProfileItems.map((item) => (
-                <li key={item} className="copy">
+                <li key={item} className="lede">
                   {item}
                 </li>
               ))}
             </ul>
-            <h3 className="title mt-14">{t("academy.profileNote")}</h3>
-            <p className="copy mt-3">{t("academy.profileNoteText")}</p>
+            <div className="glass mt-10 rounded-2xl p-6 md:p-7">
+              <h3 className="title">{t("academy.profileNote")}</h3>
+              <p className="copy mt-2">{t("academy.profileNoteText")}</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="academy-contact" className="on-ink wrap grid gap-12 py-[var(--section)] lg:grid-cols-12 lg:gap-8">
-        <h2 className="headline lg:col-span-5">{t("academy.contactTitle")}</h2>
-        <div className="lg:col-span-7">
+      <section id="academy-contact" className="wrap grid gap-12 py-[var(--section)] lg:grid-cols-12 lg:gap-8">
+        <h2 className="display lg:col-span-5">{t("academy.contactTitle")}</h2>
+        <div className="glass rounded-3xl p-6 md:p-10 lg:col-span-7">
           <AcademyForm />
         </div>
-      </section>
-
-      <section className="on-coal overflow-hidden py-[var(--section)]">
-        <h2 className="headline wrap">{t("academy.galleryTitle")}</h2>
-        <VideoStrip label={t("academy.galleryTitle")} videos={videos} />
       </section>
 
       <LocationSection />

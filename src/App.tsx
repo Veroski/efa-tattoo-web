@@ -2,6 +2,7 @@ import { type ReactNode, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import AuraCanvas from "@/components/aura/AuraCanvas";
 import AboutContent from "@/components/about/AboutContent";
 import AcademyPage from "@/components/academy/AcademyPage";
 import GalleryView from "@/components/gallery/GalleryView";
@@ -112,7 +113,7 @@ function HomePage() {
   const lang = useLang();
   return (
     <Page page="home" schema={homeSchema(lang, HOME[lang].faqs)}>
-      <Header tone="ink" />
+      <Header />
       <HeroSection />
       <HomeSections />
       <LocationSection copyPrefix="booking" />
@@ -134,7 +135,7 @@ function ServiceRoute({ service }: { service: ServiceKey }) {
 function AboutPage() {
   return (
     <Page page="about" schema={aboutSchema(useLang())}>
-      <Header tone="ink" />
+      <Header />
       <AboutContent />
       <FooterStrip />
     </Page>
@@ -146,7 +147,7 @@ function GalleryPage() {
   return (
     <Page page="gallery" schema={gallerySchema(useLang())}>
       <Header />
-      <PageHeader title={t("pages.galleryTitle")} subtitle={t("pages.gallerySubtitle")} image="/img/ui/back-close.webp" />
+      <PageHeader title={t("pages.galleryTitle")} subtitle={t("pages.gallerySubtitle")} image="butterfly" />
       <GalleryView />
       <FooterStrip />
     </Page>
@@ -159,7 +160,7 @@ function TattooPage() {
   return (
     <Page page="booking" schema={breadcrumbSchema("booking", t("pages.tattooTitle"), lang)}>
       <Header />
-      <PageHeader title={t("pages.tattooTitle")} subtitle={t("pages.tattooSubtitle")} image="/img/ui/flute-eyes.webp" />
+      <PageHeader title={t("pages.tattooTitle")} subtitle={t("pages.tattooSubtitle")} image="dragon" />
       <BookingSection />
       <LocationSection copyPrefix="booking" />
       <FooterStrip />
@@ -185,8 +186,8 @@ function NotFoundPage() {
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <Header />
-      <PageHeader title={t("pages.notFoundTitle")} subtitle={t("pages.notFoundSubtitle")} image="/img/ui/flute-dragon.webp" />
-      <section className="on-paper wrap py-20 md:py-28">
+      <PageHeader title={t("pages.notFoundTitle")} subtitle={t("pages.notFoundSubtitle")} image="butterfly" />
+      <section className="wrap py-20 md:py-28">
         <p className="lede max-w-[36ch]">{t("pages.notFoundText")}</p>
         <Link to="/" className="btn mt-8">
           {t("pages.notFoundLink")}
@@ -233,6 +234,7 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      <AuraCanvas />
       <CookieBanner />
       <Routes>
         {PAGE_KEYS.map((key) => (

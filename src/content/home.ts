@@ -2,8 +2,6 @@ import type { Lang } from "@/seo/pages";
 
 interface HomeContent {
   heroLine: string;
-  /** Caligrafía decorativa que cruza la foto. */
-  heroScript: string;
   heroAlt: string;
   enricAlt: string;
   serviceAlt: { fineLine: string; microRealism: string; petPortraits: string };
@@ -14,14 +12,13 @@ interface HomeContent {
   reviewNext: string;
   bookCta: string;
   academyCta: string;
-  introTitle: string;
-  intro: string[];
+  intro: string;
+  academyAlt: string;
   aboutLink: string;
   servicesTitle: string;
   serviceText: { fineLine: string; microRealism: string; petPortraits: string };
   serviceLink: string;
   galleryLink: string;
-  academyTitle: string;
   academyText: string;
   academyLink: string;
   faqTitle: string;
@@ -31,49 +28,45 @@ interface HomeContent {
 export const HOME: Record<Lang, HomeContent> = {
   es: {
     heroLine: "Tatuajes fine line y microrealismo en Barcelona",
-    heroScript: "Línea fina",
-    heroAlt: "Mujer con una mariposa tatuada en el centro del cuello, trabajo de EFA Tattoo",
+    heroAlt: "Mujer de espaldas, con el pelo recogido y pequeños tatuajes de línea fina, trabajo de EFA Tattoo",
     enricAlt: "Enric, tatuador de EFA Tattoo, sentado en el estudio",
     serviceAlt: {
-      fineLine: "Mujer de espaldas, con el pelo en movimiento y pequeños tatuajes de línea fina",
-      microRealism: "Águila con las alas abiertas tatuada en el brazo",
-      petPortraits: "Retrato de un husky con collar tatuado en la pierna",
+      fineLine: "Mujer de espaldas con pequeños tatuajes de línea fina repartidos",
+      microRealism: "Venus de Botticelli en microrealismo, tatuada en el antebrazo",
+      petPortraits: "Retrato de un bulldog francés tatuado en el antebrazo",
     },
     stripTitle: "Trabajos hechos en el estudio",
     stripAlts: [
       "Espalda con varios tatuajes pequeños de línea fina",
-      "Anubis en microrealismo",
+      "Golondrina en microrealismo en el brazo",
       "Dragón de línea que ocupa toda la espalda",
       "Mariposa en microrealismo en el antebrazo",
       "Retrato de un bulldog francés en el antebrazo",
       "Espalda con tatuajes de línea fina repartidos",
       "Venus de Botticelli en el antebrazo",
-      "Ojos en realismo a lo largo del antebrazo",
+      "Rosa en microrealismo en el antebrazo",
       "Retrato de un perro pequeño de orejas grandes",
       "Tatuaje vertical de línea fina en la columna",
     ],
-    reviewAlt: "Cocodrilo en microrealismo tatuado en el brazo",
+    reviewAlt: "Mariposa en microrealismo tatuada en el antebrazo",
     reviewPrev: "Anterior",
     reviewNext: "Siguiente reseña",
     bookCta: "Pedir cita",
     academyCta: "Ver academia",
-    introTitle: "Un tatuador, una idea y el tiempo que necesita",
-    intro: [
-      "EFA Tattoo es Enric, tatuador especializado en fine line y microrealismo en Barcelona. Trabaja con cita previa en el estudio Summit Tattoo & Piercing Barcelona, en Carrer de Bonavista, 8, en el barrio de Gràcia.",
-      "Lleva más de 8 años tatuando y antes fue enfermero. Cada diseño se dibuja a medida para la persona y para la zona del cuerpo donde va a vivir.",
-    ],
+    intro:
+      "Tatuador de fine line y microrealismo en Barcelona. Más de 8 años tatuando y, antes, enfermero. Cada diseño se dibuja a medida.",
+    academyAlt: "Sesión de práctica durante un seminario de EFA Academy",
     aboutLink: "Conoce a Enric",
     servicesTitle: "Qué tatuamos",
     serviceText: {
-      fineLine: "Frases, nombres, flores y símbolos con trazo muy delgado y limpio.",
-      microRealism: "Retratos, arte, animales y objetos con sombra suave y detalle en pequeño formato.",
+      fineLine: "Frases, flores y símbolos con un trazo muy delgado.",
+      microRealism: "Retratos, arte y animales con todo el detalle, en pequeño.",
       petPortraits: "Tu perro o tu gato, dibujado a partir de tus fotos.",
     },
     serviceLink: "Ver tatuajes",
     galleryLink: "Ver la galería completa",
-    academyTitle: "Curso de fine line para tatuadores",
     academyText:
-      "Seminario presencial de 2 días en Barcelona, con un máximo de 4 alumnos y práctica en modelo real. Para tatuadores que ya tienen experiencia.",
+      "Dos días en Barcelona, 4 alumnos como máximo y práctica en modelo real. Para tatuadores con experiencia.",
     academyLink: "Ver el seminario",
     faqTitle: "Preguntas frecuentes",
     faqs: [
@@ -106,49 +99,45 @@ export const HOME: Record<Lang, HomeContent> = {
   },
   en: {
     heroLine: "Fine line and micro-realism tattoos in Barcelona",
-    heroScript: "Fine line",
-    heroAlt: "Woman with a butterfly tattooed on the centre of her neck, by EFA Tattoo",
+    heroAlt: "Woman seen from behind, hair tied up, with small fine line tattoos, by EFA Tattoo",
     enricAlt: "Enric, tattoo artist at EFA Tattoo, sitting in the studio",
     serviceAlt: {
-      fineLine: "Woman seen from behind, hair in motion, with small fine line tattoos",
-      microRealism: "Eagle with open wings tattooed on the upper arm",
-      petPortraits: "Husky with a collar tattooed on the leg",
+      fineLine: "Woman seen from behind with small scattered fine line tattoos",
+      microRealism: "Botticelli’s Venus in micro-realism on the forearm",
+      petPortraits: "French bulldog portrait tattooed on the forearm",
     },
     stripTitle: "Work done in the studio",
     stripAlts: [
       "Back with several small fine line tattoos",
-      "Anubis in micro-realism",
+      "Micro-realism swallow on the arm",
       "Line dragon covering the whole back",
       "Micro-realism butterfly on the forearm",
       "French bulldog portrait on the forearm",
       "Back with scattered fine line tattoos",
       "Botticelli's Venus on the forearm",
-      "Realistic eyes along the forearm",
+      "Micro-realism rose on the forearm",
       "Portrait of a small dog with big ears",
       "Vertical fine line tattoo on the spine",
     ],
-    reviewAlt: "Micro-realism crocodile on the arm",
+    reviewAlt: "Micro-realism butterfly on the forearm",
     reviewPrev: "Previous",
     reviewNext: "Next review",
     bookCta: "Book now",
     academyCta: "Academy",
-    introTitle: "One artist, one idea and the time it needs",
-    intro: [
-      "EFA Tattoo is Enric, a tattoo artist specialising in fine line and micro-realism in Barcelona. He works by appointment at Summit Tattoo & Piercing Barcelona, Carrer de Bonavista, 8, in the Gràcia neighbourhood.",
-      "He has been tattooing for over 8 years and was previously a nurse. Every design is drawn for the person wearing it and for the part of the body where it will live.",
-    ],
+    intro:
+      "Fine line and micro-realism tattoo artist in Barcelona. Over 8 years tattooing and, before that, a nurse. Every design is drawn to measure.",
+    academyAlt: "Practice session during an EFA Academy seminar",
     aboutLink: "Meet Enric",
     servicesTitle: "What we tattoo",
     serviceText: {
-      fineLine: "Lettering, names, florals and symbols in very thin, clean lines.",
-      microRealism: "Portraits, art, animals and objects with soft shading and small-scale detail.",
+      fineLine: "Lettering, florals and symbols in a very thin line.",
+      microRealism: "Portraits, art and animals in full detail, at small scale.",
       petPortraits: "Your dog or cat, drawn from your own photos.",
     },
     serviceLink: "See tattoos",
     galleryLink: "See the full gallery",
-    academyTitle: "Fine line course for tattoo artists",
     academyText:
-      "A 2-day in-person seminar in Barcelona, with 4 students maximum and practice on a real model. For tattoo artists who already have experience.",
+      "Two days in Barcelona, 4 students maximum and practice on a real model. For experienced tattoo artists.",
     academyLink: "See the seminar",
     faqTitle: "Frequently asked questions",
     faqs: [
