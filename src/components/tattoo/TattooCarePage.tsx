@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import Header from "@/components/layout/Header";
 import FooterStrip from "@/components/shared/FooterStrip";
 import PageHeader from "@/components/shared/PageHeader";
@@ -70,66 +69,36 @@ export default function TattooCarePage() {
       <Header />
       <PageHeader
         title="Cuidados del tatuaje"
-        subtitle="Guía de cuidados · Fine Line"
-        size="half"
-        bg="#141210"
+        subtitle="Guía para tatuajes fine line"
+        image="/img/ui/back-close.webp"
+        position="50% 30%"
       />
 
-      <section className="px-[4vw] py-20 max-w-[860px] mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="border-l border-[#c9b99a]/30 pl-6 mb-14"
-        >
-          <p className="text-white/75 text-lg leading-relaxed font-light">
-            Tu tatuaje es una herida superficial: cómo lo cuides estas semanas define cómo se verá para siempre.
-          </p>
-          <p className="text-white/50 text-sm leading-relaxed tracking-wide mt-4">
-            Sigue estos pasos y lávate siempre las manos antes de tocarlo.
-          </p>
-        </motion.div>
+      <div className="on-paper wrap py-20 md:py-28">
+        <p className="headline max-w-[22ch]">
+          Tu tatuaje es una herida superficial: cómo lo cuides estas semanas define cómo se verá para siempre.
+        </p>
+        <p className="lede mt-8 max-w-[34ch]">Sigue estos pasos y lávate siempre las manos antes de tocarlo.</p>
 
-        <div className="space-y-12">
-          {steps.map((step, index) => (
-            <motion.section
-              key={step.title}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.04, ease: "easeOut" }}
-              className="border-l border-white/10 pl-6"
-            >
-              <p className="text-[#c9b99a] text-label tracking-[0.35em] uppercase mb-3">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h2 className="text-white/90 text-xl font-light tracking-[0.08em] mb-5">
-                {step.title}
-              </h2>
-              <ul className="space-y-3">
-                {step.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-white/55 text-sm leading-relaxed tracking-wide">
-                    <span className="text-[#c9b99a]" aria-hidden="true">•</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.section>
-          ))}
-        </div>
+        {steps.map((step) => (
+          <section key={step.title} className="mt-16 grid gap-5 md:mt-24 md:grid-cols-12 md:gap-8">
+            <h2 className="title md:col-span-5">{step.title}</h2>
+            <ul className="space-y-3 md:col-span-7">
+              {step.items.map((item) => (
+                <li key={item} className="copy">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-16 border-t border-white/10 pt-10 text-center"
-        >
-          <p className="text-white/75 text-lg font-light leading-relaxed">
-            Gracias por confiar en mí. Cuida tu tatuaje como yo he cuidado cada línea.
-          </p>
-          <p className="text-[#c9b99a] text-label tracking-[0.35em] uppercase mt-5">
-            Enric · EFA Tattoo
-          </p>
-        </motion.div>
+      <section className="on-fog wrap py-20 md:py-28">
+        <p className="headline max-w-[20ch]">
+          Gracias por confiar en mí. Cuida tu tatuaje como yo he cuidado cada línea.
+        </p>
+        <p className="lede mt-6">Enric</p>
       </section>
 
       <FooterStrip />

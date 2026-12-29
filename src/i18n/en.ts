@@ -4,15 +4,15 @@ const en: Translations = {
   lang: { es: "ES", en: "EN" },
 
   nav: {
-    home: "HOME",
-    about: "ABOUT",
-    tattoo: "TATTOO",
+    home: "Home",
+    about: "About Enric",
+    tattoo: "Tattoos",
     gallery: "Gallery",
     reservar: "Book appointment",
-    academy: "ACADEMY",
+    academy: "Academy",
     instagramLabel: "EFA Tattoo on Instagram",
-    menu: "MENU",
-    close: "CLOSE",
+    menu: "Menu",
+    close: "Close",
     tattooOptions: "Show Tattoo options",
   },
 
@@ -39,6 +39,8 @@ const en: Translations = {
     imgAlt1: "Enric in the studio — EFA Tattoo Barcelona",
     imgAlt2: "Enric in the studio — EFA Tattoo",
     imgAlt3: "Dragon with flowers — large project EFA Tattoo",
+    practiceAlt: "Gloved hand practising with a tattoo machine at the seminar",
+    kitAlt: "Materials laid out for the seminar",
     specialtyEyebrow: "Specialty",
     passionTitle: "Passion for\ntattooing",
     features: [
@@ -85,7 +87,7 @@ const en: Translations = {
     imageRemove: "Remove image",
     imageError1: "Only PNG, JPG or JPEG files are accepted.",
     imageError2: "The file cannot exceed 3 MB.",
-    submit: "SEND REQUEST",
+    submit: "Send request",
     submitting: "Sending request...",
     successTitle: "Request received",
     successText: "We will contact you via WhatsApp to review your idea and availability.",
@@ -103,7 +105,7 @@ const en: Translations = {
     locationEyebrow: "The studio",
     locationTitle: "How to get here",
     locationDesc: "The studio is in the Gràcia neighbourhood of Barcelona. We always work by appointment.",
-    locationQuote: '"A calm, private space designed so every session runs unhurried and to the highest hygiene standards."',
+    locationQuote: "A calm, private space designed so every session runs unhurried and to the highest hygiene standards.",
   },
 
   gallery: {
@@ -135,7 +137,7 @@ const en: Translations = {
     proposalEyebrow: "The proposal",
     proposalTitle: "Two days to change how you work",
     proposalDesc: "You are not here to collect tricks. You are here to understand what you do, why you do it, and how to repeat it with confidence in your own studio.",
-    proposalQuote: '"Less trial and error. More judgement in every decision."',
+    proposalQuote: "Less trial and error. More judgement in every decision.",
     featuresEyebrow: "The training",
     featuresTitle: "See it. Do it. Refine it.",
     featuresDesc: "Small, in-person training: honest demonstrations, real practice and direct feedback, so progress does not stay theoretical.",
@@ -152,7 +154,7 @@ const en: Translations = {
     structureDesc: "First you understand the gesture. Then you apply it with supervision. Everything is ordered so you leave with technique that lasts.",
     day1Label: "Day 1 · Theory & Demo",
     day1Title: "Technical content and demonstration",
-    day1Quote: '"Understanding the why behind each movement before touching the skin."',
+    day1Quote: "Understanding the why behind each movement before touching the skin.",
     day1Items: [
       "Goals: mastering the 1RL in line, shade and fill, understanding healing.",
       "Set-up, needle types, inks and professional area organisation.",
@@ -164,7 +166,7 @@ const en: Translations = {
     ],
     day2Label: "Day 2 · Real practice",
     day2Title: "Practical application of everything learned",
-    day2Quote: '"Fine line is a mental training more than a physical one."',
+    day2Quote: "Fine line is a mental training more than a physical one.",
     day2Items: [
       "Practice on a real model.",
       "Personalised correction and final analysis.",
@@ -192,7 +194,7 @@ const en: Translations = {
     locationCity: "Summit Tattoo & Piercing Barcelona",
     locationAddress: "Carrer de Bonavista, 8",
     locationDistrict: "Gràcia, 08012 Barcelona",
-    locationQuote: '"A creative space designed for inspiration, with careful lighting and top-level equipment."',
+    locationQuote: "A creative space designed for inspiration, with careful lighting and top-level equipment.",
     locationDirections: "Get directions",
     locationCopy: "Copy address",
     locationCopied: "Copied",
@@ -251,6 +253,8 @@ const en: Translations = {
         meta: "Student testimonial",
       },
     ],
+    play: "Play video",
+    galleryTitle: "Inside the seminar",
     soundOn: "Enable sound",
     soundOff: "Mute",
     faqs: [
@@ -313,9 +317,9 @@ const en: Translations = {
     marketingDesc: "Tracking for social media ads.",
     acceptAll: "Accept all",
     essentialOnly: "Essential only",
-    customize: "Customise ↓",
-    hideOptions: "Hide options ↑",
-    saveSelection: "Save selection →",
+    customize: "Customise",
+    hideOptions: "Hide options",
+    saveSelection: "Save selection",
   },
 
   footer: {

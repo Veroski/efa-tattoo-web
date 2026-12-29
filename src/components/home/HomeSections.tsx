@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import ReviewWall from "@/components/home/ReviewWall";
+import RingStrip from "@/components/home/RingStrip";
+import ServiceStage from "@/components/home/ServiceStage";
 import FaqList from "@/components/shared/FaqList";
+import Reveal from "@/components/shared/Reveal";
+import SteelPlate from "@/components/shared/SteelPlate";
 import { HOME } from "@/content/home";
-import { SERVICES, SERVICE_KEYS } from "@/content/services";
 import { useLang } from "@/i18n";
 import { pagePath } from "@/seo/pages";
-
-const linkClass =
-  "inline-block border-b border-[#c9b99a]/60 pb-1 text-base text-[#c9b99a] transition-colors hover:border-white hover:text-white";
 
 export default function HomeSections() {
   const lang = useLang();
@@ -14,76 +15,49 @@ export default function HomeSections() {
 
   return (
     <>
-      <section className="px-[4vw] py-20 md:py-28" style={{ backgroundColor: "#141210" }}>
-        <div className="mx-auto grid max-w-[1300px] gap-10 md:grid-cols-2 md:gap-20">
-          <h2 className="text-3xl font-light leading-tight tracking-[0.04em] text-white md:text-5xl">
-            {copy.introTitle}
-          </h2>
-          <div className="space-y-5 text-base leading-relaxed text-white/75 md:text-lg">
+      <section className="on-paper overflow-hidden pb-[var(--section)] pt-6 md:pt-[var(--section)]">
+        <div className="wrap relative grid gap-y-10 md:grid-cols-12 md:gap-x-8">
+          <Reveal kind="wipe" className="-mx-[var(--gutter)] md:col-span-5 md:row-span-2 md:-ml-[var(--gutter)] md:mr-0">
+            <img
+              src="/img/ui/enric.webp"
+              alt={copy.enricAlt}
+              width={1300}
+              height={1950}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover object-[50%_12%] md:aspect-[5/7]"
+            />
+          </Reveal>
+          <Reveal className="md:col-span-7">
+            <h2 className="display md:text-right">{copy.introTitle}</h2>
+          </Reveal>
+          <div className="space-y-5 self-end md:col-span-5 md:col-start-8">
             {copy.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph} className="copy">
+                {paragraph}
+              </p>
             ))}
-            <Link to={pagePath("about", lang)} className={linkClass}>
+            <Link to={pagePath("about", lang)} className="btn btn-line !mt-8">
               {copy.aboutLink}
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="px-[4vw] py-20 md:py-28" style={{ backgroundColor: "#1a1714" }}>
-        <div className="mx-auto max-w-[1300px]">
-          <h2 className="text-2xl font-light tracking-[0.06em] text-white md:text-4xl">{copy.servicesTitle}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6">
-            {SERVICE_KEYS.map((key) => {
-              const service = SERVICES[lang][key];
-              const image = service.images[0];
-              return (
-                <Link key={key} to={pagePath(key, lang)} className="group block">
-                  <div className="overflow-hidden bg-[#141210]">
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      width={960}
-                      height={1280}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <h3 className="mt-5 text-xl font-normal text-white">{service.name}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-white/70">{copy.serviceText[key]}</p>
-                  <span className="mt-4 inline-block text-base text-[#c9b99a] group-hover:text-white">
-                    {copy.serviceLink} <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-          <Link to={pagePath("gallery", lang)} className={`${linkClass} mt-12`}>
-            {copy.galleryLink}
+      <ServiceStage />
+      <RingStrip />
+
+      <SteelPlate>
+        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
+          <h2 className="headline lg:col-span-6">{copy.academyTitle}</h2>
+          <p className="lede lg:col-span-4">{copy.academyText}</p>
+          <Link to={pagePath("academy", lang)} className="btn justify-self-start lg:col-span-2 lg:justify-self-end">
+            {copy.academyLink}
           </Link>
         </div>
-      </section>
+      </SteelPlate>
 
-      <section className="px-[4vw] py-20 md:py-28" style={{ backgroundColor: "#141210" }}>
-        <div className="mx-auto grid max-w-[1300px] items-center gap-10 md:grid-cols-2 md:gap-20">
-          <img
-            src="/img/Seminarios/practica.webp"
-            alt={copy.academyTitle}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[4/3] w-full object-cover"
-          />
-          <div>
-            <h2 className="text-2xl font-light tracking-[0.04em] text-white md:text-4xl">{copy.academyTitle}</h2>
-            <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">{copy.academyText}</p>
-            <Link to={pagePath("academy", lang)} className={`${linkClass} mt-6`}>
-              {copy.academyLink}
-            </Link>
-          </div>
-        </div>
-      </section>
-
+      <ReviewWall />
       <FaqList title={copy.faqTitle} items={copy.faqs} />
     </>
   );

@@ -1,57 +1,35 @@
-import { motion } from "framer-motion";
-
 interface PageHeaderProps {
   title: string;
   subtitle?: string;
-  size?: "full" | "half";
-  bg?: string;
+  /** Foto de fondo a sangre; decorativa, así que va sin texto alternativo. */
+  image?: string;
+  position?: string;
+  /** Para páginas de solo texto. */
+  compact?: boolean;
 }
 
-export default function PageHeader({
-  title,
-  subtitle,
-  size = "half",
-  bg = "#242020",
-}: PageHeaderProps) {
+export default function PageHeader({ title, subtitle, image, position = "center", compact = false }: PageHeaderProps) {
   return (
     <section
-      className={`relative w-full overflow-hidden ${size === "full" ? "h-screen" : "h-[55vh]"}`}
-      style={{ backgroundColor: bg }}
+      className={`on-ink relative flex flex-col justify-end overflow-hidden pb-8 pt-32 md:pb-10 ${
+        compact ? "md:pt-44" : "min-h-[min(74svh,46rem)]"
+      }`}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/20" />
-
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-white font-light tracking-[0.25em] uppercase text-center leading-none"
-          style={{
-            fontFamily: "var(--font-body)",
-            fontSize: "clamp(2rem, 6vw, 5.5rem)",
-          }}
-        >
-          {title}
-        </motion.h1>
-
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          style={{ originX: 0.5 }}
-          className="h-px w-32 bg-[#c9b99a] mt-5"
-        />
-
-        {subtitle && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="px-6 text-center text-white/75 text-xs tracking-[0.45em] uppercase mt-5"
-          >
-            {subtitle}
-          </motion.p>
-        )}
+      {image && (
+        <>
+          <img
+            src={image}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover [animation:hero-focus_1400ms_var(--ease-out)_both]"
+            style={{ objectPosition: position }}
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(12_12_13/0.5)_0%,rgb(12_12_13/0.1)_34%,rgb(12_12_13/0.86)_100%)]" />
+        </>
+      )}
+      <div className="wrap relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+        <h1 className={compact ? "headline" : "display"}>{title}</h1>
+        {subtitle && <p className="lede max-w-[26ch] md:pb-2 md:text-right">{subtitle}</p>}
       </div>
     </section>
   );

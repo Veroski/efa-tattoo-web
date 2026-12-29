@@ -4,6 +4,8 @@ import { SERVICES, SERVICE_KEYS } from "@/content/services";
 import { useLang } from "@/i18n";
 import { pagePath } from "@/seo/pages";
 
+const linkClass = "inline-block py-1.5 decoration-1 underline-offset-4 hover:underline";
+
 export default function FooterStrip() {
   const { t } = useTranslation();
   const lang = useLang();
@@ -18,99 +20,80 @@ export default function FooterStrip() {
     { to: "/academy", label: t("footer.academia") },
     { to: "/cuidados-tatuaje", label: t("footer.cuidados") },
   ];
+  const legalLinks = [
+    { to: "/privacidad", label: t("footer.privacidad") },
+    { to: "/aviso-legal", label: t("footer.avisoLegal") },
+    { to: "/politica-devoluciones", label: t("footer.devoluciones") },
+  ];
 
   return (
-    <footer className="border-t border-white/10 py-12 px-[4vw]">
-      <div className="max-w-[1445px] mx-auto">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
-          <Link
-            to="/"
-            className="text-white/65 text-xs tracking-[0.4em] uppercase hover:text-white transition-colors"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            EFA Tattoo
-          </Link>
-
-          <nav
-            aria-label="Footer"
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
-          >
-            {footerLinks.map((link, i) => (
-              <span key={link.to} className="flex items-center gap-5">
-                {i > 0 && (
-                  <span className="text-white/20" aria-hidden="true">·</span>
-                )}
-                <Link
-                  to={link.to}
-                  className="text-white/70 text-label tracking-[0.3em] uppercase hover:text-white/80 transition-colors"
-                >
-                  {link.label}
-                </Link>
-              </span>
-            ))}
-            <span className="text-white/20" aria-hidden="true">·</span>
-            <a
-              href="https://instagram.com/efa_tattoo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/70 text-label tracking-[0.3em] uppercase hover:text-white/80 transition-colors"
-            >
-              Instagram
-            </a>
-          </nav>
-        </div>
-
-        <nav
-          aria-label={t("footer.servicios")}
-          className="mb-8 flex flex-col items-center justify-center gap-x-10 gap-y-3 text-sm md:flex-row"
-        >
-          {SERVICE_KEYS.map((key) => (
-            <Link key={key} to={pagePath(key, lang)} className="text-white/70 transition-colors hover:text-white">
-              {SERVICES[lang][key].name}
-            </Link>
-          ))}
-        </nav>
-
-        <address className="mb-8 text-center text-sm not-italic text-white/60">
-          EFA Tattoo · Summit Tattoo &amp; Piercing Barcelona, Carrer de Bonavista, 8, Gràcia, 08012 Barcelona
+    <footer className="on-paper overflow-hidden pt-16 md:pt-24">
+      <div className="wrap grid gap-12 md:grid-cols-12 md:gap-8">
+        <address className="text-xl font-[560] not-italic leading-[1.2] tracking-[-0.035em] md:col-span-5 md:text-2xl">
+          EFA Tattoo
+          <br />
+          Summit Tattoo &amp; Piercing Barcelona
+          <br />
+          Carrer de Bonavista, 8, Gràcia
+          <br />
+          08012 Barcelona
         </address>
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 border-t border-white/5 pt-6">
-          <p className="text-white/60 text-label tracking-wide">
-            {t("footer.copyright", { year })}
-          </p>
-          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link
-              to="/privacidad"
-              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors"
-            >
-              {t("footer.privacidad")}
-            </Link>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <Link
-              to="/aviso-legal"
-              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors"
-            >
-              {t("footer.avisoLegal")}
-            </Link>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <Link
-              to="/politica-devoluciones"
-              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors"
-            >
-              {t("footer.devoluciones")}
-            </Link>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-banner"))}
-              className="text-white/60 text-label tracking-[0.2em] uppercase hover:text-white/90 transition-colors cursor-pointer"
-            >
-              {t("footer.cookies")}
-            </button>
-          </nav>
-        </div>
+        <nav aria-label={t("footer.servicios")} className="md:col-span-4">
+          <ul>
+            {SERVICE_KEYS.map((key) => (
+              <li key={key}>
+                <Link to={pagePath(key, lang)} className={linkClass}>
+                  {SERVICES[lang][key].name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Footer" className="md:col-span-3">
+          <ul className="grid grid-cols-2 gap-x-4">
+            {footerLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href="https://instagram.com/efa_tattoo" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
+
+      <div className="wrap mt-14 flex flex-col gap-x-8 gap-y-2 text-label text-ink/75 md:mt-20 md:flex-row md:items-center md:justify-between">
+        <p>{t("footer.copyright", { year })}</p>
+        <nav aria-label="Legal" className="-ml-2 flex flex-wrap">
+          {legalLinks.map((link) => (
+            <Link key={link.to} to={link.to} className={`${linkClass} px-2`}>
+              {link.label}
+            </Link>
+          ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-banner"))}
+            className={`${linkClass} cursor-pointer px-2`}
+          >
+            {t("footer.cookies")}
+          </button>
+        </nav>
+      </div>
+
+      {/* El nombre sale por debajo del borde de la página. */}
+      <p
+        aria-hidden="true"
+        className="-mb-[0.2em] mt-6 select-none whitespace-nowrap text-center text-[21.6vw] font-[640] leading-[0.92] tracking-[-0.07em]"
+      >
+        EFA Tattoo
+      </p>
     </footer>
   );
 }

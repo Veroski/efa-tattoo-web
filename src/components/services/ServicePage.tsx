@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
+import DragStrip from "@/components/shared/DragStrip";
 import FaqList from "@/components/shared/FaqList";
 import FooterStrip from "@/components/shared/FooterStrip";
 import LocationSection from "@/components/shared/LocationSection";
@@ -17,87 +18,81 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
 
   return (
     <>
-      <Header />
+      <Header tone="solid" />
 
-      <section className="px-[4vw] pb-16 pt-28 md:pb-24 md:pt-36" style={{ backgroundColor: "#141210" }}>
-        <div className="mx-auto grid max-w-[1300px] items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-20">
+      <section className="on-ink relative lg:min-h-[min(100svh,64rem)]">
+        <div className="wrap flex flex-col justify-between gap-10 pb-10 pt-[calc(var(--header-h)+2rem)] lg:min-h-[inherit] lg:w-[60vw] lg:pt-[calc(var(--header-h)+3rem)]">
+          <h1 className="text-[clamp(2.9rem,6.6vw,7.75rem)] font-[620] leading-[0.88] tracking-[-0.065em] [text-wrap:balance]">
+            {copy.title}
+          </h1>
           <div>
-            <p className="text-base text-[#c9b99a]">{copy.eyebrow}</p>
-            <h1 className="mt-4 text-4xl font-light leading-[1.1] tracking-[0.02em] text-white md:text-6xl">
-              {copy.title}
-            </h1>
-            <p className="mt-7 max-w-[60ch] text-lg leading-relaxed text-white/80">{copy.summary}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <Link
-                to={`${pagePath("booking", lang)}#reserva`}
-                className="inline-flex items-center justify-center border border-[#c9b99a] bg-[#c9b99a] px-8 py-4 text-base text-[#141210] transition-colors hover:bg-transparent hover:text-[#c9b99a]"
-              >
+            <p className="lede max-w-[42ch]">{copy.summary}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to={`${pagePath("booking", lang)}#reserva`} className="btn">
                 {home.bookCta}
               </Link>
-              <Link
-                to={pagePath("gallery", lang)}
-                className="border-b border-white/40 pb-1 text-base text-white/85 transition-colors hover:border-white hover:text-white"
-              >
+              <Link to={pagePath("gallery", lang)} className="btn btn-line">
                 {home.galleryLink}
               </Link>
             </div>
           </div>
-          <img
-            src={cover.src}
-            alt={cover.alt}
-            width={960}
-            height={1280}
-            fetchPriority="high"
-            className="aspect-[4/5] w-full object-cover"
-          />
         </div>
+        <img
+          src={cover.src}
+          alt={cover.alt}
+          width={960}
+          height={1280}
+          fetchPriority="high"
+          className="mono aspect-[4/5] w-full object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[40vw]"
+        />
       </section>
 
-      <section className="px-[4vw] py-16 md:py-24" style={{ backgroundColor: "#1a1714" }}>
-        <div className="mx-auto max-w-[1300px] space-y-14 md:space-y-20">
-          {copy.sections.map((section) => (
-            <div key={section.title} className="grid gap-5 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
-              <h2 className="text-2xl font-light leading-snug text-white md:text-3xl">{section.title}</h2>
-              <div className="max-w-[68ch] space-y-4 text-base leading-relaxed text-white/75 md:text-lg">
-                {section.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+      <section className="on-paper wrap py-[var(--section)]">
+        {copy.sections.map((section) => (
+          <div key={section.title} className="mt-16 grid gap-5 first:mt-0 md:mt-24 md:grid-cols-12 md:gap-8">
+            <h2 className="title md:col-span-5">{section.title}</h2>
+            <div className="space-y-4 md:col-span-7">
+              {section.body.map((paragraph) => (
+                <p key={paragraph} className="copy">
+                  {paragraph}
+                </p>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
 
-      <section className="px-[4vw] py-16 md:py-24" style={{ backgroundColor: "#141210" }}>
-        <div className="mx-auto max-w-[1300px]">
-          <h2 className="text-2xl font-light text-white md:text-4xl">{copy.galleryTitle}</h2>
-          <div className="mt-8 columns-2 gap-3 md:columns-4">
-            {photos.map((photo) => (
+      <section className="on-paper overflow-hidden pb-[var(--section)]">
+        <h2 className="headline wrap">{copy.galleryTitle}</h2>
+        <DragStrip label={copy.galleryTitle} className="mt-10 gap-3 md:mt-14">
+          {photos.map((photo) => (
+            <li key={photo.src} className="shrink-0 snap-center">
               <img
-                key={photo.src}
                 src={photo.src}
                 alt={photo.alt}
                 width={960}
                 height={1280}
                 loading="lazy"
                 decoding="async"
-                className="mb-3 block h-auto w-full break-inside-avoid"
+                draggable={false}
+                className="mono aspect-[3/4] h-[clamp(18rem,46svh,24rem)] max-w-none object-cover md:h-[clamp(22rem,62svh,40rem)]"
               />
-            ))}
-          </div>
-          <nav aria-label={home.servicesTitle} className="mt-12 flex flex-col gap-4 md:flex-row md:gap-10">
-            {others.map((key) => (
-              <Link
-                key={key}
-                to={pagePath(key, lang)}
-                className="self-start border-b border-[#c9b99a]/60 pb-1 text-base text-[#c9b99a] transition-colors hover:border-white hover:text-white"
-              >
-                {SERVICES[lang][key].name}
-              </Link>
-            ))}
-          </nav>
-        </div>
+            </li>
+          ))}
+        </DragStrip>
       </section>
+
+      <nav aria-label={home.servicesTitle} className="on-ink wrap py-16 md:py-24">
+        {others.map((key) => (
+          <Link
+            key={key}
+            to={pagePath(key, lang)}
+            className="display block w-fit py-1 decoration-[0.045em] underline-offset-[0.1em] hover:underline"
+          >
+            {SERVICES[lang][key].menu}
+          </Link>
+        ))}
+      </nav>
 
       <FaqList title={home.faqTitle} items={copy.faqs} />
       <LocationSection copyPrefix="booking" />

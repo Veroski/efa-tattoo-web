@@ -116,21 +116,21 @@ function Toggle({
       aria-checked={enabled}
       disabled={disabled}
       onClick={() => !disabled && onChange(!enabled)}
-      className={`relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border transition-colors duration-200 focus-visible:outline-none ${
+      className={`relative inline-flex h-6 w-11 flex-shrink-0 rounded-full border transition-colors duration-200 ${
         disabled
-          ? "cursor-not-allowed border-white/10 bg-white/10"
+          ? "cursor-not-allowed border-white/25 bg-white/10"
           : enabled
-            ? "border-[#c9b99a]/60 bg-[#c9b99a]/20 cursor-pointer"
-            : "border-white/15 bg-white/5 cursor-pointer"
+            ? "border-white bg-white cursor-pointer"
+            : "border-white/55 bg-transparent cursor-pointer"
       }`}
     >
       <span
-        className={`inline-block h-3.5 w-3.5 rounded-full shadow-sm transition-transform duration-200 mt-[3px] ${
+        className={`inline-block h-4 w-4 rounded-full shadow-sm transition-transform duration-200 mt-[3px] ${
           disabled
-            ? "translate-x-1 bg-white/25"
+            ? "translate-x-[22px] bg-white/45"
             : enabled
-              ? "translate-x-[18px] bg-[#c9b99a]"
-              : "translate-x-1 bg-white/35"
+              ? "translate-x-[22px] bg-ink"
+              : "translate-x-1 bg-white/80"
         }`}
       />
     </button>
@@ -235,31 +235,29 @@ export default function CookieBanner() {
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 40, opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-[440px] z-[9999]"
+          transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-[27rem] z-[9999]"
           role="dialog"
           aria-label={t("cookie.title")}
           aria-modal="false"
         >
           <div
-            className="rounded-xl border border-white/10 backdrop-blur-xl overflow-hidden"
-            style={{ background: "rgba(20,18,16,0.94)" }}
+            className="on-coal overflow-hidden shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
           >
             {/* Header */}
-            <div className="px-5 pt-5 pb-4 border-b border-white/8">
+            <div className="px-5 pt-5 pb-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p
-                    className="text-white text-sm tracking-[0.12em] uppercase mb-1"
-                    style={{ fontFamily: "var(--font-body)" }}
+                    className="title mb-2"
                   >
                     {t("cookie.title")}
                   </p>
-                  <p className="text-white/50 text-label leading-relaxed tracking-wide">
+                  <p className="text-white/75 text-label leading-snug">
                     {t("cookie.text")}{" "}
                     <Link
                       to="/privacidad"
-                      className="text-[#c9b99a]/70 hover:text-[#c9b99a] transition-colors underline underline-offset-2"
+                      className="text-white underline underline-offset-2"
                       onClick={() => setVisible(false)}
                     >
                       {t("cookie.policyLink")}
@@ -284,10 +282,10 @@ export default function CookieBanner() {
                     {/* Essential */}
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-white/80 text-label tracking-wide">
+                        <p className="font-[560]">
                           {t("cookie.essential")}
                         </p>
-                        <p className="text-white/60 text-label mt-0.5">
+                        <p className="text-white/70 text-label">
                           {t("cookie.essentialDesc")}
                         </p>
                       </div>
@@ -297,10 +295,10 @@ export default function CookieBanner() {
                     {/* Analytics */}
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-white/80 text-label tracking-wide">
+                        <p className="font-[560]">
                           {t("cookie.analytics")}
                         </p>
-                        <p className="text-white/60 text-label mt-0.5">
+                        <p className="text-white/70 text-label">
                           {t("cookie.analyticsDesc")}
                         </p>
                       </div>
@@ -315,10 +313,10 @@ export default function CookieBanner() {
                     {/* Marketing */}
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-white/80 text-label tracking-wide">
+                        <p className="font-[560]">
                           {t("cookie.marketing")}
                         </p>
-                        <p className="text-white/60 text-label mt-0.5">
+                        <p className="text-white/70 text-label">
                           {t("cookie.marketingDesc")}
                         </p>
                       </div>
@@ -340,14 +338,14 @@ export default function CookieBanner() {
                 <button
                   id="cookie-accept-all"
                   onClick={acceptAll}
-                  className="flex-1 text-label tracking-[0.25em] uppercase bg-[#c9b99a]/15 border border-[#c9b99a]/30 text-[#c9b99a] py-2.5 rounded-lg hover:bg-[#c9b99a]/25 hover:border-[#c9b99a]/50 transition-all duration-200 cursor-pointer"
+                  className="btn flex-1 !px-3"
                 >
                   {t("cookie.acceptAll")}
                 </button>
                 <button
                   id="cookie-reject-all"
                   onClick={rejectAll}
-                  className="flex-1 text-label tracking-[0.25em] uppercase text-white/40 border border-white/10 py-2.5 rounded-lg hover:text-white/65 hover:border-white/20 transition-all duration-200 cursor-pointer"
+                  className="btn btn-line flex-1 !px-3"
                 >
                   {t("cookie.essentialOnly")}
                 </button>
@@ -357,7 +355,7 @@ export default function CookieBanner() {
                 <button
                   id="cookie-toggle-prefs"
                   onClick={() => setExpanded((e) => !e)}
-                  className="text-white/60 text-label tracking-wide hover:text-white/80 transition-colors cursor-pointer"
+                  className="link cursor-pointer"
                 >
                   {expanded ? t("cookie.hideOptions") : t("cookie.customize")}
                 </button>
@@ -365,7 +363,7 @@ export default function CookieBanner() {
                   <button
                     id="cookie-save-custom"
                     onClick={saveCustom}
-                    className="text-[#c9b99a]/60 text-label tracking-wide hover:text-[#c9b99a] transition-colors cursor-pointer"
+                    className="link cursor-pointer"
                   >
                     {t("cookie.saveSelection")}
                   </button>

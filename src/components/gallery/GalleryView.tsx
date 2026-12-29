@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { categories } from "./galleryData";
 import GalleryLightbox from "./GalleryLightbox";
@@ -32,7 +32,7 @@ function LazyImage({
   return (
     <button
       type="button"
-      className="relative w-full overflow-hidden group break-inside-avoid block mb-[10px] bg-[#1a1814]"
+      className="group mb-2 block w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-coal md:mb-3"
       onClick={onClick}
       aria-label={t("gallery.ariaOpen", { title: alt })}
     >
@@ -45,21 +45,11 @@ function LazyImage({
         fetchPriority={eager ? "high" : "low"}
         decoding="async"
         onError={() => setError(true)}
-        className="w-full h-auto block"
+        className="mono block h-auto w-full transition-[filter] duration-300 ease-out group-focus-visible:filter-none [@media(hover:hover)]:group-hover:filter-none"
         style={{
           aspectRatio: `${GALLERY_IMAGE_WIDTH} / ${GALLERY_IMAGE_HEIGHT}`,
         }}
       />
-
-      {/* Hover overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
-        <span className="text-white/80 text-label tracking-[0.5em] uppercase translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-          {t("gallery.verDetalle")}
-        </span>
-      </div>
-
-      {/* Subtle border on hover */}
-      <div className="absolute inset-0 border border-[#c9b99a]/0 group-hover:border-[#c9b99a]/20 transition-colors duration-500 pointer-events-none" />
     </button>
   );
 }
@@ -114,10 +104,7 @@ export default function GalleryView() {
         setActiveId(id);
         setVisibleCount(BATCH_SIZE);
         setFading(false);
-        tabsRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+        tabsRef.current?.nextElementSibling?.scrollIntoView({ block: "start", behavior: "instant" });
       }, 200);
     },
     [activeId],
@@ -138,82 +125,37 @@ export default function GalleryView() {
 
   return (
     <>
-      {/* ═══════════════════════════════════════════
-       *  STICKY CATEGORY NAVIGATION
-       * ═══════════════════════════════════════════ */}
-      <div
-        ref={tabsRef}
-        className="sticky top-0 z-30 bg-[#141210]/[0.97] backdrop-blur-sm"
-      >
-        <div className="h-px bg-white/[0.06]" />
-
-        <div className="max-w-[1500px] mx-auto px-[4vw] pt-[76px] pb-5">
-          {/* Tab row */}
-          <div className="flex gap-0.5 overflow-x-auto no-scrollbar -mx-2 px-2">
-            {categories.map((cat) => {
-              const isActive = cat.id === activeId;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => switchCategory(cat.id)}
-                  className={`relative whitespace-nowrap px-4 py-3 text-label tracking-[0.3em] uppercase transition-colors duration-300
-                    ${isActive ? "text-[#c9b99a]" : "text-white/65 hover:text-white"}`}
-                >
-                  {galleryCats[cat.id]?.title ?? cat.title}
-                  <span
-                    className={`ml-2 text-label tabular-nums ${
-                      isActive ? "text-[#c9b99a]/80" : "text-white/65"
-                    }`}
-                  >
-                    {cat.count}
-                  </span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="gallery-tab-line"
-                      className="absolute bottom-0 left-4 right-4 h-px bg-[#c9b99a]/80"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Category description */}
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={activeId}
-              initial={{ opacity: 0, y: 3 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -3 }}
-              transition={{ duration: 0.2 }}
-              className="text-white/65 text-label tracking-wide mt-4 font-light"
-            >
-              {catDesc}
-            </motion.p>
-          </AnimatePresence>
+      <div ref={tabsRef} className="on-ink sticky top-[var(--header-h)] z-30 scroll-mt-[var(--header-h)]">
+        <div className="no-scrollbar flex gap-7 overflow-x-auto px-[var(--gutter)] pb-3 pt-2 md:gap-10">
+          {categories.map((cat) => {
+            const isActive = cat.id === activeId;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => switchCategory(cat.id)}
+                className={`cursor-pointer whitespace-nowrap py-2 text-[clamp(1.25rem,2vw,1.75rem)] font-[600] tracking-[-0.045em]
+                  underline-offset-[0.3em] transition-colors duration-200 focus-visible:-outline-offset-2 ${
+                    isActive ? "underline decoration-red decoration-2" : "text-white/65 hover:text-white"
+                  }`}
+              >
+                {galleryCats[cat.id]?.title ?? cat.title}
+              </button>
+            );
+          })}
         </div>
-
-        <div className="h-px bg-white/[0.06]" />
       </div>
 
-      {/* ═══════════════════════════════════════════
-       *  MASONRY GRID
-       * ═══════════════════════════════════════════ */}
       <section
-        className="px-[4vw] py-8 max-w-[1500px] mx-auto min-h-[50vh]"
+        className="on-ink wrap scroll-mt-16 min-h-[50vh] pb-24 pt-6"
         aria-label={t("gallery.ariaGallery", { title: catTitle })}
       >
+        <p className="lede mb-8 max-w-[34ch]">{catDesc}</p>
         <div
-          className={`columns-2 md:columns-3 xl:columns-4 transition-opacity duration-200 ${
+          className={`columns-2 gap-2 transition-opacity duration-200 md:columns-3 md:gap-3 xl:columns-4 ${
             fading ? "opacity-0" : "opacity-100"
           }`}
-          style={{ columnGap: "10px" }}
         >
           {visibleImages.map((src, i) => (
             <LazyImage
@@ -226,28 +168,14 @@ export default function GalleryView() {
           ))}
         </div>
 
-        {/* Load-more sentinel */}
-        {hasMore && (
-          <div ref={sentinelRef} className="flex justify-center py-14">
-            <div className="flex items-center gap-3">
-              <div className="h-px w-8 bg-white/[0.06]" />
-              <span className="text-white/65 text-label tracking-[0.35em] uppercase animate-pulse">
-                {t("gallery.cargando")}
-              </span>
-              <div className="h-px w-8 bg-white/[0.06]" />
-            </div>
+        {hasMore ? (
+          <div ref={sentinelRef} className="py-14 text-center text-white/75">
+            {t("gallery.cargando")}
           </div>
-        )}
-
-        {/* End marker */}
-        {!hasMore && visibleImages.length > 0 && (
-          <div className="flex items-center justify-center gap-4 py-14">
-            <div className="h-px w-12 bg-white/[0.06]" />
-            <span className="text-white/65 text-label tracking-[0.4em] uppercase">
-              {category.count} {t("gallery.trabajos")}
-            </span>
-            <div className="h-px w-12 bg-white/[0.06]" />
-          </div>
+        ) : (
+          <p className="py-14 text-center text-white/75">
+            {category.count} {t("gallery.trabajos")}
+          </p>
         )}
       </section>
 

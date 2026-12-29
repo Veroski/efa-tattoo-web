@@ -20,7 +20,8 @@ export default function GalleryLightbox({
   const { t } = useTranslation();
   const [direction, setDirection] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const touchStartX = useRef(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const touchStart = useRef({ x: 0, t: 0 });
 
   const goNext = useCallback(() => {
     if (currentIndex < images.length - 1) {
@@ -42,38 +43,47 @@ export default function GalleryLightbox({
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
+      if (e.key !== "Tab") return;
+      // El foco no sale del visor mientras está abierto.
+      const buttons = [...(dialogRef.current?.querySelectorAll("button") ?? [])];
+      const edge = e.shiftKey ? buttons[0] : buttons.at(-1);
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? buttons.at(-1) : buttons[0])?.focus();
+      }
     };
     document.addEventListener("keydown", handle);
-    closeRef.current?.focus();
     return () => document.removeEventListener("keydown", handle);
   }, [onClose, goNext, goPrev]);
 
-  /* Lock body scroll */
+  /* Bloquea el scroll y devuelve el foco a la foto que abrió el visor */
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     return () => {
       document.body.style.overflow = "";
+      opener?.focus({ preventScroll: true });
     };
   }, []);
 
   /* Touch swipe */
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStart.current = { x: e.touches[0].clientX, t: e.timeStamp };
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        goNext();
-      } else {
-        goPrev();
-      }
-    }
+    const diff = touchStart.current.x - e.changedTouches[0].clientX;
+    const speed = Math.abs(diff) / Math.max(1, e.timeStamp - touchStart.current.t);
+    // Basta un gesto corto si es rápido.
+    if (Math.abs(diff) < 60 && !(speed > 0.3 && Math.abs(diff) > 16)) return;
+    if (diff > 0) goNext();
+    else goPrev();
   };
 
   return (
     <motion.div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={t("gallery.ariaModal", { title: categoryTitle, current: currentIndex + 1, total: images.length })}
@@ -81,19 +91,17 @@ export default function GalleryLightbox({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ backgroundColor: "rgba(5,4,3,0.97)" }}
+className="on-ink fixed inset-0 z-[60] flex items-center justify-center"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* ── Top bar ── */}
-      <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 md:px-8 py-5 z-10">
-        <span className="text-white/60 text-label tracking-[0.3em] uppercase hidden sm:block">
-          {categoryTitle}
-        </span>
-        <span className="text-white/20 text-label tracking-[0.15em] tabular-nums font-light">
-          {currentIndex + 1} — {images.length}
+      <div className="absolute inset-x-0 top-0 z-10 flex h-[var(--header-h)] items-center justify-between px-[var(--gutter)] font-[560]">
+        <span>
+          {categoryTitle}{" "}
+          <span className="ml-2 tabular-nums text-white/70">
+            {currentIndex + 1} / {images.length}
+          </span>
         </span>
         <button
           ref={closeRef}
@@ -102,15 +110,14 @@ export default function GalleryLightbox({
             e.stopPropagation();
             onClose();
           }}
-          className="text-white/40 text-label tracking-[0.35em] uppercase hover:text-white transition-colors duration-300"
-          aria-label={t("gallery.cerrar")}
+          className="-mr-2 cursor-pointer px-2 py-3"
         >
           {t("gallery.cerrar")}
         </button>
       </div>
 
       {/* ── Image ── */}
-      <AnimatePresence mode="wait" custom={direction}>
+      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
         <motion.img
           key={images[currentIndex]}
           src={images[currentIndex]}
@@ -119,11 +126,11 @@ export default function GalleryLightbox({
           fetchPriority="high"
           decoding="async"
           custom={direction}
-          initial={{ opacity: 0, x: direction * 20 }}
+          initial={{ opacity: 0, x: direction * 28 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction * -20 }}
-          transition={{ duration: 0.2 }}
-          className="max-h-[82vh] max-w-[92vw] md:max-w-[78vw] object-contain select-none pointer-events-none"
+          exit={{ opacity: 0, x: direction * -28 }}
+          transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+          className="max-h-[calc(100svh-9rem)] max-w-[calc(100vw-1.5rem)] md:max-h-[calc(100svh-5.5rem)] md:max-w-[78vw] object-contain select-none pointer-events-none"
           draggable={false}
         />
       </AnimatePresence>
@@ -136,12 +143,12 @@ export default function GalleryLightbox({
             e.stopPropagation();
             goPrev();
           }}
-          className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-white/20 hover:text-white/70 transition-colors duration-300"
+          className="absolute bottom-3 left-3 flex size-12 cursor-pointer items-center justify-center md:bottom-auto md:left-6 md:top-1/2 md:-translate-y-1/2"
           aria-label={t("gallery.anterior")}
         >
           <svg
-            width="18"
-            height="18"
+            width="26"
+            height="26"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -162,12 +169,12 @@ export default function GalleryLightbox({
             e.stopPropagation();
             goNext();
           }}
-          className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-white/20 hover:text-white/70 transition-colors duration-300"
+          className="absolute bottom-3 right-3 flex size-12 cursor-pointer items-center justify-center md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2"
           aria-label={t("gallery.siguiente")}
         >
           <svg
-            width="18"
-            height="18"
+            width="26"
+            height="26"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

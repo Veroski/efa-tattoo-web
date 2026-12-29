@@ -112,7 +112,7 @@ function HomePage() {
   const lang = useLang();
   return (
     <Page page="home" schema={homeSchema(lang, HOME[lang].faqs)}>
-      <Header />
+      <Header tone="ink" />
       <HeroSection />
       <HomeSections />
       <LocationSection copyPrefix="booking" />
@@ -134,7 +134,7 @@ function ServiceRoute({ service }: { service: ServiceKey }) {
 function AboutPage() {
   return (
     <Page page="about" schema={aboutSchema(useLang())}>
-      <Header />
+      <Header tone="ink" />
       <AboutContent />
       <FooterStrip />
     </Page>
@@ -146,7 +146,7 @@ function GalleryPage() {
   return (
     <Page page="gallery" schema={gallerySchema(useLang())}>
       <Header />
-      <PageHeader title={t("pages.galleryTitle")} subtitle={t("pages.gallerySubtitle")} size="half" bg="#141210" />
+      <PageHeader title={t("pages.galleryTitle")} subtitle={t("pages.gallerySubtitle")} image="/img/ui/back-close.webp" />
       <GalleryView />
       <FooterStrip />
     </Page>
@@ -159,7 +159,7 @@ function TattooPage() {
   return (
     <Page page="booking" schema={breadcrumbSchema("booking", t("pages.tattooTitle"), lang)}>
       <Header />
-      <PageHeader title={t("pages.tattooTitle")} subtitle={t("pages.tattooSubtitle")} size="half" bg="#1e1c1a" />
+      <PageHeader title={t("pages.tattooTitle")} subtitle={t("pages.tattooSubtitle")} image="/img/ui/flute-eyes.webp" />
       <BookingSection />
       <LocationSection copyPrefix="booking" />
       <FooterStrip />
@@ -185,15 +185,10 @@ function NotFoundPage() {
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <Header />
-      <PageHeader title={t("pages.notFoundTitle")} subtitle={t("pages.notFoundSubtitle")} size="half" bg="#1e1c1a" />
-      <section className="px-[4vw] py-16 max-w-[1445px] mx-auto">
-        <p className="text-white/70 text-base tracking-wide">
-          {t("pages.notFoundText")}
-        </p>
-        <Link
-          to="/"
-          className="mt-8 inline-block text-white/80 text-base border-b border-white/20 pb-2 hover:text-white hover:border-white/60 transition-colors"
-        >
+      <PageHeader title={t("pages.notFoundTitle")} subtitle={t("pages.notFoundSubtitle")} image="/img/ui/flute-dragon.webp" />
+      <section className="on-paper wrap py-20 md:py-28">
+        <p className="lede max-w-[36ch]">{t("pages.notFoundText")}</p>
+        <Link to="/" className="btn mt-8">
           {t("pages.notFoundLink")}
         </Link>
       </section>

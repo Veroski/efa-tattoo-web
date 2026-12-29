@@ -6,19 +6,23 @@ interface FaqListProps {
 /** <details> nativo: accesible sin JS y con la respuesta siempre presente en el HTML. */
 export default function FaqList({ title, items }: FaqListProps) {
   return (
-    <section className="px-[4vw] py-20 md:py-28" style={{ backgroundColor: "#1a1714" }}>
-      <div className="mx-auto max-w-[860px]">
-        <h2 className="text-2xl font-light tracking-[0.06em] text-white md:text-4xl">{title}</h2>
-        <div className="mt-10 border-t border-white/12">
+    <section className="on-fog py-[var(--section)]">
+      <div className="wrap grid gap-10 md:grid-cols-12 md:gap-8">
+        <h2 className="headline md:col-span-5">{title}</h2>
+        <div className="md:col-span-7">
           {items.map(({ question, answer }) => (
-            <details key={question} className="group border-b border-white/12">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-base font-normal tracking-wide text-white/90 md:text-lg">{question}</h3>
-                <span aria-hidden="true" className="text-xl text-[#c9b99a] transition-transform group-open:rotate-45">
-                  +
-                </span>
+            <details key={question} className="group border-b border-ink/25 first:border-t">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                <h3 className="title">{question}</h3>
+                <svg
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  className="mt-1.5 size-5 shrink-0 transition-transform duration-200 ease-out group-open:rotate-45 md:mt-2"
+                >
+                  <path d="M10 2v16M2 10h16" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
               </summary>
-              <p className="max-w-[68ch] pb-6 text-base leading-relaxed text-white/70">{answer}</p>
+              <p className="copy pb-7 pr-10">{answer}</p>
             </details>
           ))}
         </div>

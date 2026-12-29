@@ -1,77 +1,491 @@
 @import "tailwindcss";
 
+/* Dos familias: Inter Tight para todo y Ballet solo como caligrafía grande sobre foto o metal. */
 :root {
-  --background: #1a1814;
-  --foreground: #ffffff;
-  --accent: #c9b99a;
-  --muted: rgba(255, 255, 255, 0.65);
-  --border: rgba(255, 255, 255, 0.12);
-  --max-width: 1445px;
-  /* Etiquetas y textos cortos: legibles en escritorio y mayores en móvil. */
-  --size-label: 0.75rem;
-  --size-copy: 0.875rem;
-  --font-body: "Jost", "Helvetica Neue", Helvetica, sans-serif;
+  --ink: #0c0c0d;
+  --coal: #161617;
+  --steel: #a6a8aa;
+  --fog: #d6d7d8;
+  --paper: #f3f3f3;
+  --red: #ff2a1a;
+
+  --bg: var(--ink);
+  --fg: #ffffff;
+
+  --gutter: clamp(1.25rem, 2.2vw, 2.25rem);
+  --section: clamp(5rem, 10vw, 10rem);
+  --header-h: 4.25rem;
+
+  --size-label: 0.875rem;
+  --size-copy: 1rem;
+
+  --font-body: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-script: "Ballet", "Snell Roundhand", cursive;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-coal: var(--coal);
+  --color-steel: var(--steel);
+  --color-fog: var(--fog);
+  --color-paper: var(--paper);
+  --color-red: var(--red);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
   --font-sans: var(--font-body);
+  --font-script: var(--font-script);
   --text-label: var(--size-label);
   --text-copy: var(--size-copy);
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   min-height: 100vh;
 }
 
-/* Móvil: nada por debajo de 14px y texto de lectura a 16px, para no obligar a ampliar.
-   El tracking se reduce porque las mayúsculas muy espaciadas no caben a ese tamaño. */
-@media (max-width: 767px) {
-  :root {
-    --size-label: 0.875rem;
-    --size-copy: 1rem;
-    --text-xs: 0.875rem;
-    --text-sm: 1rem;
-  }
-
-  [class*="tracking-[0.3"],
-  [class*="tracking-[0.4"],
-  [class*="tracking-[0.5"] {
-    letter-spacing: 0.12em;
-  }
-}
-
-/* Focus visible — gold ring */
 :focus-visible {
-  outline: 2px solid #c9b99a;
-  outline-offset: 3px;
-  border-radius: 1px;
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
 }
 
-/* Text selection */
 ::selection {
-  background: rgba(201, 185, 154, 0.22);
-  color: #ffffff;
+  background: var(--red);
+  color: #fff;
 }
 
-/* Hide scrollbar for horizontal tab strips */
+@layer components {
+  /* Cada sección fija su par fondo/texto; todo lo de dentro hereda de --fg. */
+  .on-ink {
+    --bg: var(--ink);
+    --fg: #fff;
+  }
+  .on-coal {
+    --bg: var(--coal);
+    --fg: #fff;
+  }
+  .on-fog {
+    --bg: var(--fog);
+    --fg: var(--ink);
+  }
+  .on-paper {
+    --bg: var(--paper);
+    --fg: var(--ink);
+  }
+  .on-ink,
+  .on-coal,
+  .on-fog,
+  .on-paper {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  .wrap {
+    padding-inline: var(--gutter);
+  }
+
+  .display {
+    font-weight: 620;
+    font-size: clamp(3.1rem, 9.2vw, 10.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+  }
+  .headline {
+    font-weight: 600;
+    font-size: clamp(2.35rem, 5.4vw, 5.6rem);
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  .title {
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .lede {
+    font-weight: 500;
+    font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+  .copy {
+    max-width: 62ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--fg) 76%, var(--bg));
+    text-wrap: pretty;
+  }
+
+  /* La web es en blanco y negro; el color original aparece al señalar o abrir la foto. */
+  .mono {
+    filter: grayscale(1) contrast(1.06);
+  }
+
+  .script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.6rem;
+    border: 1px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 560;
+    font-size: 1.0625rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--fg);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  .link {
+    display: inline-block;
+    padding-block: 0.3em;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      background: transparent;
+      color: var(--fg);
+    }
+    .btn-line:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* Campos de formulario: línea inferior, etiqueta siempre visible, 16px para que iOS no amplíe. */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--fg);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    appearance: none;
+    transition: border-color 200ms ease;
+  }
+  .field::placeholder {
+    color: color-mix(in srgb, var(--fg) 58%, var(--bg));
+    opacity: 1;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--fg);
+    box-shadow: 0 1px 0 0 var(--fg);
+  }
+  select.field {
+    padding-right: 2rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position:
+      right 9px center,
+      right 3px center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  select.field option {
+    background: #fff;
+    color: #0c0c0d;
+  }
+  .field-label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 560;
+    letter-spacing: -0.015em;
+  }
+
+  /* Entrada al hacer scroll. Sin JS (y en el HTML prerenderizado) todo está visible. */
+  .reveal[data-reveal="out"] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .reveal[data-reveal="in"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    transition-delay: var(--delay, 0ms);
+  }
+  .reveal-wipe[data-reveal="out"] {
+    clip-path: inset(0 0 100% 0);
+  }
+  .reveal-wipe[data-reveal="in"] {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 900ms var(--ease-in-out);
+  }
+}
+
+/* Persiana: la foto nueva entra por lamas verticales. */
+@utility slats {
+  mask-image: linear-gradient(90deg, #000 calc(var(--p) * 100%), transparent 0);
+  mask-size: calc(100% / 16) 100%;
+  mask-repeat: round;
+  animation: slats 720ms var(--ease-in-out) both;
+
+  & img {
+    animation: settle 1100ms var(--ease-out) both;
+  }
+}
+
+@keyframes slats {
+  from {
+    --p: 0;
+  }
+  to {
+    --p: 1;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.07);
+  }
+}
+
+/* Portada: la foto entra enfocando y la caligrafía se escribe de izquierda a derecha. */
+@keyframes hero-focus {
+  from {
+    transform: scale(1.035);
+  }
+}
+@keyframes hero-write {
+  from {
+    clip-path: inset(-80% 100% -80% -10%);
+  }
+  to {
+    clip-path: inset(-80% -10% -80% -10%);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal[data-reveal="out"] {
+    transform: none;
+  }
+}
+
+/* ── Portada ─────────────────────────────────────────────────────────────
+   La foto, el recorte y la tipografía comparten el mismo lienzo (--sw), así que
+   el nombre queda siempre detrás del hombro y la mariposa siempre libre. */
+.hero {
+  container-type: size;
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: #1b1b1b;
+}
+.hero-stage {
+  --sw: max(100cqw, 80cqh);
+  position: absolute;
+  inset: 0;
+}
+.hero-photo {
+  position: absolute;
+  top: 0;
+  left: calc((100cqw - var(--sw)) * 0.47);
+  width: var(--sw);
+  max-width: none;
+  aspect-ratio: 4 / 5;
+  transform-origin: 40% 30%;
+  animation: hero-focus 1600ms var(--ease-out) both;
+}
+.hero-fg {
+  display: none;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(205 205 205 / 0.6), transparent 6rem),
+    linear-gradient(180deg, transparent 48%, rgb(12 12 13 / 0.72) 78%, rgb(12 12 13 / 0.94) 100%);
+}
+.hero-script {
+  position: absolute;
+  z-index: -1;
+  left: 5cqw;
+  bottom: calc(100% - 5cqw);
+  color: var(--red);
+  font-size: 23.5cqw;
+  animation: hero-write 1500ms 250ms var(--ease-in-out) both;
+}
+.hero-foot {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  padding: 0 var(--gutter) 1.5rem;
+}
+.hero-name {
+  display: block;
+  font-size: calc((100cqw - 2 * var(--gutter)) / 3.46);
+  font-weight: 640;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  margin-left: -0.05em;
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 5/4) {
+  .hero-stage {
+    --sw: max(100cqw, 160cqh);
+  }
+  .hero-photo {
+    left: 0;
+    aspect-ratio: 8 / 5;
+  }
+  .hero-fg {
+    display: block;
+    z-index: 2;
+    aspect-ratio: 2400 / 930;
+    background: url("/img/ui/hero-wide-fg.webp") 0 0 / 100% 100%;
+    transform-origin: 40% 48.4%;
+  }
+  .hero-shade {
+    background: linear-gradient(180deg, transparent 62%, rgb(12 12 13 / 0.55) 100%);
+  }
+  .hero-name {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--header-h) + 0.75rem);
+    left: calc(var(--sw) * 0.444);
+    font-size: min(calc((100cqw - var(--sw) * 0.444 - var(--gutter)) / 3.44), calc(var(--sw) * 0.16));
+    color: var(--ink);
+    margin: 0;
+  }
+  .hero-script {
+    z-index: 3;
+    left: calc(var(--sw) * 0.125);
+    top: min(calc(var(--sw) * 0.315), 52cqh);
+    bottom: auto;
+    font-size: min(calc(var(--sw) * 0.212), 32.5cqh, calc((100cqw - var(--sw) * 0.125) / 3.95));
+  }
+  /* La F inglesa sube más que la L: algo menor para no tocar la mariposa. */
+  :lang(en) .hero-script {
+    font-size: min(calc(var(--sw) * 0.18), 28cqh);
+  }
+  /* El nombre se coloca respecto al lienzo; frase y botones, en la esquina. */
+  .hero-foot {
+    display: contents;
+  }
+  .hero-line,
+  .hero-cta {
+    position: absolute;
+    z-index: 4;
+    right: var(--gutter);
+    width: min(24rem, 34cqw);
+  }
+  .hero-line {
+    bottom: 6.5rem;
+  }
+  .hero-cta {
+    bottom: 2rem;
+  }
+}
+
+/* ── Fotos unidas por anillas ─────────────────────────────────────────── */
+.chrome-ring {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  width: clamp(5.5rem, 8vw, 8rem);
+  transform: translate(50%, 0);
+  margin-right: calc(var(--strip-gap) / -2);
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .strip {
+    scroll-snap-type: x proximity;
+  }
 }

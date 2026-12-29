@@ -10,7 +10,8 @@
     "gallery:optimize": "python3 public/optimize_gallery_images.py"
   },
   "dependencies": {
-    "@fontsource/jost": "^5.2.8",
+    "@fontsource-variable/inter-tight": "^6.0.1",
+    "@fontsource/ballet": "^6.0.1",
     "@vercel/blob": "^2.3.3",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
