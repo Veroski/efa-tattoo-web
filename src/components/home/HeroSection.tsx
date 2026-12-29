@@ -29,16 +29,16 @@ export default function HeroSection() {
     <AuraScene
       src="/img/aura/hero.webp"
       alt={copy.heroAlt}
-      width={2011}
-      height={2212}
+      width={1700}
+      height={2125}
       priority
       label={t("hero.ariaLabel")}
-      className="h-[140svh] [--fig:min(67svh,130vw,calc(100svh-15rem))]"
-      figure="right-[-6vw] bottom-[11rem] h-[var(--fig)] w-auto md:right-0 md:top-auto md:bottom-0 md:h-[min(97svh,64vw)] md:portrait:h-[86vw]"
+      className="h-[140svh] [--fig:min(max(125vw,calc(100svh-12.5rem)),140vw,calc(100svh-9.5rem))]"
+      figure="right-0 top-0 h-[var(--fig)] w-auto md:top-[-4svh] md:h-[min(112svh,76vw)] md:portrait:top-auto md:portrait:bottom-0 md:portrait:h-[112vw]"
     >
       <h1 className="absolute inset-0">
         {/* La firma de la marca, en cromo: la pinta el lienzo; sin WebGL queda la imagen. */}
-        <span className="hero-logo absolute left-[var(--gutter)] bottom-[calc(11rem+var(--fig)*0.55)] block w-[min(43vw,calc(var(--fig)*0.38))] md:bottom-auto md:left-[4vw] md:top-[12svh] md:w-[min(50vw,86svh)]">
+        <span className="hero-logo absolute left-[var(--gutter)] top-[calc(var(--fig)*0.24)] block w-[min(41vw,calc(var(--fig)*0.34))] md:left-[4vw] md:top-[12svh] md:w-[min(50vw,86svh)]">
           <span ref={logo} className="block h-full w-full">
             <picture>
               <source media="(max-width: 767px)" srcSet="/img/aura/logo-m.webp" />
