@@ -123,7 +123,7 @@ const es: Record<ServiceKey, ServiceContent> = {
     ],
     galleryTitle: "Microrealismo hecho por Enric",
     images: [
-      { src: mr(2), alt: "Microrealismo de la Venus de Botticelli en el antebrazo" },
+      { src: mr(99), alt: "Águila en pleno vuelo en microrealismo en el brazo" },
       { src: mr(25), alt: "Mariposa en microrealismo tatuada en el antebrazo" },
       { src: mr(21), alt: "Golondrina en microrealismo en el brazo" },
       { src: mr(23), alt: "Corazón anatómico atravesado por una espada, en el brazo" },
@@ -317,7 +317,7 @@ const en: Record<ServiceKey, ServiceContent> = {
     ],
     galleryTitle: "Micro-realism by Enric",
     images: [
-      { src: mr(2), alt: "Micro-realism tattoo of Botticelli's Venus on the forearm" },
+      { src: mr(99), alt: "Micro-realism eagle in full flight on the arm" },
       { src: mr(25), alt: "Micro-realism butterfly on the forearm" },
       { src: mr(21), alt: "Micro-realism swallow on the arm" },
       { src: mr(23), alt: "Anatomical heart pierced by a sword on the upper arm" },

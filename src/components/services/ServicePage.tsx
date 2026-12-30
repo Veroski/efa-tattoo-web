@@ -13,8 +13,8 @@ import { pagePath } from "@/seo/pages";
 
 const COVERS = {
   fineLine: { image: "fine" },
-  microRealism: { image: "venus" },
-  petPortraits: { image: "dog" },
+  microRealism: { image: "eagle" },
+  petPortraits: { image: "husky" },
 } as const;
 
 export default function ServicePage({ service }: { service: ServiceKey }) {

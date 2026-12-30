@@ -33,14 +33,14 @@ interface HomeContent {
 
 export const HOME: Record<Lang, HomeContent> = {
   es: {
-    heroLead: "Hay personas que se llevan para siempre.",
+    heroLead: "Lleva en la piel lo que más quieres.",
     heroLine: "Tatuajes fine line y microrealismo en Barcelona",
     heroAlt: "El tatuador de EFA Tattoo, de perfil y con gorra negra, dibuja un lettering en una tableta",
     enricAlt: "Enric, tatuador de EFA Tattoo, sentado en el estudio",
     serviceAlt: {
       fineLine: "Mujer de espaldas con pequeños tatuajes de línea fina repartidos",
-      microRealism: "Venus de Botticelli en microrealismo, tatuada en el antebrazo",
-      petPortraits: "Retrato de un bulldog francés tatuado en el antebrazo",
+      microRealism: "Águila en pleno vuelo, tatuada en microrealismo en el brazo",
+      petPortraits: "Retrato de un husky con collar tatuado en la pierna",
     },
     stripTitle: "Detrás de cada uno hay alguien",
     stripLabel: "Trabajos hechos en el estudio",
@@ -51,7 +51,7 @@ export const HOME: Record<Lang, HomeContent> = {
       "Mariposa en microrealismo en el antebrazo",
       "Retrato de un bulldog francés en el antebrazo",
       "Espalda con tatuajes de línea fina repartidos",
-      "Venus de Botticelli en el antebrazo",
+      "Anubis en microrealismo en la espalda",
       "Rosa en microrealismo en el antebrazo",
       "Retrato de un perro pequeño de orejas grandes",
       "Tatuaje vertical de línea fina en la columna",
@@ -110,14 +110,14 @@ export const HOME: Record<Lang, HomeContent> = {
     ],
   },
   en: {
-    heroLead: "Some people stay with you for good.",
+    heroLead: "Carry what you love most on your skin.",
     heroLine: "Fine line and micro-realism tattoos in Barcelona",
     heroAlt: "The EFA Tattoo artist in profile, wearing a black cap, drawing lettering on a tablet",
     enricAlt: "Enric, tattoo artist at EFA Tattoo, sitting in the studio",
     serviceAlt: {
       fineLine: "Woman seen from behind with small scattered fine line tattoos",
-      microRealism: "Botticelli’s Venus in micro-realism on the forearm",
-      petPortraits: "French bulldog portrait tattooed on the forearm",
+      microRealism: "Eagle in full flight, tattooed in micro-realism on the arm",
+      petPortraits: "Portrait of a husky with a collar tattooed on the leg",
     },
     stripTitle: "There is someone behind each one",
     stripLabel: "Work done in the studio",
@@ -128,7 +128,7 @@ export const HOME: Record<Lang, HomeContent> = {
       "Micro-realism butterfly on the forearm",
       "French bulldog portrait on the forearm",
       "Back with scattered fine line tattoos",
-      "Botticelli's Venus on the forearm",
+      "Micro-realism Anubis on the back",
       "Micro-realism rose on the forearm",
       "Portrait of a small dog with big ears",
       "Vertical fine line tattoo on the spine",
