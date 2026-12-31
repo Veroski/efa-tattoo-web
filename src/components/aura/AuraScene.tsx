@@ -2,7 +2,7 @@ import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { addScene } from "@/components/aura/engine";
 
 /** Figuras con el dibujo del tatuaje ya trazado para la aguja. */
-const INKED = new Set(["fine", "eagle", "butterfly", "husky", "dragon"].map((key) => `/img/aura/${key}.webp`));
+const INKED = new Set(["fine", "adam", "butterfly", "golden", "dragon"].map((key) => `/img/aura/${key}.webp`));
 
 interface AuraSceneProps {
   src: string;

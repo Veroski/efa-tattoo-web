@@ -31,9 +31,9 @@ export default function HomeSections() {
         text={copy.serviceText.microRealism}
         cta={copy.serviceLink}
         to={pagePath("microRealism", lang)}
-        size="text-[min(15.5vw,8rem)] md:text-[clamp(7rem,13.5vw,16rem)]"
-        figure="left-1/2 top-[1svh] h-[69svh] w-auto -translate-x-1/2 md:left-[80%] md:top-[-2svh] md:h-[104svh] md:portrait:left-[74%] md:portrait:top-[-5svh] md:portrait:h-[80svh]"
-        image={{ src: "/img/aura/eagle.webp", alt: copy.serviceAlt.microRealism, width: 1041, height: 2220 }}
+        size="text-[min(15.5vw,8rem)] md:text-[clamp(6rem,10.5vw,13rem)]"
+        figure="left-1/2 top-[14svh] w-[106vw] -translate-x-1/2 md:left-[66%] md:top-[1svh] md:w-[min(68vw,118svh)] md:portrait:left-[54%] md:portrait:top-[10svh] md:portrait:w-[96vw]"
+        image={{ src: "/img/aura/adam.webp", alt: copy.serviceAlt.microRealism, width: 1750, height: 1065 }}
         side="left"
       />
       <Chapter
@@ -41,8 +41,8 @@ export default function HomeSections() {
         text={copy.serviceText.petPortraits}
         cta={copy.serviceLink}
         to={pagePath("petPortraits", lang)}
-        figure="left-1/2 top-[-8svh] h-[69svh] w-auto -translate-x-1/2 md:left-[24%] md:top-[-4svh] md:h-[104svh] md:portrait:left-[36%] md:portrait:top-[-12svh] md:portrait:h-[80svh]"
-        image={{ src: "/img/aura/husky.webp", alt: copy.serviceAlt.petPortraits, width: 1112, height: 2004 }}
+        figure="left-1/2 top-[-8svh] h-[84svh] w-auto -translate-x-1/2 md:left-[23%] md:top-[-8svh] md:h-[110svh] md:portrait:left-[40%] md:portrait:top-[-10svh] md:portrait:h-[86svh]"
+        image={{ src: "/img/aura/golden.webp", alt: copy.serviceAlt.petPortraits, width: 1542, height: 1923 }}
         side="right"
       />
       <Orbit />

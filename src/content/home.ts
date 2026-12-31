@@ -39,8 +39,8 @@ export const HOME: Record<Lang, HomeContent> = {
     enricAlt: "Enric, tatuador de EFA Tattoo, sentado en el estudio",
     serviceAlt: {
       fineLine: "Mujer de espaldas con pequeños tatuajes de línea fina repartidos",
-      microRealism: "Águila en pleno vuelo, tatuada en microrealismo en el brazo",
-      petPortraits: "Retrato de un husky con collar tatuado en la pierna",
+      microRealism: "La Creación de Adán de Miguel Ángel, tatuada en microrealismo en el bíceps",
+      petPortraits: "Retrato de un golden retriever tatuado en el brazo",
     },
     stripTitle: "Detrás de cada uno hay alguien",
     stripLabel: "Trabajos hechos en el estudio",
@@ -116,8 +116,8 @@ export const HOME: Record<Lang, HomeContent> = {
     enricAlt: "Enric, tattoo artist at EFA Tattoo, sitting in the studio",
     serviceAlt: {
       fineLine: "Woman seen from behind with small scattered fine line tattoos",
-      microRealism: "Eagle in full flight, tattooed in micro-realism on the arm",
-      petPortraits: "Portrait of a husky with a collar tattooed on the leg",
+      microRealism: "Michelangelo’s Creation of Adam, tattooed in micro-realism on the biceps",
+      petPortraits: "Golden retriever portrait tattooed on the arm",
     },
     stripTitle: "There is someone behind each one",
     stripLabel: "Work done in the studio",
