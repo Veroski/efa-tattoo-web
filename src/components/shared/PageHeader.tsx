@@ -14,8 +14,8 @@ const FIGURES: Record<FigureKey, Figure> = {
   dragon: { width: 1768, height: 2237, place: "md:left-[70%] md:top-[-6svh] md:h-[104svh]" },
   butterfly: { width: 1193, height: 1943, place: "md:left-[66%] md:top-[-8svh] md:h-[112svh]" },
   fine: { width: 1414, height: 2012, place: "md:left-[70%] md:top-[2svh] md:h-[104svh]" },
-  adam: { width: 1750, height: 1065, small: "top-[12svh] w-[106vw]", place: "md:left-[65%] md:top-[5svh] md:w-[min(70vw,125svh)] md:portrait:left-[54%] md:portrait:top-[12svh] md:portrait:w-[96vw]" },
-  golden: { width: 1542, height: 1923, small: "top-[-10svh] h-[84svh] w-auto", place: "md:left-[68%] md:top-[-10svh] md:h-[112svh] md:portrait:h-[86svh]" },
+  adam: { width: 1716, height: 1035, small: "top-[12svh] w-[101vw]", place: "md:left-[65%] md:top-[5svh] md:w-[min(70vw,125svh)] md:portrait:left-[54%] md:portrait:top-[12svh] md:portrait:w-[96vw]" },
+  golden: { width: 1519, height: 1833, small: "top-[-3svh] h-[70svh] w-auto", place: "md:left-[68%] md:top-[-4svh] md:h-[100svh] md:portrait:h-[74svh]" },
   enric: { width: 1589, height: 2181, place: "md:left-[66%] md:top-[4svh] md:h-[106svh]" },
   mentor: { width: 1800, height: 2700, place: "md:left-[68%] md:top-[-14svh] md:h-[128svh]" },
 };
