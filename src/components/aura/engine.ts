@@ -4,13 +4,16 @@
  * sigue mandando en el CSS y, si no hay WebGL, se ve la <img> de siempre.
  *
  * Cada escena se presenta igual que se tatúa: a media luz, la aguja recorre el dibujo y escribe
- * el nombre; después se encienden las luces y queda la tinta en la piel.
+ * el nombre; después se encienden las luces y queda la tinta en la piel. Las piezas sombreadas no se
+ * repasan: una luz recorre la piel y las va descubriendo, con la tinta siempre oscura.
  */
 export interface Scene {
   section: HTMLElement;
   img: HTMLImageElement;
   /** Mapa del tatuaje: R = línea, G = orden en que se recorre. */
   ink?: string;
+  /** Pieza sombreada: la descubre una luz y se dibuja sin realzar. */
+  shaded?: boolean;
   /** Rótulo que se escribe sobre la figura: blanco en el fondo, tinta negra en la piel. */
   name?: HTMLElement | null;
 }
@@ -42,7 +45,7 @@ precision highp float;
 in vec2 v;out vec4 o;
 uniform sampler2D texA,texB,logo,ink,name,order;
 uniform vec2 res,light;uniform vec4 rectA,rectB,rectL,rectN;
-uniform float wA,wB,wL,wN,needle,rise,riseB,pen,sign;
+uniform float wA,wB,wL,wN,needle,rise,riseB,pen,sign,sweep;uniform vec2 shaded;
 
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 
@@ -52,11 +55,11 @@ vec4 soft(sampler2D s,vec2 u,float l){
   return .25*(textureLod(s,u+h,l)+textureLod(s,u-h,l)+textureLod(s,u+vec2(h.x,-h.y),l)+textureLod(s,u+vec2(-h.x,h.y),l));
 }
 // Recorte con alfa premultiplicada, siempre a foco: al salir solo se apaga.
-vec4 figure(sampler2D s,vec4 r,float w,vec2 px,out float halo,out vec2 uv){
+vec4 figure(sampler2D s,vec4 r,float w,float bias,vec2 px,out float halo,out vec2 uv){
   uv=vec2(-1.);if(w<=0.){halo=0.;return vec4(0.);}
   float k=1.-w;
   uv=(px-r.xy)/r.zw+vec2(0.,-k*.03);
-  vec4 c=texture(s,uv,-.6);
+  vec4 c=texture(s,uv,bias);
   vec2 g=(uv-vec2(.5,.42))*vec2(r.z/r.w*1.5,1.);
   halo=exp(-dot(g,g)*3.4)*w;
   return c*w;
@@ -77,8 +80,15 @@ void main(){
   float lit=.96+.14*lamp;
 
   float hA,hB;vec2 uA,uB;
-  vec4 A=figure(texA,rectA,wA,px,hA,uA),B=figure(texB,rectB,wB,px,hB,uB);
+  vec4 A=figure(texA,rectA,wA,-.6*(1.-shaded.x),px,hA,uA),B=figure(texB,rectB,wB,-.6*(1.-shaded.y),px,hB,uB);
   float dimA=mix(.55,1.,rise),dimB=mix(.55,1.,riseB);
+  // La luz cruza la pieza de lado a lado: multiplica la foto, nunca la aclara por encima de la tinta.
+  if(shaded.x>.5&&wA>0.){
+    float q=uA.x*.85+uA.y*.3,front=sweep*1.95-.25;
+    float wake=1.-smoothstep(front-.42,front+.03,q);
+    float beam=exp(-pow((q-front+.16)/.13,2.))*(1.-smoothstep(.8,1.,sweep));
+    dimA=.07+.93*wake+.5*beam;
+  }
 
   // Fondo de estudio: negro liso, un halo perlado detrás de la figura y otro que sigue a la luz.
   float glow=.02+.17*lamp+.42*(hA*mix(.4,1.,rise)+hB*mix(.4,1.,riseB));
@@ -198,7 +208,7 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
   gl.enableVertexAttribArray(at);
   gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
 
-  const names = "texA texB logo ink name order res light rectA rectB rectL rectN wA wB wL wN needle rise riseB pen sign".split(" ");
+  const names = "texA texB logo ink name order res light rectA rectB rectL rectN wA wB wL wN needle rise riseB pen sign sweep shaded".split(" ");
   const u = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
   gl.uniform1i(u.texA, 1);
   gl.uniform1i(u.texB, 2);
@@ -410,6 +420,8 @@ export function startAura(canvas: HTMLCanvasElement): () => void {
     bind(4, lead?.ink ?? black);
     gl.uniform1f(u.needle, smooth(0, 1200, age));
     gl.uniform1f(u.rise, smooth(500, 1500, age));
+    gl.uniform1f(u.sweep, smooth(0, 2100, age));
+    gl.uniform2f(u.shaded, lead?.scene.shaded ? 1 : 0, shown[1]?.slot.scene.shaded ? 1 : 0);
     gl.uniform1f(u.riseB, smooth(500, 1500, since(shown[1]?.slot)));
     gl.uniform1f(u.pen, smooth(100, 1600, age));
     const lettering = lead?.lettering;

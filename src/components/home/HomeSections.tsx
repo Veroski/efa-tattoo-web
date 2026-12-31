@@ -42,7 +42,7 @@ export default function HomeSections() {
         cta={copy.serviceLink}
         to={pagePath("petPortraits", lang)}
         figure="left-1/2 top-[-1svh] h-[70svh] w-auto -translate-x-1/2 md:left-[23%] md:top-[-3svh] md:h-[100svh] md:portrait:left-[36%] md:portrait:top-[-4svh] md:portrait:h-[74svh]"
-        image={{ src: "/img/aura/golden.webp", alt: copy.serviceAlt.petPortraits, width: 1519, height: 1833 }}
+        image={{ src: "/img/aura/golden.webp", alt: copy.serviceAlt.petPortraits, width: 1516, height: 1831 }}
         side="right"
       />
       <Orbit />

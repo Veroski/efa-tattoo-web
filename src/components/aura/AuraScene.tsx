@@ -1,8 +1,11 @@
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { addScene } from "@/components/aura/engine";
 
-/** Figuras de línea que la aguja repasa al entrar. En las sombreadas el trazo claro parecía un negativo. */
+/** Figuras de línea que la aguja repasa al entrar. */
 const INKED = new Set(["fine", "butterfly", "dragon"].map((key) => `/img/aura/${key}.webp`));
+
+/** Piezas sombreadas: el trazo claro de la aguja las volvía un negativo, así que las descubre una luz. */
+const SHADED = new Set(["adam", "golden"].map((key) => `/img/aura/${key}.webp`));
 
 interface AuraSceneProps {
   src: string;
@@ -40,6 +43,7 @@ export default function AuraScene({
         section: section.current!,
         img: img.current!,
         ink: INKED.has(src) ? src.replace("aura/", "aura/ink/") : undefined,
+        shaded: SHADED.has(src),
         name: name?.current,
       }),
     [src, name],
