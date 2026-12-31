@@ -10,7 +10,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  ...(isSsrBuild && {
-    build: { outDir: "dist/server" },
-  }),
+  build: isSsrBuild
+    ? { outDir: "dist/server" }
+    : { manifest: true },
 }));

@@ -1,7 +1,5 @@
 import i18next from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
-import es from "./es";
-import en from "./en";
 import type { Lang } from "@/seo/pages";
 
 export type { Lang };
@@ -12,19 +10,24 @@ export type { Lang };
  */
 export const langFromPath = (pathname: string): Lang => (/^\/en(\/|$)/.test(pathname) ? "en" : "es");
 
-i18next.use(initReactI18next).init({
-  resources: {
-    es: { translation: es },
-    en: { translation: en },
-  },
-  lng: typeof window === "undefined" ? "es" : langFromPath(window.location.pathname),
-  fallbackLng: "es",
-  interpolation: { escapeValue: false },
-  returnObjects: true,
-});
+/** Descarga solo los textos del idioma pedido. Hay que esperarla antes del primer render. */
+export async function setLanguage(lang: Lang) {
+  if (!i18next.isInitialized) {
+    await i18next.use(initReactI18next).init({
+      resources: {},
+      lng: lang,
+      fallbackLng: false,
+      interpolation: { escapeValue: false },
+      returnObjects: true,
+    });
+  }
+  if (!i18next.hasResourceBundle(lang, "translation")) {
+    const copy = lang === "en" ? await import("./en") : await import("./es");
+    i18next.addResourceBundle(lang, "translation", copy.default);
+  }
+  await i18next.changeLanguage(lang);
+}
 
 export function useLang(): Lang {
   return useTranslation().i18n.language as Lang;
 }
-
-export default i18next;

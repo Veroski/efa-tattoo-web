@@ -33,7 +33,7 @@ export default function HomeSections() {
         to={pagePath("microRealism", lang)}
         size="text-[min(15.5vw,8rem)] md:text-[clamp(6rem,10.5vw,13rem)]"
         figure="left-1/2 top-[14svh] w-[101vw] -translate-x-1/2 md:left-[66%] md:top-[1svh] md:w-[min(68vw,118svh)] md:portrait:left-[54%] md:portrait:top-[10svh] md:portrait:w-[96vw]"
-        image={{ src: "/img/aura/adam.webp", alt: copy.serviceAlt.microRealism, width: 1716, height: 1035 }}
+        image={{ src: "/img/aura/adam.webp", alt: copy.serviceAlt.microRealism, width: 1811, height: 1092 }}
         side="left"
       />
       <Chapter

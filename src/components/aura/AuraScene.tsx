@@ -53,6 +53,7 @@ export default function AuraScene({
     <section ref={section} aria-label={label} className={`relative ${className}`}>
       <div className="sticky top-0 h-svh min-h-[32rem] overflow-hidden">
         <picture className="contents">
+          <source media="(max-width: 767px)" type="image/avif" srcSet={src.replace(".webp", "-m.avif")} />
           <source media="(max-width: 767px)" srcSet={src.replace(".webp", "-m.webp")} />
           <img
             ref={img}

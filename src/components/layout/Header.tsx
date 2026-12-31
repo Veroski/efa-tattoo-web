@@ -85,7 +85,7 @@ export default function Header() {
           href={translatedPath(pathname, lang, code)}
           hrefLang={code}
           lang={code}
-          aria-label={code === "es" ? "Español" : "English"}
+          aria-label={code === "es" ? "ES, español" : "EN, English"}
           aria-current={lang === code ? "true" : undefined}
           className={`px-2 py-3 decoration-1 underline-offset-[5px] hover:underline ${lang === code ? "underline" : ""}`}
         >

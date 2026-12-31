@@ -15,17 +15,19 @@ export default function Film() {
   const strip = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ target, isIntersecting }) => {
           const el = target as HTMLVideoElement;
           if (!isIntersecting) return el.pause();
+          el.poster ||= `/videos/film/${el.dataset.take}.webp`;
+          if (still) return;
           el.src ||= `/videos/film/${el.dataset.take}.mp4`;
           // Si el navegador no deja reproducir solo (ahorro de batería), se queda el fotograma.
           el.play().catch(() => {});
         }),
-      { rootMargin: "25% 0px" },
+      { rootMargin: "60% 0px" },
     );
     strip.current!.querySelectorAll("video").forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -41,7 +43,6 @@ export default function Film() {
           <video
             key={take}
             data-take={take}
-            poster={`/videos/film/${take}.webp`}
             width={1080}
             height={960}
             muted

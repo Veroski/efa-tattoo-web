@@ -1,4 +1,4 @@
-import { BASE_URL, OG_IMAGE, pageCopy, publicUrl, type Lang, type PageKey } from "./pages";
+import { BASE_URL, ogImage, pageCopy, publicUrl, type Lang, type PageKey } from "./pages";
 
 const BUSINESS_ID = `${BASE_URL}/#business`;
 const PERSON_ID = `${BASE_URL}/#enric`;
@@ -25,7 +25,7 @@ export function businessNode(lang: Lang) {
     alternateName: "EFA Tattoo Barcelona",
     url: BASE_URL,
     logo: `${BASE_URL}/tattoo_transparent.webp`,
-    image: OG_IMAGE,
+    image: ogImage("home", lang),
     description: text(
       lang,
       "Tatuajes en Summit Tattoo & Piercing Barcelona, en el barrio de Gràcia. Especialidad en fine line, microrealismo y retratos de mascotas. Tatuador: Enric.",
@@ -177,7 +177,7 @@ export function careSchema() {
       headline: "Cuidados de un tatuaje fine line, día a día",
       description: pageCopy("care", "es").description,
       url: publicUrl("care", "es"),
-      image: OG_IMAGE,
+      image: ogImage("care", "es"),
       inLanguage: "es",
       author: { "@id": PERSON_ID },
       publisher: { "@id": BUSINESS_ID },

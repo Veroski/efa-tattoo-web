@@ -80,7 +80,7 @@ export default function FooterStrip() {
       </div>
 
       <div className="wrap mt-14 flex flex-col gap-x-8 gap-y-2 text-label text-white/70 md:mt-20 md:flex-row md:items-center md:justify-between">
-        <p>{t("footer.copyright", { year })}</p>
+        <p suppressHydrationWarning>{t("footer.copyright", { year })}</p>
         <nav aria-label="Legal" className="-ml-2 flex flex-wrap">
           {legalLinks.map((link) => (
             <Link key={link.to} to={link.to} className={`${linkClass} px-2`}>

@@ -5,29 +5,53 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = resolve(root, "dist");
 const PLACEHOLDER = "<!-- PRERENDER_HEAD -->";
-// Etiquetas que React pinta dentro del HTML y que Google solo acepta en <head>.
+// Etiquetas que React pinta al principio del HTML y que Google solo acepta en <head>. Al hidratar, React las
+// reconoce ahí. El JSON-LD se queda en su sitio: en el <body> también es válido.
 const HEAD_TAGS =
-  /<title>[\s\S]*?<\/title>|<meta [^>]*>|<link [^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+  /<title>[\s\S]*?<\/title>|<meta [^>]*>|<link [^>]*>/g;
 
 // pathToFileURL: on Windows a bare absolute path ("C:\...") is rejected by the ESM loader.
 const server = await import(pathToFileURL(resolve(distDir, "server/entry-server.mjs")).href);
-const { render, PAGE_KEYS, SERVICE_KEYS, SERVICES, HOME, pageEntry, pageCopy, publicPath, publicUrl } = server;
-const template = readFileSync(resolve(distDir, "index.html"), "utf-8");
+const { render, PAGE_KEYS, SERVICE_KEYS, SERVICES, HOME, GALLERY_IMAGES, pageModule, pageEntry, pageCopy, publicPath, publicUrl } = server;
+const manifest = JSON.parse(readFileSync(resolve(distDir, ".vite/manifest.json"), "utf-8"));
+
+// Los estilos van dentro del HTML: el móvil pinta con la primera respuesta, sin esperar otro archivo.
+// El código cede el paso a la foto de cabecera, porque la página ya se lee sin él.
+const template = readFileSync(resolve(distDir, "index.html"), "utf-8")
+  .replace(
+    /<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g,
+    (_, href) => `<style>${readFileSync(resolve(distDir, `.${href}`), "utf-8")}</style>`,
+  )
+  .replace('<script type="module"', '<script type="module" fetchpriority="low"');
 if (!template.includes(PLACEHOLDER)) throw new Error("index.html no tiene PRERENDER_HEAD");
 
-async function buildPage(url, lang, outFile) {
+/** Archivos de una página y de su idioma, para pedirlos a la vez que el principal y no en cadena. */
+function chunksOf(...modules) {
+  const files = new Set();
+  const visit = (id) => {
+    const chunk = manifest[id];
+    if (!chunk || chunk.isEntry || files.has(chunk.file)) return;
+    files.add(chunk.file);
+    chunk.imports?.forEach(visit);
+  };
+  modules.forEach(visit);
+  return [...files].map((file) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}">`);
+}
+
+async function buildPage(url, lang, outFile, key) {
   const html = await render(url);
   const tags = html.match(HEAD_TAGS) ?? [];
   if (tags.filter((tag) => tag.startsWith("<title>")).length !== 1) {
     throw new Error(`${url}: se esperaba un único <title>`);
   }
-  const head = tags.map((tag) => tag.replace(/^<([a-z]+)/, "<$1 data-prerender")).join("\n    ");
+  const chunks = chunksOf(`src/i18n/${lang}.ts`, ...(key ? [pageModule(key)] : []));
+  const head = [...tags, ...chunks].join("\n    ");
   const body = html.replace(HEAD_TAGS, "");
   // Funciones en replace: el contenido puede llevar "$" y no debe interpretarse.
   const output = template
     .replace('<html lang="es">', `<html lang="${lang}">`)
     .replace(PLACEHOLDER, () => head)
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root" data-page="${key ?? "404"}-${lang}">${body}</div>`);
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, output, "utf-8");
   console.log(`  ✓ ${url}`);
@@ -38,7 +62,7 @@ const langsOf = (key) => (pageEntry(key).en ? ["es", "en"] : ["es"]);
 for (const key of PAGE_KEYS) {
   for (const lang of langsOf(key)) {
     const path = publicPath(key, lang);
-    await buildPage(path, lang, resolve(distDir, `.${path}`, "index.html"));
+    await buildPage(path, lang, resolve(distDir, `.${path}`, "index.html"), key);
   }
 }
 await buildPage("/404", "es", resolve(distDir, "404.html"));
@@ -50,11 +74,14 @@ const sitemapEntry = (key, lang) => {
         .map(([code, l]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${publicUrl(key, l)}"/>`)
         .join("")
     : "";
-  const images = SERVICE_KEYS.includes(key)
-    ? SERVICES[lang][key].images
-        .map(({ src }) => `\n    <image:image><image:loc>https://www.efa-tattoo.com${src}</image:loc></image:image>`)
-        .join("")
-    : "";
+  const photos = SERVICE_KEYS.includes(key)
+    ? SERVICES[lang][key].images.map(({ src }) => src)
+    : key === "gallery"
+      ? GALLERY_IMAGES
+      : [];
+  const images = photos
+    .map((src) => `\n    <image:image><image:loc>https://www.efa-tattoo.com${src}</image:loc></image:image>`)
+    .join("");
   return `  <url>\n    <loc>${publicUrl(key, lang)}</loc>${alternates}${images}\n  </url>`;
 };
 writeFileSync(
@@ -88,5 +115,5 @@ ${HOME.es.faqs.map(({ question, answer }) => `### ${question}\n\n${answer}`).joi
 `,
 );
 
-rmSync(resolve(distDir, "server"), { recursive: true, force: true });
+for (const dir of ["server", ".vite"]) rmSync(resolve(distDir, dir), { recursive: true, force: true });
 console.log("✅ Prerender, sitemap y llms.txt listos");

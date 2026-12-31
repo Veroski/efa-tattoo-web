@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const ADDRESS =
@@ -17,6 +17,16 @@ export default function LocationSection({
 }: LocationSectionProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+  const [near, setNear] = useState(false);
+  const map = useRef<HTMLDivElement>(null);
+
+  // El mapa de Google pesa más que el resto de la página: se carga solo si alguien llega hasta él.
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "50% 0px" });
+    io.observe(map.current!);
+    return () => io.disconnect();
+  }, []);
+
   const googleMapsNavigationUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
   const handleCopy = async () => {
@@ -51,14 +61,13 @@ export default function LocationSection({
           </button>
         </div>
       </div>
-      <div className="melt relative -mx-[var(--gutter)] min-h-[24rem] lg:col-span-7 lg:mx-0 lg:min-h-[34rem]">
-        <iframe
+      <div ref={map} className="melt relative -mx-[var(--gutter)] min-h-[24rem] lg:col-span-7 lg:mx-0 lg:min-h-[34rem]">
+        {near && <iframe
           src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
           title={`${t(`${copyPrefix}.locationTitle`)}, Barcelona`}
-          loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="absolute inset-0 h-full w-full border-0 [filter:grayscale(1)_invert(0.94)_contrast(1.05)_brightness(0.8)]"
-        />
+        />}
       </div>
     </section>
   );

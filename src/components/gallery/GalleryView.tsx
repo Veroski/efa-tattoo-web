@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { categories } from "./galleryData";
 import GalleryLightbox from "./GalleryLightbox";
+import { lightCopy } from "@/lib/images";
 
 const BATCH_SIZE = 24;
 const EAGER_IMAGES = 3;
@@ -35,20 +36,28 @@ function LazyImage({
       onClick={onClick}
       aria-label={t("gallery.ariaOpen", { title: alt })}
     >
-      <img
-        src={src}
-        alt={alt}
-        width={GALLERY_IMAGE_WIDTH}
-        height={GALLERY_IMAGE_HEIGHT}
-        loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : "low"}
-        decoding="async"
-        onError={() => setError(true)}
-        className="mono lit block h-auto w-full"
-        style={{
-          aspectRatio: `${GALLERY_IMAGE_WIDTH} / ${GALLERY_IMAGE_HEIGHT}`,
-        }}
-      />
+      <picture className="contents">
+        {/* Con pantallas grandes y muy densas la copia se quedaría corta: ahí va la original. */}
+        <source
+          type="image/avif"
+          media="(max-width: 1023px), (max-width: 1920px) and (max-resolution: 1.5x)"
+          srcSet={lightCopy(src, 720)}
+        />
+        <img
+          src={src}
+          alt={alt}
+          width={GALLERY_IMAGE_WIDTH}
+          height={GALLERY_IMAGE_HEIGHT}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? undefined : "low"}
+          decoding="async"
+          onError={() => setError(true)}
+          className="mono lit block h-auto w-full object-cover"
+          style={{
+            aspectRatio: `${GALLERY_IMAGE_WIDTH} / ${GALLERY_IMAGE_HEIGHT}`,
+          }}
+        />
+      </picture>
     </button>
   );
 }

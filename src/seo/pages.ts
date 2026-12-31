@@ -3,7 +3,6 @@
  * La usan las rutas de React (App.tsx), el prerender y el sitemap.
  */
 export const BASE_URL = "https://www.efa-tattoo.com";
-export const OG_IMAGE = `${BASE_URL}/og-banner.jpg`;
 
 export type Lang = "es" | "en";
 
@@ -187,6 +186,11 @@ export const PAGE_KEYS = Object.keys(PAGES) as PageKey[];
 
 export const pageEntry = (key: PageKey): PageEntry => entries[key];
 
+/** Imagen que se ve al compartir el enlace. Las páginas sin imagen propia usan la de la portada. */
+const WITH_IMAGE: PageKey[] = ["home", "fineLine", "microRealism", "petPortraits", "gallery", "booking", "academy", "about"];
+export const ogImage = (key: PageKey, lang: Lang): string =>
+  `${BASE_URL}/og/${WITH_IMAGE.includes(key) ? key : "home"}-${lang}.jpg`;
+
 /** Metadatos de la página; si no hay versión inglesa se usa la española. */
 export const pageCopy = (key: PageKey, lang: Lang): PageCopy => entries[key][lang] ?? entries[key].es;
 
@@ -202,6 +206,12 @@ export function publicPath(key: PageKey, lang: Lang): string {
 }
 
 export const publicUrl = (key: PageKey, lang: Lang): string => `${BASE_URL}${publicPath(key, lang)}`;
+
+/** Página que corresponde a una URL completa; sin resultado, es un 404. */
+export function pageFromPath(pathname: string): PageKey | undefined {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  return PAGE_KEYS.find((key) => publicPath(key, clean === "/en" || clean.startsWith("/en/") ? "en" : "es") === clean);
+}
 
 /** La misma página en el otro idioma, o la portada de ese idioma si no existe. */
 export function translatedPath(pathname: string, from: Lang, to: Lang): string {

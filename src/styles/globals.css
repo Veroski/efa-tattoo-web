@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+/* Arial con las medidas de Inter Tight: mientras llega la tipografía, los textos ocupan lo mismo y nada salta. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  font-weight: 100 440;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 95.2%;
+  ascent-override: 101.7%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  font-weight: 441 900;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 97.2%;
+  ascent-override: 99.6%;
+  descent-override: 24.8%;
+  line-gap-override: 0%;
+}
+
 /* Todo ocurre en un mismo fondo de estudio: la luz la pinta AuraCanvas detrás del contenido. */
 :root {
   --ink: #070708;
@@ -20,7 +40,7 @@
   --size-label: 0.875rem;
   --size-copy: 1rem;
 
-  --font-body: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter Tight Variable", "Inter Tight Fallback", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-script: "Ballet", "Snell Roundhand", cursive;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

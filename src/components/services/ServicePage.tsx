@@ -9,6 +9,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import { HOME } from "@/content/home";
 import { SERVICES, SERVICE_KEYS, type ServiceKey } from "@/content/services";
 import { useLang } from "@/i18n";
+import { lightCopy } from "@/lib/images";
 import { pagePath } from "@/seo/pages";
 
 const COVERS = {
@@ -40,16 +41,20 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
         <DragStrip label={copy.galleryTitle} className="mt-10 gap-3 md:mt-14 md:gap-5">
           {copy.images.map((photo) => (
             <li key={photo.src} className="shrink-0 snap-center">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={960}
-                height={1280}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="mono lit aspect-[3/4] h-[clamp(18rem,46svh,24rem)] w-auto max-w-none object-cover md:h-[clamp(22rem,58svh,36rem)]"
-              />
+              <picture className="contents">
+                <source type="image/avif" srcSet={lightCopy(photo.src, 1080)} />
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={960}
+                  height={1280}
+                  loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
+                  draggable={false}
+                  className="mono lit aspect-[3/4] h-[clamp(18rem,46svh,24rem)] w-auto max-w-none object-cover md:h-[clamp(22rem,58svh,36rem)]"
+                />
+              </picture>
             </li>
           ))}
         </DragStrip>
